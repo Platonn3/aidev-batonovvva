@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "figma-console": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "figma-console-mcp@1.46.0"],
+      "timeout": 300
+    }
+  }
+}
