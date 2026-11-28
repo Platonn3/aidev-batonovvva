@@ -2,3 +2,14 @@ node_modules/
 .env
 __pycache__/
 .venv/
+
+# Local credentials, generated caches and logs outside tracked evidence.
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.pytest_cache/
+.ruff_cache/
+.DS_Store

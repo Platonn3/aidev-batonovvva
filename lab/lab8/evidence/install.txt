@@ -1,0 +1,7 @@
+Requirement already satisfied: iniconfig==2.1.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 2)) (2.1.0)
+Requirement already satisfied: packaging==24.2 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 3)) (24.2)
+Requirement already satisfied: pluggy==1.5.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 4)) (1.5.0)
+Requirement already satisfied: pytest==8.3.5 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 5)) (8.3.5)
+
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: /Users/platonovaekaterina/Desktop/ии/aidev-batonovvva/backend/.venv/bin/python -m pip install --upgrade pip
