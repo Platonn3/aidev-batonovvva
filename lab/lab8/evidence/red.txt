@@ -1,0 +1,289 @@
+$ cd backend && .venv/bin/python -m pytest
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.5.0
+rootdir: /Users/platonovaekaterina/Desktop/ии/aidev-batonovvva/backend
+configfile: pyproject.toml
+testpaths: tests
+collected 15 items
+
+tests/events/test_route.py FFFFFFFFFF                                    [ 66%]
+tests/test_smoke.py .                                                    [ 73%]
+tests/trips/test_date_validation.py ....                                 [100%]
+
+=================================== FAILURES ===================================
+_______________ test_full_event_payloads_in_chronological_route ________________
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-02', 'event_time': '14:00', 'id': '2', ...}]
+
+    def test_full_event_payloads_in_chronological_route(events: list[Event]) -> None:
+        """Component acceptance: full API objects survive ordering unchanged."""
+        source = [events[1], events[0]]
+        before = deepcopy(source)
+>       result = order_route(source)
+
+tests/events/test_route.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = [{'description': 'Зал сибирского мамонта', 'event_date': '2027-06-02', 'event_time': '14:00', 'id': '2', ...}, {'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}]
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+________________________ test_date_precedes_time_and_id ________________________
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '14:00', 'id': '10', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-02', 'event_time': '10:00', 'id': '2', ...}]
+
+    def test_date_precedes_time_and_id(events: list[Event]) -> None:
+        events[0].update(id="10", event_time="14:00")
+        events[1].update(id="2", event_time="10:00")
+        for source in permutations(events):
+>           assert [event["id"] for event in order_route(source)] == ["10", "2"]
+
+tests/events/test_route.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = ({'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '14:00', 'id': '10', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-02', 'event_time': '10:00', 'id': '2', ...})
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+____________________________ test_time_precedes_id _____________________________
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '10', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '14:00', 'id': '2', ...}]
+
+    def test_time_precedes_id(events: list[Event]) -> None:
+        events[0].update(id="10", event_date="2027-06-01", event_time="10:00")
+        events[1].update(id="2", event_date="2027-06-01", event_time="14:00")
+        for source in permutations(events):
+>           assert [event["id"] for event in order_route(source)] == ["10", "2"]
+
+tests/events/test_route.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = ({'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '10', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '14:00', 'id': '2', ...})
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+______________ test_equal_date_and_time_use_numeric_id[False-10] _______________
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '10', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '2', ...}]
+larger_id = '10', reverse = False
+
+    @pytest.mark.parametrize("larger_id", ["10", "9223372036854775807"])
+    @pytest.mark.parametrize("reverse", [False, True])
+    def test_equal_date_and_time_use_numeric_id(
+        events: list[Event], larger_id: str, reverse: bool
+    ) -> None:
+        events[0].update(id=larger_id)
+        events[1].update(id="2", event_date="2027-06-01", event_time="10:00")
+        source = list(reversed(events)) if reverse else events
+>       assert [event["id"] for event in order_route(source)] == ["2", larger_id]
+
+tests/events/test_route.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '10', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '2', ...}]
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+______ test_equal_date_and_time_use_numeric_id[False-9223372036854775807] ______
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '92233720...7', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '2', ...}]
+larger_id = '9223372036854775807', reverse = False
+
+    @pytest.mark.parametrize("larger_id", ["10", "9223372036854775807"])
+    @pytest.mark.parametrize("reverse", [False, True])
+    def test_equal_date_and_time_use_numeric_id(
+        events: list[Event], larger_id: str, reverse: bool
+    ) -> None:
+        events[0].update(id=larger_id)
+        events[1].update(id="2", event_date="2027-06-01", event_time="10:00")
+        source = list(reversed(events)) if reverse else events
+>       assert [event["id"] for event in order_route(source)] == ["2", larger_id]
+
+tests/events/test_route.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '92233720...7', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '2', ...}]
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+_______________ test_equal_date_and_time_use_numeric_id[True-10] _______________
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '10', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '2', ...}]
+larger_id = '10', reverse = True
+
+    @pytest.mark.parametrize("larger_id", ["10", "9223372036854775807"])
+    @pytest.mark.parametrize("reverse", [False, True])
+    def test_equal_date_and_time_use_numeric_id(
+        events: list[Event], larger_id: str, reverse: bool
+    ) -> None:
+        events[0].update(id=larger_id)
+        events[1].update(id="2", event_date="2027-06-01", event_time="10:00")
+        source = list(reversed(events)) if reverse else events
+>       assert [event["id"] for event in order_route(source)] == ["2", larger_id]
+
+tests/events/test_route.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = [{'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '2', ...}, {'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '10', ...}]
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+______ test_equal_date_and_time_use_numeric_id[True-9223372036854775807] _______
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '92233720...7', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '2', ...}]
+larger_id = '9223372036854775807', reverse = True
+
+    @pytest.mark.parametrize("larger_id", ["10", "9223372036854775807"])
+    @pytest.mark.parametrize("reverse", [False, True])
+    def test_equal_date_and_time_use_numeric_id(
+        events: list[Event], larger_id: str, reverse: bool
+    ) -> None:
+        events[0].update(id=larger_id)
+        events[1].update(id="2", event_date="2027-06-01", event_time="10:00")
+        source = list(reversed(events)) if reverse else events
+>       assert [event["id"] for event in order_route(source)] == ["2", larger_id]
+
+tests/events/test_route.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = [{'description': 'Зал сибирского мамонта', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '2', ...}, {'descr...Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '9223372036854775807', ...}]
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+_________________________ test_empty_returns_new_list __________________________
+
+    def test_empty_returns_new_list() -> None:
+        source: list[Event] = []
+>       result = order_route(source)
+
+tests/events/test_route.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = []
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+____________ test_single_event_keeps_optional_location_and_payload _____________
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-02', 'event_time': '14:00', 'id': '2', ...}]
+
+    def test_single_event_keeps_optional_location_and_payload(events: list[Event]) -> None:
+        events[0]["location"] = None
+        source = [events[0]]
+        before = deepcopy(source)
+>       result = order_route(source)
+
+tests/events/test_route.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}]
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+___________________________ test_one_pass_generator ____________________________
+
+events = [{'description': 'Главная пешеходная улица Казани', 'event_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, {'description': 'Зал сибирского мамонта', 'event_date': '2027-06-02', 'event_time': '14:00', 'id': '2', ...}]
+
+    def test_one_pass_generator(events: list[Event]) -> None:
+        consumed: list[str] = []
+    
+        def generate():
+            for event in reversed(events):
+                consumed.append(event["id"])
+                yield event
+    
+        source = generate()
+>       assert order_route(source) == events
+
+tests/events/test_route.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = <generator object test_one_pass_generator.<locals>.generate at 0x105395620>
+
+    def order_route(events: Iterable[Event]) -> list[Event]:
+        """Return the same events ordered by date, time and numeric ID.
+    
+        Caller validates data, selects one trip and checks membership first.
+        """
+>       raise NotImplementedError
+E       NotImplementedError
+
+app/events/route.py:25: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/events/test_route.py::test_full_event_payloads_in_chronological_route
+FAILED tests/events/test_route.py::test_date_precedes_time_and_id - NotImplem...
+FAILED tests/events/test_route.py::test_time_precedes_id - NotImplementedError
+FAILED tests/events/test_route.py::test_equal_date_and_time_use_numeric_id[False-10]
+FAILED tests/events/test_route.py::test_equal_date_and_time_use_numeric_id[False-9223372036854775807]
+FAILED tests/events/test_route.py::test_equal_date_and_time_use_numeric_id[True-10]
+FAILED tests/events/test_route.py::test_equal_date_and_time_use_numeric_id[True-9223372036854775807]
+FAILED tests/events/test_route.py::test_empty_returns_new_list - NotImplement...
+FAILED tests/events/test_route.py::test_single_event_keeps_optional_location_and_payload
+FAILED tests/events/test_route.py::test_one_pass_generator - NotImplementedError
+========================= 10 failed, 5 passed in 0.04s =========================
+
+Exit code: 1
+Wall seconds: 0.196

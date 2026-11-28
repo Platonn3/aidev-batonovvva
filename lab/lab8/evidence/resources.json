@@ -9,5 +9,7 @@
   "tokens": null,
   "money": null,
   "planned_additional_suite_runs": 2,
-  "estimated_additional_suite_seconds": 0.38851924997288734
+  "estimated_additional_suite_seconds": 0.38851924997288734,
+  "red_seconds": 0.1956558749661781,
+  "red_over_2x": false
 }
