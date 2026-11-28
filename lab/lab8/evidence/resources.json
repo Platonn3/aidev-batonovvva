@@ -13,5 +13,21 @@
   "red_seconds": 0.1956558749661781,
   "red_over_2x": false,
   "green_seconds": 0.12857695802813396,
-  "green_over_2x": false
+  "green_over_2x": false,
+  "final_measured_at_utc": "2026-11-28T19:00:46Z",
+  "elapsed_measured_seconds": 411,
+  "final_used_percent": {
+    "five_hours": 36,
+    "week": 49
+  },
+  "remaining_percent": {
+    "five_hours": 64,
+    "week": 51
+  },
+  "percent_point_change": {
+    "five_hours": 6,
+    "week": 0
+  },
+  "percentages_are_rounded_account_metrics": true,
+  "red_green_total_seconds": 0.32423283299431205
 }

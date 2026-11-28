@@ -1,0 +1,14 @@
+$ git diff --check
+
+Exit code: 0
+
+$ git diff 1d343de 15acde8 -- backend/tests
+
+Exit code: 0
+
+$ git ls-files .env* *.pem *.key *credentials*
+
+Exit code: 0
+
+Changed/untracked text files checked for credential signatures: 17; matches: 0
+This targeted check is not a comprehensive secret scanner.
