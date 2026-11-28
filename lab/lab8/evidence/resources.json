@@ -1,0 +1,13 @@
+{
+  "started_at_utc": "2026-11-28T18:53:55Z",
+  "baseline_at_utc": "2026-11-28T18:54:42.205958+00:00",
+  "baseline_seconds": 0.19425962498644367,
+  "initial_used_percent": {
+    "five_hours": 30,
+    "week": 49
+  },
+  "tokens": null,
+  "money": null,
+  "planned_additional_suite_runs": 2,
+  "estimated_additional_suite_seconds": 0.38851924997288734
+}
