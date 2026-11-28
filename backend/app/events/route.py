@@ -22,4 +22,11 @@ def order_route(events: Iterable[Event]) -> list[Event]:
 
     Caller validates data, selects one trip and checks membership first.
     """
-    raise NotImplementedError
+    return sorted(
+        events,
+        key=lambda event: (
+            event["event_date"],
+            event["event_time"],
+            int(event["id"]),
+        ),
+    )
