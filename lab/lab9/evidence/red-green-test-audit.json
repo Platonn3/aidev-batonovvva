@@ -1,0 +1,67 @@
+[
+  {
+    "task": "T-004",
+    "red": "8269789",
+    "green": "2cb034c",
+    "command": [
+      "git",
+      "diff",
+      "8269789",
+      "2cb034c",
+      "--",
+      "backend/tests",
+      "frontend/tests"
+    ],
+    "exit_code": 0,
+    "test_diff_empty": true,
+    "diff": ""
+  },
+  {
+    "task": "T-005",
+    "red": "a1465b8",
+    "green": "d9090a3",
+    "command": [
+      "git",
+      "diff",
+      "a1465b8",
+      "d9090a3",
+      "--",
+      "backend/tests"
+    ],
+    "exit_code": 0,
+    "test_diff_empty": true,
+    "diff": ""
+  },
+  {
+    "task": "T-006",
+    "red": "4fd7f66",
+    "green": "1a26d6b",
+    "command": [
+      "git",
+      "diff",
+      "4fd7f66",
+      "1a26d6b",
+      "--",
+      "backend/tests/contract"
+    ],
+    "exit_code": 0,
+    "test_diff_empty": true,
+    "diff": ""
+  },
+  {
+    "task": "T-007",
+    "red": "4ea05fd",
+    "green": "bb1ad74",
+    "command": [
+      "git",
+      "diff",
+      "4ea05fd",
+      "bb1ad74",
+      "--",
+      "frontend/tests"
+    ],
+    "exit_code": 0,
+    "test_diff_empty": true,
+    "diff": ""
+  }
+]

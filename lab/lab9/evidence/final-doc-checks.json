@@ -1,0 +1,15 @@
+{
+  "command": "Local Markdown link validation; git diff --check; task statuses and protected-test audit",
+  "documents": 26,
+  "missing_links": [],
+  "exit_code": 0,
+  "task_statuses": {
+    "T-003": "готов",
+    "T-004": "на проверке",
+    "T-005": "на проверке",
+    "T-006": "на проверке",
+    "T-007": "на проверке",
+    "T-008": "в работе"
+  },
+  "all_original_red_green_test_diffs_empty": true
+}
