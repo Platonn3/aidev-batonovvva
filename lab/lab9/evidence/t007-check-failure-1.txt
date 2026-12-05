@@ -1,0 +1,45 @@
+cwd: .
+command: ['make', 'check']
+cd backend && .venv/bin/python -m pytest
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 77 items
+
+tests/auth/test_validation.py .......................                    [ 29%]
+tests/contract/test_auth_api.py ...........................              [ 64%]
+tests/events/test_route.py ..........                                    [ 77%]
+tests/integration/test_auth_repository.py .......                        [ 87%]
+tests/integration/test_migrations.py .                                   [ 88%]
+tests/test_infrastructure.py ....                                        [ 93%]
+tests/test_smoke.py .                                                    [ 94%]
+tests/trips/test_date_validation.py ....                                 [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 77 passed, 2 warnings in 2.79s ========================
+backend/.venv/bin/ruff check backend/app backend/migrations scripts
+All checks passed!
+backend/.venv/bin/ruff format --check backend/app backend/migrations scripts
+22 files already formatted
+cd frontend && npm run typecheck && npm test && npm run build && npm run lint
+
+> travelmate-frontend@0.1.0 typecheck
+> tsc --noEmit
+
+src/auth/App.tsx(3,8): error TS2882: Cannot find module or type declarations for side-effect import of './styles.css'.
+make: *** [check] Error 2
+
+exit_code=2
+elapsed_seconds=4.043073

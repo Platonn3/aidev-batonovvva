@@ -1,0 +1,65 @@
+cwd: .
+command: ['make', 'check']
+cd backend && .venv/bin/python -m pytest
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 20 items
+
+tests/events/test_route.py ..........                                    [ 50%]
+tests/integration/test_migrations.py .                                   [ 55%]
+tests/test_infrastructure.py ....                                        [ 75%]
+tests/test_smoke.py .                                                    [ 80%]
+tests/trips/test_date_validation.py ....                                 [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 20 passed, 2 warnings in 1.86s ========================
+backend/.venv/bin/ruff check backend/app backend/migrations scripts
+PLW1510 `subprocess.run` without explicit `check` argument
+  --> scripts/record.py:18:5
+   |
+16 |     command = command[1:]
+17 | start = time.monotonic()
+18 | p = subprocess.run(
+   |     ^^^^^^^^^^^^^^
+19 |     command, cwd=args.cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+20 | )
+   |
+help: Add explicit `check=False`
+   |
+18 | p = subprocess.run(
+   -     command, cwd=args.cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+19 +     command, check=False, cwd=args.cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+20 | )
+   |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+  --> scripts/tls_check.py:35:9
+   |
+33 |           context.maximum_version = version
+34 |           context.set_ciphers("ALL:@SECLEVEL=0")
+35 | /         with socket.create_connection(("127.0.0.1", 8443)) as raw:
+36 | |             with context.wrap_socket(raw, server_hostname="localhost") as client:
+   | |_________________________________________________________________________________^
+37 |                   return client.version()
+   |
+help: Combine `with` statements
+
+Found 2 errors.
+make: *** [check] Error 1
+
+exit_code=2
+elapsed_seconds=2.289095

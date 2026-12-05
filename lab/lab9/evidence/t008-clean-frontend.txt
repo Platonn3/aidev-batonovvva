@@ -1,0 +1,8 @@
+cwd: frontend
+command: ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund']
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+
+added 175 packages in 2s
+
+exit_code=0
+elapsed_seconds=1.869323

@@ -1,0 +1,96 @@
+[
+  {
+    "command": [
+      "python3.12",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Python 3.12.3\n",
+    "stderr": "",
+    "elapsed_seconds": 0.011574
+  },
+  {
+    "command": [
+      "node",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "v24.13.1\n",
+    "stderr": "",
+    "elapsed_seconds": 0.018141
+  },
+  {
+    "command": [
+      "npm",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "11.8.0\n",
+    "stderr": "",
+    "elapsed_seconds": 0.103289
+  },
+  {
+    "command": [
+      "docker",
+      "version"
+    ],
+    "exit_code": 1,
+    "stdout": "Client:\n Version:           28.3.2\n API version:       1.51\n Go version:        go1.24.5\n Git commit:        578ccf6\n Built:             Wed Jul  9 16:12:57 2025\n OS/Arch:           darwin/arm64\n Context:           desktop-linux\n",
+    "stderr": "Cannot connect to the Docker daemon at unix://<USER_HOME>/.docker/run/docker.sock. Is the docker daemon running?\n",
+    "elapsed_seconds": 0.114031
+  },
+  {
+    "command": [
+      "docker",
+      "info",
+      "--format",
+      "{{.ServerVersion}}"
+    ],
+    "exit_code": 1,
+    "stdout": "\n",
+    "stderr": "Cannot connect to the Docker daemon at unix://<USER_HOME>/.docker/run/docker.sock. Is the docker daemon running?\n",
+    "elapsed_seconds": 0.35914
+  },
+  {
+    "command": [
+      "openssl",
+      "version"
+    ],
+    "exit_code": 0,
+    "stdout": "LibreSSL 3.3.6\n",
+    "stderr": "",
+    "elapsed_seconds": 0.005428
+  },
+  {
+    "command": [
+      "psql",
+      "--version"
+    ],
+    "exit_code": 127,
+    "stdout": "",
+    "stderr": "executable not found",
+    "elapsed_seconds": 0.002169
+  },
+  {
+    "command": [
+      "k6",
+      "version"
+    ],
+    "exit_code": 127,
+    "stdout": "",
+    "stderr": "executable not found",
+    "elapsed_seconds": 0.001907
+  },
+  {
+    "command": [
+      "/usr/libexec/PlistBuddy",
+      "-c",
+      "Print :CFBundleShortVersionString",
+      "/Applications/Safari.app/Contents/Info.plist"
+    ],
+    "exit_code": 0,
+    "stdout": "27.0.1\n",
+    "stderr": "",
+    "elapsed_seconds": 0.005478
+  }
+]

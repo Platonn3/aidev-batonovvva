@@ -1,0 +1,49 @@
+cwd: frontend
+command: ['npm', 'test']
+
+> travelmate-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <REPOSITORY>/frontend
+
+ ❯ tests/auth/App.test.tsx (4 tests | 4 failed) 18ms
+   × registration shows user, reload restores and logout opens login 13ms
+   × failed logout keeps the authenticated user and shows an error 1ms
+   × pending submit disables controls and a second submit does not issue a request 1ms
+   × duplicate email error is associated with its field and secrets are not persisted 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/auth/App.test.tsx > registration shows user, reload restores and logout opens login
+ FAIL  tests/auth/App.test.tsx > failed logout keeps the authenticated user and shows an error
+ FAIL  tests/auth/App.test.tsx > pending submit disables controls and a second submit does not issue a request
+ FAIL  tests/auth/App.test.tsx > duplicate email error is associated with its field and secrets are not persisted
+Error: NotImplementedError: T-007 auth UI
+ ❯ App src/auth/App.tsx:2:9
+      1| export function App() {
+      2|   throw new Error("NotImplementedError: T-007 auth UI");
+       |         ^
+      3|   return <main />;
+      4| }
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 1 passed (5)
+   Start at  16:37:05
+   Duration  550ms (environment 83%, import 8%, transform 5%, tests 3%, worker 1%)
+
+
+exit_code=1
+elapsed_seconds=0.928745

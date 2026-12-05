@@ -1,0 +1,42 @@
+{
+  "scope": "Temporary dependency smoke only; not application tests or repository implementation",
+  "package.json": {
+    "name": "travelmate-toolchain-smoke",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "devDependencies": {
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "vite": "8.4.1",
+      "typescript": "7.0.2",
+      "vitest": "5.1.2",
+      "jsdom": "26.1.0",
+      "@vitejs/plugin-react": "6.3.1",
+      "eslint": "10.16.0",
+      "prettier": "3.10.2",
+      "@playwright/test": "1.65.2",
+      "@types/react": "19.3.3",
+      "@types/react-dom": "19.3.0"
+    }
+  },
+  "index.html": "<html><body><div id=\"root\"></div><script type=\"module\" src=\"/main.tsx\"></script></body></html>",
+  "main.tsx": "import {createElement} from \"react\"; import {createRoot} from \"react-dom/client\"; createRoot(document.getElementById(\"root\")!).render(createElement(\"p\",null,\"smoke\"));",
+  "vite.config.ts": "import {defineConfig} from \"vite\"; import react from \"@vitejs/plugin-react\"; export default defineConfig({plugins:[react()]});",
+  "tsconfig.json": {
+    "compilerOptions": {
+      "strict": true,
+      "noEmit": true,
+      "target": "ES2022",
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
+      "jsx": "react-jsx",
+      "skipLibCheck": true
+    },
+    "include": [
+      "main.tsx"
+    ]
+  },
+  "smoke.test.ts": "import {test,expect} from \"vitest\"; import {JSDOM} from \"jsdom\"; test(\"DOM available\",()=>expect(new JSDOM(\"<p>smoke</p>\").window.document.querySelector(\"p\")?.textContent).toBe(\"smoke\"));",
+  "vitest_environment": "Default Node environment; jsdom is explicitly constructed by new JSDOM in the test. No separate Vitest configuration."
+}

@@ -1,0 +1,1660 @@
+cwd: backend
+command: ['.venv/bin/python', '-m', 'pytest']
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 77 items
+
+tests/auth/test_validation.py .......................                    [ 29%]
+tests/contract/test_auth_api.py FFFFFFFFFFFFFFFFFFFFFFFFFFF              [ 64%]
+tests/events/test_route.py ..........                                    [ 77%]
+tests/integration/test_auth_repository.py .......                        [ 87%]
+tests/integration/test_migrations.py .                                   [ 88%]
+tests/test_infrastructure.py ....                                        [ 93%]
+tests/test_smoke.py .                                                    [ 94%]
+tests/trips/test_date_validation.py ....                                 [100%]
+
+=================================== FAILURES ===================================
+__________________ test_register_me_login_logout_and_headers ___________________
+
+client = <starlette.testclient.TestClient object at 0x10a8e8f50>
+
+    def test_register_me_login_logout_and_headers(client):
+>       created = client.post("/api/v1/auth/register", json=PAIR)
+
+tests/contract/test_auth_api.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.venv/lib/python3.12/site-packages/httpx/_client.py:928: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx/_client.py:922: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+.venv/lib/python3.12/site-packages/httpx/_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+.venv/lib/python3.12/site-packages/httpx/_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+.venv/lib/python3.12/site-packages/httpx/_client.py:153: in __iter__
+    for chunk in self._stream:
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1376: in handle
+    await super().handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:289: in handle
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def missing():
+>       raise NotImplementedError("T-006 HTTP adapter")
+E       NotImplementedError: T-006 HTTP adapter
+
+app/main.py:12: NotImplementedError
+______________ test_origin_precedes_body_and_auth[None-register] _______________
+
+self = <starlette.datastructures.State object at 0x10bb7c050>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10b8abd10>
+app = <fastapi.applications.FastAPI object at 0x10bb7f230>
+endpoint = 'register', origin = None
+
+    @pytest.mark.parametrize("endpoint", ["register", "login", "logout"])
+    @pytest.mark.parametrize("origin", [None, "https://other.example"])
+    def test_origin_precedes_body_and_auth(client, app, endpoint, origin):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bb7c050>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+________________ test_origin_precedes_body_and_auth[None-login] ________________
+
+self = <starlette.datastructures.State object at 0x10bb7f080>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bb7e840>
+app = <fastapi.applications.FastAPI object at 0x10bb907d0>, endpoint = 'login'
+origin = None
+
+    @pytest.mark.parametrize("endpoint", ["register", "login", "logout"])
+    @pytest.mark.parametrize("origin", [None, "https://other.example"])
+    def test_origin_precedes_body_and_auth(client, app, endpoint, origin):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bb7f080>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_______________ test_origin_precedes_body_and_auth[None-logout] ________________
+
+self = <starlette.datastructures.State object at 0x10bb80a70>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bb908f0>
+app = <fastapi.applications.FastAPI object at 0x10bb809b0>, endpoint = 'logout'
+origin = None
+
+    @pytest.mark.parametrize("endpoint", ["register", "login", "logout"])
+    @pytest.mark.parametrize("origin", [None, "https://other.example"])
+    def test_origin_precedes_body_and_auth(client, app, endpoint, origin):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bb80a70>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+______ test_origin_precedes_body_and_auth[https://other.example-register] ______
+
+self = <starlette.datastructures.State object at 0x10bb7ff50>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bb91c70>
+app = <fastapi.applications.FastAPI object at 0x10bb7d280>
+endpoint = 'register', origin = 'https://other.example'
+
+    @pytest.mark.parametrize("endpoint", ["register", "login", "logout"])
+    @pytest.mark.parametrize("origin", [None, "https://other.example"])
+    def test_origin_precedes_body_and_auth(client, app, endpoint, origin):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bb7ff50>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_______ test_origin_precedes_body_and_auth[https://other.example-login] ________
+
+self = <starlette.datastructures.State object at 0x10bb83650>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bb33380>
+app = <fastapi.applications.FastAPI object at 0x10bb835c0>, endpoint = 'login'
+origin = 'https://other.example'
+
+    @pytest.mark.parametrize("endpoint", ["register", "login", "logout"])
+    @pytest.mark.parametrize("origin", [None, "https://other.example"])
+    def test_origin_precedes_body_and_auth(client, app, endpoint, origin):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bb83650>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_______ test_origin_precedes_body_and_auth[https://other.example-logout] _______
+
+self = <starlette.datastructures.State object at 0x10bbaa390>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bba9df0>
+app = <fastapi.applications.FastAPI object at 0x10bbaa360>, endpoint = 'logout'
+origin = 'https://other.example'
+
+    @pytest.mark.parametrize("endpoint", ["register", "login", "logout"])
+    @pytest.mark.parametrize("origin", [None, "https://other.example"])
+    def test_origin_precedes_body_and_auth(client, app, endpoint, origin):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bbaa390>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_______________ test_strict_payload_no_writes[register-payload0] _______________
+
+self = <starlette.datastructures.State object at 0x10bbb9b80>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bba9af0>
+app = <fastapi.applications.FastAPI object at 0x10bbb9b50>
+endpoint = 'register', payload = {}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bbb9b80>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_______________ test_strict_payload_no_writes[register-payload1] _______________
+
+self = <starlette.datastructures.State object at 0x10bba9b50>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bbab2c0>
+app = <fastapi.applications.FastAPI object at 0x10bba8710>
+endpoint = 'register', payload = {'email': 'a@b'}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bba9b50>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_______________ test_strict_payload_no_writes[register-payload2] _______________
+
+self = <starlette.datastructures.State object at 0x10bb7da00>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bbaafc0>
+app = <fastapi.applications.FastAPI object at 0x10bb7d9a0>
+endpoint = 'register', payload = {'email': None, 'password': 'Example9!'}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bb7da00>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_______________ test_strict_payload_no_writes[register-payload3] _______________
+
+self = <starlette.datastructures.State object at 0x10c231340>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bb7d7c0>
+app = <fastapi.applications.FastAPI object at 0x10bb82ed0>
+endpoint = 'register', payload = {'email': 'a@b', 'password': 123}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10c231340>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_______________ test_strict_payload_no_writes[register-payload4] _______________
+
+self = <starlette.datastructures.State object at 0x10c2e8e60>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10c230800>
+app = <fastapi.applications.FastAPI object at 0x10c2e8e30>
+endpoint = 'register'
+payload = {'email': 'anna@example.com', 'extra': True, 'password': 'Example9!'}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10c2e8e60>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_______________ test_strict_payload_no_writes[register-payload5] _______________
+
+self = <starlette.datastructures.State object at 0x10bbbb770>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10c2325d0>
+app = <fastapi.applications.FastAPI object at 0x10b8abbc0>
+endpoint = 'register', payload = []
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bbbb770>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_________________ test_strict_payload_no_writes[register-None] _________________
+
+self = <starlette.datastructures.State object at 0x10bbaa300>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bb7ebd0>
+app = <fastapi.applications.FastAPI object at 0x10bbab7d0>
+endpoint = 'register', payload = None
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bbaa300>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+________________ test_strict_payload_no_writes[login-payload0] _________________
+
+self = <starlette.datastructures.State object at 0x10c2b4560>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10c2ebfe0>
+app = <fastapi.applications.FastAPI object at 0x10c2b4530>, endpoint = 'login'
+payload = {}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10c2b4560>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+________________ test_strict_payload_no_writes[login-payload1] _________________
+
+self = <starlette.datastructures.State object at 0x10c2b7da0>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10c2b7560>
+app = <fastapi.applications.FastAPI object at 0x10c2b7fb0>, endpoint = 'login'
+payload = {'email': 'a@b'}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10c2b7da0>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+________________ test_strict_payload_no_writes[login-payload2] _________________
+
+self = <starlette.datastructures.State object at 0x10c2eb050>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10c2b5670>
+app = <fastapi.applications.FastAPI object at 0x10c2eba40>, endpoint = 'login'
+payload = {'email': None, 'password': 'Example9!'}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10c2eb050>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+________________ test_strict_payload_no_writes[login-payload3] _________________
+
+self = <starlette.datastructures.State object at 0x10bb91a60>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10bba9bb0>
+app = <fastapi.applications.FastAPI object at 0x10bb91df0>, endpoint = 'login'
+payload = {'email': 'a@b', 'password': 123}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10bb91a60>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+________________ test_strict_payload_no_writes[login-payload4] _________________
+
+self = <starlette.datastructures.State object at 0x10c2e6f90>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10c2311f0>
+app = <fastapi.applications.FastAPI object at 0x10c2e6f60>, endpoint = 'login'
+payload = {'email': 'anna@example.com', 'extra': True, 'password': 'Example9!'}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10c2e6f90>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+________________ test_strict_payload_no_writes[login-payload5] _________________
+
+self = <starlette.datastructures.State object at 0x10c2e7080>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10c2a64b0>
+app = <fastapi.applications.FastAPI object at 0x10c2a6ea0>, endpoint = 'login'
+payload = []
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10c2e7080>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+__________________ test_strict_payload_no_writes[login-None] ___________________
+
+self = <starlette.datastructures.State object at 0x10c2a7080>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+client = <starlette.testclient.TestClient object at 0x10c2a41a0>
+app = <fastapi.applications.FastAPI object at 0x10c2e6810>, endpoint = 'login'
+payload = None
+
+    @pytest.mark.parametrize(
+        "payload",
+        [
+            {},
+            {"email": "a@b"},
+            {"email": None, "password": "Example9!"},
+            {"email": "a@b", "password": 123},
+            {**PAIR, "extra": True},
+            [],
+            None,
+        ],
+    )
+    @pytest.mark.parametrize("endpoint", ["register", "login"])
+    def test_strict_payload_no_writes(client, app, endpoint, payload):
+>       before = snapshot(app)
+
+tests/contract/test_auth_api.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/contract/test_auth_api.py:34: in snapshot
+    with app.state.auth.engine.connect() as conn:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10c2a7080>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+_____________________ test_malformed_json_and_logout_body ______________________
+
+client = <starlette.testclient.TestClient object at 0x10bb91df0>
+app = <fastapi.applications.FastAPI object at 0x10bbaa960>
+
+    def test_malformed_json_and_logout_body(client, app):
+>       response = client.post("/api/v1/auth/register", content=b'{"email":')
+
+tests/contract/test_auth_api.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.venv/lib/python3.12/site-packages/httpx/_client.py:928: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx/_client.py:922: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+.venv/lib/python3.12/site-packages/httpx/_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+.venv/lib/python3.12/site-packages/httpx/_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+.venv/lib/python3.12/site-packages/httpx/_client.py:153: in __iter__
+    for chunk in self._stream:
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1376: in handle
+    await super().handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:289: in handle
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def missing():
+>       raise NotImplementedError("T-006 HTTP adapter")
+E       NotImplementedError: T-006 HTTP adapter
+
+app/main.py:12: NotImplementedError
+________ test_duplicate_normalization_and_identical_invalid_credentials ________
+
+client = <starlette.testclient.TestClient object at 0x10bbaae70>
+app = <fastapi.applications.FastAPI object at 0x10c247560>
+
+    def test_duplicate_normalization_and_identical_invalid_credentials(client, app):
+>       assert client.post("/api/v1/auth/register", json=PAIR).status_code == 201
+
+tests/contract/test_auth_api.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.venv/lib/python3.12/site-packages/httpx/_client.py:928: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx/_client.py:922: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+.venv/lib/python3.12/site-packages/httpx/_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+.venv/lib/python3.12/site-packages/httpx/_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+.venv/lib/python3.12/site-packages/httpx/_client.py:153: in __iter__
+    for chunk in self._stream:
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1376: in handle
+    await super().handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:289: in handle
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def missing():
+>       raise NotImplementedError("T-006 HTTP adapter")
+E       NotImplementedError: T-006 HTTP adapter
+
+app/main.py:12: NotImplementedError
+________________________ test_expiry_and_rotation_http _________________________
+
+client = <starlette.testclient.TestClient object at 0x10c20ad20>
+app = <fastapi.applications.FastAPI object at 0x10c20b3b0>
+
+    def test_expiry_and_rotation_http(client, app):
+>       client.post("/api/v1/auth/register", json=PAIR)
+
+tests/contract/test_auth_api.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.venv/lib/python3.12/site-packages/httpx/_client.py:928: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx/_client.py:922: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+.venv/lib/python3.12/site-packages/httpx/_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+.venv/lib/python3.12/site-packages/httpx/_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+.venv/lib/python3.12/site-packages/httpx/_client.py:153: in __iter__
+    for chunk in self._stream:
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1376: in handle
+    await super().handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:289: in handle
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def missing():
+>       raise NotImplementedError("T-006 HTTP adapter")
+E       NotImplementedError: T-006 HTTP adapter
+
+app/main.py:12: NotImplementedError
+__________________ test_no_session_me_does_not_require_origin __________________
+
+app = <fastapi.applications.FastAPI object at 0x10c856d80>
+
+    def test_no_session_me_does_not_require_origin(app):
+        anonymous = TestClient(app, base_url=ORIGIN)
+        for cookie in [None, "unknown"]:
+>           response = anonymous.get(
+                "/api/v1/auth/me", headers={} if cookie is None else {"Cookie": "session=" + cookie}
+            )
+
+tests/contract/test_auth_api.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.12/site-packages/httpx/_client.py:1053: in get
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.venv/lib/python3.12/site-packages/httpx/_client.py:928: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx/_client.py:922: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+.venv/lib/python3.12/site-packages/httpx/_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+.venv/lib/python3.12/site-packages/httpx/_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+.venv/lib/python3.12/site-packages/httpx/_client.py:153: in __iter__
+    for chunk in self._stream:
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1376: in handle
+    await super().handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:289: in handle
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def missing():
+>       raise NotImplementedError("T-006 HTTP adapter")
+E       NotImplementedError: T-006 HTTP adapter
+
+app/main.py:12: NotImplementedError
+_________________ test_http_rollback_sanitizes_internal_error __________________
+
+self = <starlette.datastructures.State object at 0x10c247050>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+>           return self._state[key]
+E           KeyError: 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:696: KeyError
+
+During handling of the above exception, another exception occurred:
+
+app = <fastapi.applications.FastAPI object at 0x10c2449e0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10c246060>
+
+    def test_http_rollback_sanitizes_internal_error(app, monkeypatch):
+        def fail(*args, **kwargs):
+            raise RuntimeError("SQL diagnostics must not leak")
+    
+>       monkeypatch.setattr(app.state.auth.repository, "create_session", fail)
+
+tests/contract/test_auth_api.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <starlette.datastructures.State object at 0x10c247050>, key = 'auth'
+
+    def __getattr__(self, key: Any) -> Any:
+        try:
+            return self._state[key]
+        except KeyError:
+            message = "'{}' object has no attribute '{}'"
+>           raise AttributeError(message.format(self.__class__.__name__, key))
+E           AttributeError: 'State' object has no attribute 'auth'
+
+.venv/lib/python3.12/site-packages/starlette/datastructures.py:699: AttributeError
+______________________ test_concurrent_http_registration _______________________
+
+app = <fastapi.applications.FastAPI object at 0x10c2e6480>
+
+    def test_concurrent_http_registration(app):
+        barrier = Barrier(2)
+    
+        def register(_):
+            with TestClient(app, base_url=ORIGIN, headers={"Origin": ORIGIN}) as client:
+                barrier.wait(timeout=10)
+                return client.post("/api/v1/auth/register", json=PAIR).status_code
+    
+        with ThreadPoolExecutor(max_workers=2) as pool:
+>           assert sorted(pool.map(register, range(2))) == [201, 409]
+
+tests/contract/test_auth_api.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+tests/contract/test_auth_api.py:173: in register
+    return client.post("/api/v1/auth/register", json=PAIR).status_code
+.venv/lib/python3.12/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+.venv/lib/python3.12/site-packages/httpx/_client.py:928: in send
+    raise exc
+.venv/lib/python3.12/site-packages/httpx/_client.py:922: in send
+    response.read()
+.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+.venv/lib/python3.12/site-packages/httpx/_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+.venv/lib/python3.12/site-packages/httpx/_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+.venv/lib/python3.12/site-packages/httpx/_client.py:153: in __iter__
+    for chunk in self._stream:
+.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/applications.py:1229: in __call__
+    await self._native_telemetry(
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:429: in __call__
+    await app(
+.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:2930: in app
+    await route.handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:1376: in handle
+    await super().handle(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/routing.py:289: in handle
+    await self.app(scope, receive, send)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:176: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:162: in app
+    response = await f(request)
+.venv/lib/python3.12/site-packages/fastapi/routing.py:763: in app
+    raw_response = await run_endpoint_function(
+.venv/lib/python3.12/site-packages/fastapi/routing.py:384: in run_endpoint_function
+    return await run_in_threadpool(
+.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def missing():
+>       raise NotImplementedError("T-006 HTTP adapter")
+E       NotImplementedError: T-006 HTTP adapter
+
+app/main.py:12: NotImplementedError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/contract/test_auth_api.py::test_register_me_login_logout_and_headers
+FAILED tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[None-register]
+FAILED tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[None-login]
+FAILED tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[None-logout]
+FAILED tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[https://other.example-register]
+FAILED tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[https://other.example-login]
+FAILED tests/contract/test_auth_api.py::test_origin_precedes_body_and_auth[https://other.example-logout]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload0]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload1]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload2]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload3]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload4]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-payload5]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[register-None]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload0]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload1]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload2]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload3]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload4]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-payload5]
+FAILED tests/contract/test_auth_api.py::test_strict_payload_no_writes[login-None]
+FAILED tests/contract/test_auth_api.py::test_malformed_json_and_logout_body
+FAILED tests/contract/test_auth_api.py::test_duplicate_normalization_and_identical_invalid_credentials
+FAILED tests/contract/test_auth_api.py::test_expiry_and_rotation_http - NotIm...
+FAILED tests/contract/test_auth_api.py::test_no_session_me_does_not_require_origin
+FAILED tests/contract/test_auth_api.py::test_http_rollback_sanitizes_internal_error
+FAILED tests/contract/test_auth_api.py::test_concurrent_http_registration - N...
+================== 27 failed, 50 passed, 2 warnings in 3.86s ===================
+
+exit_code=1
+elapsed_seconds=4.174819

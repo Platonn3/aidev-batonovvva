@@ -1,0 +1,706 @@
+cwd: backend
+command: ['.venv/bin/python', '-m', 'pytest']
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 50 items
+
+tests/auth/test_validation.py FFFFFFFFFFFFFFFFFFFFFFF                    [ 46%]
+tests/events/test_route.py ..........                                    [ 66%]
+tests/integration/test_auth_repository.py FFFFFFF                        [ 80%]
+tests/integration/test_migrations.py .                                   [ 82%]
+tests/test_infrastructure.py ....                                        [ 90%]
+tests/test_smoke.py .                                                    [ 92%]
+tests/trips/test_date_validation.py ....                                 [100%]
+
+=================================== FAILURES ===================================
+____________ test_normalized_email_and_significant_password_spaces _____________
+
+    def test_normalized_email_and_significant_password_spaces():
+>       assert credentials({"email": " Anna@Example.com ", "password": " abcdef "}) == (
+            "anna@example.com",
+            " abcdef ",
+        )
+
+tests/auth/test_validation.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': ' Anna@Example.com ', 'password': ' abcdef '}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_________________ test_password_inclusive_boundaries[aaaaaaaa] _________________
+
+password = 'aaaaaaaa'
+
+    @pytest.mark.parametrize("password", ["a" * 8, "🙂" * 128])
+    def test_password_inclusive_boundaries(password):
+>       assert credentials({"email": "a@b", "password": password})[1] == password
+
+tests/auth/test_validation.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@b', 'password': 'aaaaaaaa'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_ test_password_inclusive_boundaries[\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642] _
+
+password = '🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂'
+
+    @pytest.mark.parametrize("password", ["a" * 8, "🙂" * 128])
+    def test_password_inclusive_boundaries(password):
+>       assert credentials({"email": "a@b", "password": password})[1] == password
+
+tests/auth/test_validation.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@b', 'password': '🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+________________________ test_invalid_password[aaaaaaa] ________________________
+
+password = 'aaaaaaa'
+
+    @pytest.mark.parametrize("password", ["a" * 7, "a" * 129, None, 123])
+    def test_invalid_password(password):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": "a@b", "password": password})
+
+tests/auth/test_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@b', 'password': 'aaaaaaa'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_ test_invalid_password[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] _
+
+password = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    @pytest.mark.parametrize("password", ["a" * 7, "a" * 129, None, 123])
+    def test_invalid_password(password):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": "a@b", "password": password})
+
+tests/auth/test_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@b', 'password': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_________________________ test_invalid_password[None] __________________________
+
+password = None
+
+    @pytest.mark.parametrize("password", ["a" * 7, "a" * 129, None, 123])
+    def test_invalid_password(password):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": "a@b", "password": password})
+
+tests/auth/test_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@b', 'password': None}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+__________________________ test_invalid_password[123] __________________________
+
+password = 123
+
+    @pytest.mark.parametrize("password", ["a" * 7, "a" * 129, None, 123])
+    def test_invalid_password(password):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": "a@b", "password": password})
+
+tests/auth/test_validation.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@b', 'password': 123}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+____________________________ test_invalid_email[a] _____________________________
+
+email = 'a'
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a', 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+___________________________ test_invalid_email[a@@b] ___________________________
+
+email = 'a@@b'
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@@b', 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+____________________________ test_invalid_email[@b] ____________________________
+
+email = '@b'
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': '@b', 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+____________________________ test_invalid_email[a@] ____________________________
+
+email = 'a@'
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@', 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+__________________________ test_invalid_email[a b@c] ___________________________
+
+email = 'a b@c'
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a b@c', 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+__________________________ test_invalid_email[a\t@b] ___________________________
+
+email = 'a\t@b'
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a\t@b', 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_________________________ test_invalid_email[\u044f@b] _________________________
+
+email = 'я@b'
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'я@b', 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_ test_invalid_email[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b] _
+
+email = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b'
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b', 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+___________________________ test_invalid_email[None] ___________________________
+
+email = None
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': None, 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+___________________________ test_invalid_email[123] ____________________________
+
+email = 123
+
+    @pytest.mark.parametrize(
+        "email", ["a", "a@@b", "@b", "a@", "a b@c", "a\t@b", "я@b", "a" * 253 + "@b", None, 123]
+    )
+    def test_invalid_email(email):
+        with pytest.raises(AuthError) as error:
+>           credentials({"email": email, "password": "Example9!"})
+
+tests/auth/test_validation.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 123, 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+__________________________ test_email_254_characters ___________________________
+
+    def test_email_254_characters():
+        email = "a" * 252 + "@b"
+>       assert len(credentials({"email": email, "password": "Example9!"})[0]) == 254
+
+tests/auth/test_validation.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b', 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_________________________ test_strict_shape[payload0] __________________________
+
+payload = {}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [{}, {"email": "a@b"}, {"email": "a@b", "password": "Example9!", "extra": 1}, [], None],
+    )
+    def test_strict_shape(payload):
+        with pytest.raises(AuthError) as error:
+>           credentials(payload)
+
+tests/auth/test_validation.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_________________________ test_strict_shape[payload1] __________________________
+
+payload = {'email': 'a@b'}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [{}, {"email": "a@b"}, {"email": "a@b", "password": "Example9!", "extra": 1}, [], None],
+    )
+    def test_strict_shape(payload):
+        with pytest.raises(AuthError) as error:
+>           credentials(payload)
+
+tests/auth/test_validation.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@b'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_________________________ test_strict_shape[payload2] __________________________
+
+payload = {'email': 'a@b', 'extra': 1, 'password': 'Example9!'}
+
+    @pytest.mark.parametrize(
+        "payload",
+        [{}, {"email": "a@b"}, {"email": "a@b", "password": "Example9!", "extra": 1}, [], None],
+    )
+    def test_strict_shape(payload):
+        with pytest.raises(AuthError) as error:
+>           credentials(payload)
+
+tests/auth/test_validation.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = {'email': 'a@b', 'extra': 1, 'password': 'Example9!'}
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+_________________________ test_strict_shape[payload3] __________________________
+
+payload = []
+
+    @pytest.mark.parametrize(
+        "payload",
+        [{}, {"email": "a@b"}, {"email": "a@b", "password": "Example9!", "extra": 1}, [], None],
+    )
+    def test_strict_shape(payload):
+        with pytest.raises(AuthError) as error:
+>           credentials(payload)
+
+tests/auth/test_validation.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = []
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+___________________________ test_strict_shape[None] ____________________________
+
+payload = None
+
+    @pytest.mark.parametrize(
+        "payload",
+        [{}, {"email": "a@b"}, {"email": "a@b", "password": "Example9!", "extra": 1}, [], None],
+    )
+    def test_strict_shape(payload):
+        with pytest.raises(AuthError) as error:
+>           credentials(payload)
+
+tests/auth/test_validation.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+payload = None
+
+    def credentials(payload):
+>       raise NotImplementedError("T-005 credentials")
+E       NotImplementedError: T-005 credentials
+
+app/auth/validation.py:5: NotImplementedError
+____________________ test_register_login_storage_and_salts _____________________
+
+service = <app.auth.service.AuthService object at 0x107afd5b0>
+
+    def test_register_login_storage_and_salts(service):
+>       user, token = service.register(" Anna@Example.com ", "Example9!")
+
+tests/integration/test_auth_repository.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.auth.service.AuthService object at 0x107afd5b0>
+email = ' Anna@Example.com ', password = 'Example9!', previous_token = None
+
+    def register(self, email, password, previous_token=None):
+>       raise NotImplementedError("T-005 register")
+E       NotImplementedError: T-005 register
+
+app/auth/service.py:21: NotImplementedError
+_____________ test_duplicate_and_invalid_credentials_do_not_write ______________
+
+service = <app.auth.service.AuthService object at 0x107affcb0>
+
+    def test_duplicate_and_invalid_credentials_do_not_write(service):
+>       user, token = service.register("a@b", "Example9!")
+
+tests/integration/test_auth_repository.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.auth.service.AuthService object at 0x107affcb0>, email = 'a@b'
+password = 'Example9!', previous_token = None
+
+    def register(self, email, password, previous_token=None):
+>       raise NotImplementedError("T-005 register")
+E       NotImplementedError: T-005 register
+
+app/auth/service.py:21: NotImplementedError
+____________________ test_expiry_boundary_and_no_extension _____________________
+
+service = <app.auth.service.AuthService object at 0x107b80ad0>
+
+    def test_expiry_boundary_and_no_extension(service):
+>       _, token = service.register("a@b", "Example9!")
+
+tests/integration/test_auth_repository.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.auth.service.AuthService object at 0x107b80ad0>, email = 'a@b'
+password = 'Example9!', previous_token = None
+
+    def register(self, email, password, previous_token=None):
+>       raise NotImplementedError("T-005 register")
+E       NotImplementedError: T-005 register
+
+app/auth/service.py:21: NotImplementedError
+____________________ test_logout_rotation_and_other_device _____________________
+
+service = <app.auth.service.AuthService object at 0x106ca7bf0>
+
+    def test_logout_rotation_and_other_device(service):
+>       user, old = service.register("a@b", "Example9!")
+
+tests/integration/test_auth_repository.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.auth.service.AuthService object at 0x106ca7bf0>, email = 'a@b'
+password = 'Example9!', previous_token = None
+
+    def register(self, email, password, previous_token=None):
+>       raise NotImplementedError("T-005 register")
+E       NotImplementedError: T-005 register
+
+app/auth/service.py:21: NotImplementedError
+__________________ test_register_rollback_on_session_failure ___________________
+
+service = <app.auth.service.AuthService object at 0x107b818e0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107b81910>
+
+    def test_register_rollback_on_session_failure(service, monkeypatch):
+        def fail(*args, **kwargs):
+            raise RuntimeError("injected transaction failure")
+    
+        monkeypatch.setattr(service.repository, "create_session", fail)
+        with pytest.raises(RuntimeError, match="injected transaction failure"):
+>           service.register("a@b", "Example9!")
+
+tests/integration/test_auth_repository.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.auth.service.AuthService object at 0x107b818e0>, email = 'a@b'
+password = 'Example9!', previous_token = None
+
+    def register(self, email, password, previous_token=None):
+>       raise NotImplementedError("T-005 register")
+E       NotImplementedError: T-005 register
+
+app/auth/service.py:21: NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+service = <app.auth.service.AuthService object at 0x107b818e0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107b81910>
+
+    def test_register_rollback_on_session_failure(service, monkeypatch):
+        def fail(*args, **kwargs):
+            raise RuntimeError("injected transaction failure")
+    
+        monkeypatch.setattr(service.repository, "create_session", fail)
+>       with pytest.raises(RuntimeError, match="injected transaction failure"):
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'injected transaction failure'
+E        Input: 'T-005 register'
+
+tests/integration/test_auth_repository.py:98: AssertionError
+__________________ test_rotation_rollback_on_session_failure ___________________
+
+service = <app.auth.service.AuthService object at 0x107b83ad0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107b83b00>
+
+    def test_rotation_rollback_on_session_failure(service, monkeypatch):
+>       user, old = service.register("a@b", "Example9!")
+
+tests/integration/test_auth_repository.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.auth.service.AuthService object at 0x107b83ad0>, email = 'a@b'
+password = 'Example9!', previous_token = None
+
+    def register(self, email, password, previous_token=None):
+>       raise NotImplementedError("T-005 register")
+E       NotImplementedError: T-005 register
+
+app/auth/service.py:21: NotImplementedError
+______________________ test_real_concurrent_registration _______________________
+
+service = <app.auth.service.AuthService object at 0x107ba5820>
+
+    def test_real_concurrent_registration(service):
+        barrier = Barrier(2)
+    
+        def register():
+            barrier.wait(timeout=10)
+            try:
+                service.register("same@example.com", "Example9!")
+                return "created"
+            except AuthError as error:
+                return error.code
+    
+        with ThreadPoolExecutor(max_workers=2) as pool:
+>           results = list(pool.map(lambda _: register(), range(2)))
+
+tests/integration/test_auth_repository.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+tests/integration/test_auth_repository.py:127: in <lambda>
+    results = list(pool.map(lambda _: register(), range(2)))
+tests/integration/test_auth_repository.py:121: in register
+    service.register("same@example.com", "Example9!")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <app.auth.service.AuthService object at 0x107ba5820>
+email = 'same@example.com', password = 'Example9!', previous_token = None
+
+    def register(self, email, password, previous_token=None):
+>       raise NotImplementedError("T-005 register")
+E       NotImplementedError: T-005 register
+
+app/auth/service.py:21: NotImplementedError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/auth/test_validation.py::test_normalized_email_and_significant_password_spaces
+FAILED tests/auth/test_validation.py::test_password_inclusive_boundaries[aaaaaaaa]
+FAILED tests/auth/test_validation.py::test_password_inclusive_boundaries[\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642\U0001f642]
+FAILED tests/auth/test_validation.py::test_invalid_password[aaaaaaa] - NotImp...
+FAILED tests/auth/test_validation.py::test_invalid_password[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+FAILED tests/auth/test_validation.py::test_invalid_password[None] - NotImplem...
+FAILED tests/auth/test_validation.py::test_invalid_password[123] - NotImpleme...
+FAILED tests/auth/test_validation.py::test_invalid_email[a] - NotImplementedE...
+FAILED tests/auth/test_validation.py::test_invalid_email[a@@b] - NotImplement...
+FAILED tests/auth/test_validation.py::test_invalid_email[@b] - NotImplemented...
+FAILED tests/auth/test_validation.py::test_invalid_email[a@] - NotImplemented...
+FAILED tests/auth/test_validation.py::test_invalid_email[a b@c] - NotImplemen...
+FAILED tests/auth/test_validation.py::test_invalid_email[a\t@b] - NotImplemen...
+FAILED tests/auth/test_validation.py::test_invalid_email[\u044f@b] - NotImple...
+FAILED tests/auth/test_validation.py::test_invalid_email[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b]
+FAILED tests/auth/test_validation.py::test_invalid_email[None] - NotImplement...
+FAILED tests/auth/test_validation.py::test_invalid_email[123] - NotImplemente...
+FAILED tests/auth/test_validation.py::test_email_254_characters - NotImplemen...
+FAILED tests/auth/test_validation.py::test_strict_shape[payload0] - NotImplem...
+FAILED tests/auth/test_validation.py::test_strict_shape[payload1] - NotImplem...
+FAILED tests/auth/test_validation.py::test_strict_shape[payload2] - NotImplem...
+FAILED tests/auth/test_validation.py::test_strict_shape[payload3] - NotImplem...
+FAILED tests/auth/test_validation.py::test_strict_shape[None] - NotImplemente...
+FAILED tests/integration/test_auth_repository.py::test_register_login_storage_and_salts
+FAILED tests/integration/test_auth_repository.py::test_duplicate_and_invalid_credentials_do_not_write
+FAILED tests/integration/test_auth_repository.py::test_expiry_boundary_and_no_extension
+FAILED tests/integration/test_auth_repository.py::test_logout_rotation_and_other_device
+FAILED tests/integration/test_auth_repository.py::test_register_rollback_on_session_failure
+FAILED tests/integration/test_auth_repository.py::test_rotation_rollback_on_session_failure
+FAILED tests/integration/test_auth_repository.py::test_real_concurrent_registration
+================== 30 failed, 20 passed, 2 warnings in 0.81s ===================
+
+exit_code=1
+elapsed_seconds=1.110592

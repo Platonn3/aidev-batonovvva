@@ -1,0 +1,30 @@
+[
+  {
+    "workers": 1,
+    "hashes": 16,
+    "elapsed_seconds": 0.5547229170333594,
+    "hashes_per_second": 28.843228770081275,
+    "process_cpu_seconds": 1.935225
+  },
+  {
+    "workers": 2,
+    "hashes": 16,
+    "elapsed_seconds": 0.4230569580104202,
+    "hashes_per_second": 37.819966548348106,
+    "process_cpu_seconds": 2.44243
+  },
+  {
+    "workers": 4,
+    "hashes": 16,
+    "elapsed_seconds": 0.3751008329563774,
+    "hashes_per_second": 42.65519720096364,
+    "process_cpu_seconds": 2.589549
+  },
+  {
+    "workers": 8,
+    "hashes": 16,
+    "elapsed_seconds": 0.4019685840466991,
+    "hashes_per_second": 39.80410568140615,
+    "process_cpu_seconds": 2.6239040000000005
+  }
+]

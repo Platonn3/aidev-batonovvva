@@ -1,0 +1,263 @@
+{
+  "probe_seconds": 0.741668,
+  "remaining_operations": 19,
+  "estimated_sequential_seconds": 14.091692,
+  "token_cost_and_available_budget": "not exposed by tools",
+  "packages": [
+    {
+      "package": "fastapi",
+      "version": "0.165.1",
+      "requires_python": ">=3.11",
+      "elapsed_seconds": 0.741668,
+      "source": "https://pypi.org/pypi/fastapi/json"
+    },
+    {
+      "registry": "pypi",
+      "package": "uvicorn",
+      "version": "0.55.0",
+      "requires_python": ">=3.11",
+      "engines": null,
+      "peer_dependencies": null,
+      "elapsed_seconds": 0.744921,
+      "source": "https://pypi.org/pypi/uvicorn/json"
+    },
+    {
+      "registry": "pypi",
+      "package": "SQLAlchemy",
+      "version": "2.1.10",
+      "requires_python": ">=3.11",
+      "engines": null,
+      "peer_dependencies": null,
+      "elapsed_seconds": 1.23112,
+      "source": "https://pypi.org/pypi/SQLAlchemy/json"
+    },
+    {
+      "registry": "pypi",
+      "package": "alembic",
+      "version": "1.20.1",
+      "requires_python": ">=3.10",
+      "engines": null,
+      "peer_dependencies": null,
+      "elapsed_seconds": 0.55815,
+      "source": "https://pypi.org/pypi/alembic/json"
+    },
+    {
+      "registry": "pypi",
+      "package": "psycopg",
+      "version": "3.3.9",
+      "requires_python": ">=3.10",
+      "engines": null,
+      "peer_dependencies": null,
+      "elapsed_seconds": 0.587924,
+      "source": "https://pypi.org/pypi/psycopg/json"
+    },
+    {
+      "registry": "pypi",
+      "package": "argon2-cffi",
+      "version": "25.1.0",
+      "requires_python": ">=3.8",
+      "engines": null,
+      "peer_dependencies": null,
+      "elapsed_seconds": 0.69476,
+      "source": "https://pypi.org/pypi/argon2-cffi/json"
+    },
+    {
+      "registry": "pypi",
+      "package": "httpx",
+      "version": "0.29.0",
+      "requires_python": ">=3.10",
+      "engines": null,
+      "peer_dependencies": null,
+      "elapsed_seconds": 0.475298,
+      "source": "https://pypi.org/pypi/httpx/json"
+    },
+    {
+      "registry": "pypi",
+      "package": "ruff",
+      "version": "0.17.6",
+      "requires_python": ">=3.7",
+      "engines": null,
+      "peer_dependencies": null,
+      "elapsed_seconds": 1.018833,
+      "source": "https://pypi.org/pypi/ruff/json"
+    },
+    {
+      "registry": "npm",
+      "package": "react",
+      "version": "19.3.1",
+      "requires_python": null,
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "peer_dependencies": null,
+      "elapsed_seconds": 0.473026,
+      "source": "https://registry.npmjs.org/react/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "react-dom",
+      "version": "19.3.1",
+      "requires_python": null,
+      "engines": null,
+      "peer_dependencies": {
+        "react": "^19.3.1"
+      },
+      "elapsed_seconds": 0.388241,
+      "source": "https://registry.npmjs.org/react-dom/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "vite",
+      "version": "8.4.1",
+      "requires_python": null,
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "peer_dependencies": {
+        "tsx": "^4.8.1",
+        "jiti": ">=1.21.0",
+        "less": "^4.0.0",
+        "sass": "^1.70.0",
+        "yaml": "^2.4.2",
+        "stylus": ">=0.54.8",
+        "terser": "^5.16.0",
+        "esbuild": "^0.27.0 || ^0.28.0",
+        "sugarss": "^5.0.0",
+        "@types/node": "^20.19.0 || >=22.12.0",
+        "sass-embedded": "^1.70.0",
+        "@vitejs/devtools": "^0.7.1 || ^0.8.0"
+      },
+      "elapsed_seconds": 0.559466,
+      "source": "https://registry.npmjs.org/vite/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "typescript",
+      "version": "7.0.2",
+      "requires_python": null,
+      "engines": {
+        "node": ">=16.20.0"
+      },
+      "peer_dependencies": null,
+      "elapsed_seconds": 0.379535,
+      "source": "https://registry.npmjs.org/typescript/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "vitest",
+      "version": "5.1.2",
+      "requires_python": null,
+      "engines": {
+        "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+      },
+      "peer_dependencies": {
+        "vite": "^6.4.0 || ^7.0.0 || ^8.0.0",
+        "jsdom": "*",
+        "happy-dom": "*",
+        "@vitest/ui": "5.1.2",
+        "@types/node": "^22.0.0 || >=24.0.0",
+        "@edge-runtime/vm": "*",
+        "@opentelemetry/api": "^1.9.0",
+        "@vitest/coverage-v8": "5.1.2",
+        "@vitest/browser-preview": "5.1.2",
+        "@vitest/coverage-istanbul": "5.1.2",
+        "@vitest/browser-playwright": "5.1.2",
+        "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0"
+      },
+      "elapsed_seconds": 0.59077,
+      "source": "https://registry.npmjs.org/vitest/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "jsdom",
+      "version": "31.0.1",
+      "requires_python": null,
+      "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+      },
+      "peer_dependencies": {
+        "@napi-rs/canvas": "^1.0.13"
+      },
+      "elapsed_seconds": 0.376782,
+      "source": "https://registry.npmjs.org/jsdom/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "@vitejs/plugin-react",
+      "version": "6.3.1",
+      "requires_python": null,
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
+      "peer_dependencies": {
+        "vite": "^8.0.0",
+        "oxc-transform-react": ">=0.152.0 <0.157.0",
+        "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0 || ^0.3.0",
+        "babel-plugin-react-compiler": "^1.0.0"
+      },
+      "elapsed_seconds": 0.618113,
+      "source": "https://registry.npmjs.org/%40vitejs%2Fplugin-react/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "eslint",
+      "version": "10.16.0",
+      "requires_python": null,
+      "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=24"
+      },
+      "peer_dependencies": {
+        "jiti": "*"
+      },
+      "elapsed_seconds": 0.392673,
+      "source": "https://registry.npmjs.org/eslint/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "prettier",
+      "version": "3.10.2",
+      "requires_python": null,
+      "engines": {
+        "node": ">=14"
+      },
+      "peer_dependencies": null,
+      "elapsed_seconds": 0.413661,
+      "source": "https://registry.npmjs.org/prettier/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "@playwright/test",
+      "version": "1.65.2",
+      "requires_python": null,
+      "engines": {
+        "node": ">=20"
+      },
+      "peer_dependencies": null,
+      "elapsed_seconds": 0.654186,
+      "source": "https://registry.npmjs.org/%40playwright%2Ftest/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "@types/react",
+      "version": "19.3.3",
+      "requires_python": null,
+      "engines": null,
+      "peer_dependencies": {},
+      "elapsed_seconds": 0.554495,
+      "source": "https://registry.npmjs.org/%40types%2Freact/latest"
+    },
+    {
+      "registry": "npm",
+      "package": "@types/react-dom",
+      "version": "19.3.0",
+      "requires_python": null,
+      "engines": null,
+      "peer_dependencies": {
+        "@types/react": "^19.3.0"
+      },
+      "elapsed_seconds": 0.588692,
+      "source": "https://registry.npmjs.org/%40types%2Freact-dom/latest"
+    }
+  ],
+  "total_elapsed_seconds": 11.301978
+}

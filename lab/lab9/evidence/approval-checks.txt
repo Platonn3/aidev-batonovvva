@@ -1,0 +1,4 @@
+Approval synchronization: local Markdown links, whitespace, git diff --check, T002 accepted / T003 in progress / T004-T008 not started
+Documents checked: 15
+PASS
+exit_code=0

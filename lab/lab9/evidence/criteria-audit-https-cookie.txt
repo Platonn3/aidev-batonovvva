@@ -1,0 +1,7 @@
+cwd: .
+command: ['make', 'test-https-cookie']
+backend/.venv/bin/python scripts/https_cookie_check.py
+{"result":"PASS","browser":"159.0.8154.6","secure":true,"httpOnly":true,"sameSite":"Lax","sessionCookie":true,"jsCannotRead":true,"oldTokenDenied":true}
+
+exit_code=0
+elapsed_seconds=1.717555

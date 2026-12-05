@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-12-05 14:28:10 UTC",
+  "observed_at_ekaterinburg": "2026-12-05 19:28:10",
+  "stage": "late in implementation; initial session snapshot unavailable",
+  "plan": "plus",
+  "primary": {
+    "usedPercent": 26,
+    "windowDurationMins": 300,
+    "resetsAt": 1796497998
+  },
+  "secondary": {
+    "usedPercent": 55,
+    "windowDurationMins": 10080,
+    "resetsAt": 1796888288
+  },
+  "ordinary_usage_allowed": true,
+  "exact_tokens_and_money": "not exposed; account percentages are not per-operation or per-chat usage"
+}

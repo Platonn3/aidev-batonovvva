@@ -1,0 +1,161 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #1c2523;
+  background: #f7f5f0;
+  font-size: 16px;
+  line-height: 1.5;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.mate {
+  color: #0e7c66;
+}
+.auth {
+  max-width: 468px;
+  margin: 0 auto;
+  padding: 64px 24px 40px;
+}
+.intro {
+  text-align: center;
+  color: #55635e;
+  margin: 24px 0;
+}
+.card {
+  margin-top: 32px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e4e1d8;
+  border-radius: 14px;
+}
+h1 {
+  margin: 0 0 24px;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+form {
+  display: flex;
+  flex-direction: column;
+}
+label {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #e4e1d8;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  margin-bottom: 20px;
+  color: #1c2523;
+  background: #fff;
+}
+input[aria-invalid="true"] {
+  border-color: #b92a2a;
+}
+button {
+  min-height: 48px;
+  min-width: 44px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  background: #0e7c66;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover {
+  background: #0b6553;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+a {
+  color: #0e7c66;
+  text-underline-offset: 3px;
+}
+.switch {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+:focus-visible {
+  outline: 3px solid #0e7c66;
+  outline-offset: 3px;
+}
+.error {
+  background: #fbe7e7;
+  color: #b92a2a;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+.field-error {
+  color: #b92a2a;
+  font-size: 14px;
+  margin: -12px 0 20px;
+}
+.shell {
+  max-width: 1208px;
+  padding: 24px;
+  margin: auto;
+}
+.shell header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.account {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.secondary {
+  background: #fff;
+  border-color: #e4e1d8;
+  color: #0e7c66;
+}
+.secondary:hover {
+  background: #e1f0ec;
+}
+@media (max-width: 480px) {
+  .auth {
+    padding-top: 32px;
+  }
+  .card {
+    padding: 24px;
+  }
+  .account {
+    gap: 12px;
+  }
+}

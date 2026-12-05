@@ -13,3 +13,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
+
+.local/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+coverage/

@@ -1,0 +1,22 @@
+{
+  "source": "Installed playwright-core/browsers.json; launches verified by E2E",
+  "playwright_version": "1.65.2",
+  "browsers": [
+    {
+      "name": "chromium",
+      "revision": "1255",
+      "browserVersion": "159.0.8154.6"
+    },
+    {
+      "name": "firefox",
+      "revision": "1572",
+      "browserVersion": "159.0"
+    },
+    {
+      "name": "webkit",
+      "revision": "2388",
+      "browserVersion": "27.2"
+    }
+  ],
+  "limitations": "Not the last two major versions of actual Chrome/Firefox/Safari. WebKit is not Safari."
+}

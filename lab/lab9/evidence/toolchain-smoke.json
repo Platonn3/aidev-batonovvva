@@ -1,0 +1,129 @@
+{
+  "elapsed_seconds": 20.207953,
+  "results": [
+    {
+      "command": [
+        "python3.12",
+        "-m",
+        "venv",
+        "<TEMP>/venv"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 1.775172
+    },
+    {
+      "command": [
+        "<TEMP>/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "<TEMP>/candidate.lock"
+      ],
+      "exit_code": 0,
+      "stdout": "Collecting fastapi==0.165.1 (from -r <TEMP>/candidate.lock (line 1))\n  Using cached fastapi-0.165.1-py3-none-any.whl.metadata (27 kB)\nCollecting uvicorn==0.55.0 (from -r <TEMP>/candidate.lock (line 2))\n  Using cached uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)\nCollecting SQLAlchemy==2.1.10 (from -r <TEMP>/candidate.lock (line 3))\n  Using cached sqlalchemy-2.1.10-cp312-cp312-macosx_11_0_arm64.whl.metadata (9.7 kB)\nCollecting alembic==1.20.1 (from -r <TEMP>/candidate.lock (line 4))\n  Using cached alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)\nCollecting psycopg==3.3.9 (from -r <TEMP>/candidate.lock (line 5))\n  Using cached psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)\nCollecting argon2-cffi==25.1.0 (from -r <TEMP>/candidate.lock (line 6))\n  Using cached argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)\nCollecting httpx==0.29.0 (from -r <TEMP>/candidate.lock (line 7))\n  Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)\nCollecting ruff==0.17.6 (from -r <TEMP>/candidate.lock (line 8))\n  Using cached ruff-0.17.6-py3-none-macosx_11_0_arm64.whl.metadata (20 kB)\nCollecting pytest==8.3.5 (from -r <TEMP>/candidate.lock (line 9))\n  Using cached pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)\nCollecting httpcore==1.0.9 (from -r <TEMP>/candidate.lock (line 10))\n  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)\nCollecting psycopg-binary==3.3.9 (from -r <TEMP>/candidate.lock (line 11))\n  Using cached psycopg_binary-3.3.9-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)\nCollecting annotated-doc==0.0.7 (from -r <TEMP>/candidate.lock (line 12))\n  Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)\nCollecting anyio==4.16.0 (from -r <TEMP>/candidate.lock (line 13))\n  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)\nCollecting click==8.5.1 (from -r <TEMP>/candidate.lock (line 14))\n  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)\nCollecting h11==0.16.0 (from -r <TEMP>/candidate.lock (line 15))\n  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)\nCollecting idna==3.21 (from -r <TEMP>/candidate.lock (line 16))\n  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)\nCollecting opentelemetry-api==1.46.1 (from -r <TEMP>/candidate.lock (line 17))\n  Using cached opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)\nCollecting pluggy==1.7.0 (from -r <TEMP>/candidate.lock (line 18))\n  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)\nCollecting pydantic==2.14.4 (from -r <TEMP>/candidate.lock (line 19))\n  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)\nCollecting pydantic_core==2.50.5 (from -r <TEMP>/candidate.lock (line 20))\n  Using cached pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl.metadata (6.6 kB)\nCollecting starlette==1.10.0 (from -r <TEMP>/candidate.lock (line 21))\n  Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)\nCollecting typing_extensions==4.16.0 (from -r <TEMP>/candidate.lock (line 22))\n  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)\nCollecting typing-inspection==0.4.5 (from -r <TEMP>/candidate.lock (line 23))\n  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)\nCollecting argon2-cffi-bindings==26.2.0 (from -r <TEMP>/candidate.lock (line 24))\n  Using cached argon2_cffi_bindings-26.2.0-cp310-abi3-macosx_11_0_arm64.whl.metadata (7.6 kB)\nCollecting certifi==2026.11.20 (from -r <TEMP>/candidate.lock (line 25))\n  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)\nCollecting iniconfig==2.3.1 (from -r <TEMP>/candidate.lock (line 26))\n  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)\nCollecting Mako==1.4.3 (from -r <TEMP>/candidate.lock (line 27))\n  Using cached mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)\nCollecting packaging==26.4 (from -r <TEMP>/candidate.lock (line 28))\n  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)\nCollecting annotated-types==0.8.0 (from -r <TEMP>/candidate.lock (line 29))\n  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)\nCollecting cffi==2.1.1 (from -r <TEMP>/candidate.lock (line 30))\n  Using cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.5 kB)\nCollecting MarkupSafe==3.0.4 (from -r <TEMP>/candidate.lock (line 31))\n  Using cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)\nCollecting pycparser==3.12 (from -r <TEMP>/candidate.lock (line 32))\n  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)\nUsing cached fastapi-0.165.1-py3-none-any.whl (159 kB)\nUsing cached uvicorn-0.55.0-py3-none-any.whl (87 kB)\nUsing cached sqlalchemy-2.1.10-cp312-cp312-macosx_11_0_arm64.whl (2.5 MB)\nUsing cached alembic-1.20.1-py3-none-any.whl (270 kB)\nUsing cached psycopg-3.3.9-py3-none-any.whl (219 kB)\nUsing cached argon2_cffi-25.1.0-py3-none-any.whl (14 kB)\nUsing cached httpx-0.29.0-py3-none-any.whl (73 kB)\nUsing cached ruff-0.17.6-py3-none-macosx_11_0_arm64.whl (9.6 MB)\nUsing cached pytest-8.3.5-py3-none-any.whl (343 kB)\nUsing cached httpcore-1.0.9-py3-none-any.whl (78 kB)\nUsing cached psycopg_binary-3.3.9-cp312-cp312-macosx_11_0_arm64.whl (4.1 MB)\nUsing cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)\nUsing cached anyio-4.16.0-py3-none-any.whl (134 kB)\nUsing cached click-8.5.1-py3-none-any.whl (126 kB)\nUsing cached h11-0.16.0-py3-none-any.whl (37 kB)\nUsing cached idna-3.21-py3-none-any.whl (69 kB)\nUsing cached opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)\nUsing cached pluggy-1.7.0-py3-none-any.whl (27 kB)\nUsing cached pydantic-2.14.4-py3-none-any.whl (494 kB)\nUsing cached pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl (2.1 MB)\nUsing cached starlette-1.10.0-py3-none-any.whl (80 kB)\nUsing cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nUsing cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)\nUsing cached argon2_cffi_bindings-26.2.0-cp310-abi3-macosx_11_0_arm64.whl (24 kB)\nUsing cached certifi-2026.11.20-py3-none-any.whl (127 kB)\nUsing cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nUsing cached mako-1.4.3-py3-none-any.whl (80 kB)\nUsing cached packaging-26.4-py3-none-any.whl (140 kB)\nUsing cached annotated_types-0.8.0-py3-none-any.whl (13 kB)\nUsing cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl (184 kB)\nUsing cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl (12 kB)\nUsing cached pycparser-3.12-py3-none-any.whl (62 kB)\nInstalling collected packages: typing_extensions, ruff, pycparser, psycopg-binary, pluggy, packaging, MarkupSafe, iniconfig, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, SQLAlchemy, pytest, pydantic_core, psycopg, opentelemetry-api, Mako, httpcore, cffi, anyio, starlette, pydantic, httpx, argon2-cffi-bindings, alembic, fastapi, argon2-cffi\nSuccessfully installed Mako-1.4.3 MarkupSafe-3.0.4 SQLAlchemy-2.1.10 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 fastapi-0.165.1 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 iniconfig-2.3.1 opentelemetry-api-1.46.1 packaging-26.4 pluggy-1.7.0 psycopg-3.3.9 psycopg-binary-3.3.9 pycparser-3.12 pydantic-2.14.4 pydantic_core-2.50.5 pytest-8.3.5 ruff-0.17.6 starlette-1.10.0 typing-inspection-0.4.5 typing_extensions-4.16.0 uvicorn-0.55.0\n",
+      "stderr": "\n[notice] A new release of pip is available: 24.0 -> 26.3\n[notice] To update, run: /private<TEMP>/venv/bin/python -m pip install --upgrade pip\n",
+      "elapsed_seconds": 8.220039
+    },
+    {
+      "command": [
+        "<TEMP>/venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "No broken requirements found.\n",
+      "stderr": "",
+      "elapsed_seconds": 0.283776
+    },
+    {
+      "command": [
+        "<TEMP>/venv/bin/python",
+        "-c",
+        "from fastapi import FastAPI; from fastapi.testclient import TestClient; from argon2 import PasswordHasher; import sqlalchemy,psycopg,alembic,uvicorn; p=PasswordHasher(); h=p.hash('Example9!'); assert p.verify(h,'Example9!'); assert TestClient(FastAPI()).get('/').status_code==404; print('PASS: FastAPI/TestClient, SQLAlchemy/Psycopg/Alembic/Uvicorn imports, Argon2 verifier')"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: FastAPI/TestClient, SQLAlchemy/Psycopg/Alembic/Uvicorn imports, Argon2 verifier\n",
+      "stderr": "/private<TEMP>/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\n",
+      "elapsed_seconds": 3.143807
+    },
+    {
+      "command": [
+        "npm",
+        "install",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exit_code": 0,
+      "stdout": "\nadded 162 packages in 4s\n",
+      "stderr": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\n",
+      "elapsed_seconds": 3.982192
+    },
+    {
+      "command": [
+        "./node_modules/.bin/tsc",
+        "--project",
+        "tsconfig.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.46191
+    },
+    {
+      "command": [
+        "./node_modules/.bin/vite",
+        "build"
+      ],
+      "exit_code": 0,
+      "stdout": "vite v8.4.1 building client environment for production...\ntransforming...\n✓ 12 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.12 kB │ gzip:  0.12 kB\ndist/assets/index-BYo2l9nK.js  218.63 kB │ gzip: 68.31 kB\n\n✓ built in 65ms\n",
+      "stderr": "",
+      "elapsed_seconds": 0.706029
+    },
+    {
+      "command": [
+        "./node_modules/.bin/vitest",
+        "run",
+        "smoke.test.ts"
+      ],
+      "exit_code": 0,
+      "stdout": "\n RUN  v5.1.2 /private<TEMP>/frontend\n\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\n   Start at  16:20:41\n   Duration  257ms (import 76%, tests 14%, transform 9%, worker 1%)\n\n",
+      "stderr": "",
+      "elapsed_seconds": 0.501524
+    },
+    {
+      "command": [
+        "./node_modules/.bin/playwright",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Version 1.65.2\n",
+      "stderr": "",
+      "elapsed_seconds": 0.329768
+    },
+    {
+      "command": [
+        "./node_modules/.bin/eslint",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v10.16.0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.193906
+    },
+    {
+      "command": [
+        "./node_modules/.bin/prettier",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "3.10.2\n",
+      "stderr": "",
+      "elapsed_seconds": 0.133658
+    }
+  ]
+}

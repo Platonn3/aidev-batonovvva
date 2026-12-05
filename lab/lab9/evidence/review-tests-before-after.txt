@@ -1,0 +1,152 @@
+diff --git a/backend/tests/contract/test_auth_api.py b/backend/tests/contract/test_auth_api.py
+index 941c790..a1b4d00 100644
+--- a/backend/tests/contract/test_auth_api.py
++++ b/backend/tests/contract/test_auth_api.py
+@@ -4,7 +4,7 @@ from threading import Barrier
+ import pytest
+ from fastapi.testclient import TestClient
+ from sqlalchemy import create_engine, text
+-from app.db import TEST_URL, DEV_URL, migrate, validate_test_database
++from app.db import configured_test_database, migrate
+ from app.main import create_auth_app
+ 
+ ORIGIN = "https://testserver"
+@@ -13,9 +13,9 @@ PAIR = {"email": "anna@example.com", "password": "Example9!"}
+ 
+ @pytest.fixture
+ def app():
+-    validate_test_database(TEST_URL, DEV_URL)
+-    migrate(TEST_URL, "head")
+-    engine = create_engine(TEST_URL)
++    url = configured_test_database()
++    migrate(url, "head")
++    engine = create_engine(url)
+     with engine.begin() as conn:
+         conn.execute(text("TRUNCATE sessions, users CASCADE"))
+     now = [datetime(2026, 12, 5, tzinfo=timezone.utc)]
+@@ -174,3 +174,36 @@ def test_concurrent_http_registration(app):
+ 
+     with ThreadPoolExecutor(max_workers=2) as pool:
+         assert sorted(pool.map(register, range(2))) == [201, 409]
++
++
++@pytest.mark.parametrize(
++    "password,expected", [("a" * 7, 400), ("a" * 8, 201), ("🙂" * 128, 201), ("a" * 129, 400)]
++)
++def test_password_boundaries_map_to_http_and_no_write(client, app, password, expected):
++    before = snapshot(app)
++    response = client.post(
++        "/api/v1/auth/register", json={"email": "boundary@example.com", "password": password}
++    )
++    assert response.status_code == expected
++    if expected == 400:
++        assert "password" in [field["field"] for field in response.json()["error"]["fields"]]
++        assert snapshot(app) == before
++    else:
++        assert (
++            client.post(
++                "/api/v1/auth/login", json={"email": "boundary@example.com", "password": password}
++            ).status_code
++            == 200
++        )
++
++
++@pytest.mark.parametrize("length,expected", [(254, 201), (255, 400)])
++def test_email_boundary_maps_to_http(client, app, length, expected):
++    before = snapshot(app)
++    response = client.post(
++        "/api/v1/auth/register", json={"email": "a" * (length - 2) + "@b", "password": "Example9!"}
++    )
++    assert response.status_code == expected
++    if expected == 400:
++        assert "email" in [field["field"] for field in response.json()["error"]["fields"]]
++        assert snapshot(app) == before
+diff --git a/backend/tests/integration/test_auth_repository.py b/backend/tests/integration/test_auth_repository.py
+index 6956319..286af8f 100644
+--- a/backend/tests/integration/test_auth_repository.py
++++ b/backend/tests/integration/test_auth_repository.py
+@@ -7,14 +7,14 @@ import pytest
+ from argon2 import PasswordHasher
+ from sqlalchemy import create_engine, text
+ from app.auth.service import AuthService, AuthError
+-from app.db import TEST_URL, DEV_URL, migrate, validate_test_database
++from app.db import configured_test_database, migrate
+ 
+ 
+ @pytest.fixture
+ def service():
+-    validate_test_database(TEST_URL, DEV_URL)
+-    migrate(TEST_URL, "head")
+-    engine = create_engine(TEST_URL)
++    url = configured_test_database()
++    migrate(url, "head")
++    engine = create_engine(url)
+     with engine.begin() as conn:
+         conn.execute(text("TRUNCATE sessions, users CASCADE"))
+     now = [datetime(2026, 12, 5, tzinfo=timezone.utc)]
+diff --git a/backend/tests/performance/auth.js b/backend/tests/performance/auth.js
+index e5e601e..8b7fba7 100644
+--- a/backend/tests/performance/auth.js
++++ b/backend/tests/performance/auth.js
+@@ -11,7 +11,7 @@ if (!prefix) throw new Error('RUN_PREFIX must identify an isolated load run');
+ export const options = {
+   scenarios: { auth: { executor: 'constant-vus', vus: Number(__ENV.VUS || 50), duration: `${duration}s`, gracefulStop: '30s' } },
+   insecureSkipTLSVerify: true,
+-  thresholds: { http_req_duration: ['p(95)<=500'], auth_errors: ['count==0'] },
++  thresholds: __ENV.PHASE === 'warmup' ? { auth_errors: ['count==0'] } : { http_req_duration: ['p(95)<=500'], auth_errors: ['count==0'] },
+ };
+ export function setup() { return { deadline: Date.now() + duration * 1000 }; }
+ export default function(data) {
+diff --git a/frontend/tests/e2e/auth.spec.ts b/frontend/tests/e2e/auth.spec.ts
+index 676efbe..6a1ee80 100644
+--- a/frontend/tests/e2e/auth.spec.ts
++++ b/frontend/tests/e2e/auth.spec.ts
+@@ -67,3 +67,48 @@ test("form layout and accessible controls at 360px", async ({ page }) => {
+   });
+   expect((await page.request.get("/api/v1/unknown")).status()).toBe(404);
+ });
++
++test("network logout failure preserves user; pending login blocks duplicate submission", async ({
++  page,
++}) => {
++  const email = `network-${test.info().project.name}-${Date.now()}@example.com`;
++  await page.goto("/register");
++  await page.getByLabel("Электронная почта").fill(email);
++  await page.getByLabel("Пароль").fill("Example9!");
++  await page.getByRole("button", { name: "Зарегистрироваться" }).click();
++  await expect(page.getByText(email, { exact: true })).toBeVisible();
++  await page.route("**/api/v1/auth/logout", (route) => route.abort("failed"));
++  await page.getByRole("button", { name: "Выйти" }).click();
++  await expect(page.getByRole("alert")).toBeVisible();
++  await expect(page.getByText(email, { exact: true })).toBeVisible();
++  await page.unroute("**/api/v1/auth/logout");
++  await page.getByRole("button", { name: "Выйти" }).click();
++  await expect(page.getByRole("button", { name: "Войти" })).toBeVisible();
++  let release!: () => void;
++  let requests = 0;
++  const pending = new Promise<void>((resolve) => {
++    release = resolve;
++  });
++  await page.route("**/api/v1/auth/login", async (route) => {
++    requests++;
++    await pending;
++    await route.continue();
++  });
++  await page.getByLabel("Электронная почта").fill(email);
++  await page.getByLabel("Пароль").fill("Example9!");
++  await page.getByRole("button", { name: "Войти" }).click();
++  await expect.poll(() => requests).toBe(1);
++  await expect(page.getByRole("button", { name: "Войти" })).toBeDisabled();
++  await page.locator("form").evaluate((form) => {
++    form.dispatchEvent(
++      new Event("submit", { bubbles: true, cancelable: true }),
++    );
++    form.dispatchEvent(
++      new Event("submit", { bubbles: true, cancelable: true }),
++    );
++  });
++  expect(requests).toBe(1);
++  release();
++  await expect(page.getByText(email, { exact: true })).toBeVisible();
++  expect(requests).toBe(1);
++});

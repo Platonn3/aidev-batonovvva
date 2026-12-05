@@ -1,0 +1,197 @@
+[
+  {
+    "file": "approval-checks.txt",
+    "exit_code": 0,
+    "elapsed_seconds": null
+  },
+  {
+    "file": "backend-resolution.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 10.406623
+  },
+  {
+    "file": "baseline.txt",
+    "exit_code": 0,
+    "elapsed_seconds": null
+  },
+  {
+    "file": "frontend-resolution.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 17.588273
+  },
+  {
+    "file": "plan-checks.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 0.030324
+  },
+  {
+    "file": "review-regressions-green.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 5.950215
+  },
+  {
+    "file": "review-regressions-red.txt",
+    "exit_code": 1,
+    "elapsed_seconds": 3.457635
+  },
+  {
+    "file": "review-runtime-e2e.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 9.793092
+  },
+  {
+    "file": "review-runtime-tls.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 0.900844
+  },
+  {
+    "file": "t004-check-failure-1.txt",
+    "exit_code": 2,
+    "elapsed_seconds": 2.289095
+  },
+  {
+    "file": "t004-green.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 4.418975
+  },
+  {
+    "file": "t004-red.txt",
+    "exit_code": 1,
+    "elapsed_seconds": 0.665411
+  },
+  {
+    "file": "t004-tls-failure-1.txt",
+    "exit_code": 2,
+    "elapsed_seconds": 0.580764
+  },
+  {
+    "file": "t004-tls.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 0.582442
+  },
+  {
+    "file": "t005-green.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 4.371897
+  },
+  {
+    "file": "t005-red-corrected.txt",
+    "exit_code": 1,
+    "elapsed_seconds": 1.110592
+  },
+  {
+    "file": "t005-red.txt",
+    "exit_code": 1,
+    "elapsed_seconds": 1.440889
+  },
+  {
+    "file": "t006-green.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 5.420925
+  },
+  {
+    "file": "t006-load-smoke-failure-1.txt",
+    "exit_code": 2,
+    "elapsed_seconds": 4.166067
+  },
+  {
+    "file": "t006-load-smoke.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 4.032366
+  },
+  {
+    "file": "t006-red-setup-failure.txt",
+    "exit_code": 1,
+    "elapsed_seconds": 4.174819
+  },
+  {
+    "file": "t006-red.txt",
+    "exit_code": 1,
+    "elapsed_seconds": 8.41367
+  },
+  {
+    "file": "t007-check-failure-1.txt",
+    "exit_code": 2,
+    "elapsed_seconds": 4.043073
+  },
+  {
+    "file": "t007-e2e-cleanup-failure.txt",
+    "exit_code": 2,
+    "elapsed_seconds": 8.721668
+  },
+  {
+    "file": "t007-e2e-firefox-failure.txt",
+    "exit_code": 2,
+    "elapsed_seconds": 15.762309
+  },
+  {
+    "file": "t007-e2e.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 8.533685
+  },
+  {
+    "file": "t007-green.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 6.006348
+  },
+  {
+    "file": "t007-red.txt",
+    "exit_code": 1,
+    "elapsed_seconds": 0.928745
+  },
+  {
+    "file": "t008-clean-backend.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 5.767337
+  },
+  {
+    "file": "t008-clean-frontend.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 1.869323
+  },
+  {
+    "file": "t008-clean-install-backend.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 10.343784
+  },
+  {
+    "file": "t008-final-check-after-clean-install.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 7.070812
+  },
+  {
+    "file": "t008-final-check.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 6.420324
+  },
+  {
+    "file": "t008-final-e2e.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 10.191371
+  },
+  {
+    "file": "t008-https-cookie.txt",
+    "exit_code": 0,
+    "elapsed_seconds": 1.580625
+  },
+  {
+    "file": "t008-load-diagnostic-2.txt",
+    "exit_code": 1,
+    "elapsed_seconds": 22.687392
+  },
+  {
+    "file": "t008-load-diagnostic.txt",
+    "exit_code": 1,
+    "elapsed_seconds": 24.024747
+  },
+  {
+    "file": "t008-load-final.txt",
+    "exit_code": 2,
+    "elapsed_seconds": 364.834718
+  },
+  {
+    "file": "t008-load.txt",
+    "exit_code": 2,
+    "elapsed_seconds": 364.021795
+  }
+]

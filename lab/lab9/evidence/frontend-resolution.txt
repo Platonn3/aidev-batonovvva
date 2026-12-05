@@ -1,0 +1,6 @@
+Command in isolated temporary directory: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+up to date in 17s
+
+exit_code=0
+elapsed_seconds=17.588273

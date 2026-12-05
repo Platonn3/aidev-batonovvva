@@ -1,0 +1,14 @@
+{
+  "command": [
+    "docker",
+    "run",
+    "--rm",
+    "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+    "postgres",
+    "--version"
+  ],
+  "exit_code": 0,
+  "stdout": "postgres (PostgreSQL) 17.12\n",
+  "stderr": "Unable to find image 'postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73' locally\ndocker.io/library/postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73: Pulling from library/postgres\nb676e8dda7b6: Pulling fs layer\n93f7e7f92102: Pulling fs layer\n1556f653026c: Pulling fs layer\nf86e4657755a: Pulling fs layer\n4af753d0f2d9: Pulling fs layer\nf875252804ca: Pulling fs layer\ndfbf9407261c: Pulling fs layer\n1fcf7eae97e4: Pulling fs layer\nb676e8dda7b6: Download complete\n93f7e7f92102: Download complete\nf86e4657755a: Download complete\nf86e4657755a: Pull complete\n1fcf7eae97e4: Download complete\n4af753d0f2d9: Download complete\nf875252804ca: Download complete\ndfbf9407261c: Download complete\n93f7e7f92102: Pull complete\ndfbf9407261c: Pull complete\n1556f653026c: Download complete\nb676e8dda7b6: Pull complete\n1fcf7eae97e4: Pull complete\n4af753d0f2d9: Pull complete\nf875252804ca: Pull complete\n1556f653026c: Pull complete\nDigest: sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73\nStatus: Downloaded newer image for postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73\n",
+  "elapsed_seconds": 8.597215
+}

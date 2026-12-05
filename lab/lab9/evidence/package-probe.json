@@ -1,0 +1,7 @@
+{
+  "package": "fastapi",
+  "version": "0.165.1",
+  "requires_python": ">=3.11",
+  "elapsed_seconds": 0.741668,
+  "source": "https://pypi.org/pypi/fastapi/json"
+}
