@@ -95,7 +95,7 @@ def test_register_rollback_on_session_failure(service, monkeypatch):
         raise RuntimeError("injected transaction failure")
 
     monkeypatch.setattr(service.repository, "create_session", fail)
-    with pytest.raises(RuntimeError):
+    with pytest.raises(RuntimeError, match="injected transaction failure"):
         service.register("a@b", "Example9!")
     assert count(service, "users") == count(service, "sessions") == 0
 
@@ -107,7 +107,7 @@ def test_rotation_rollback_on_session_failure(service, monkeypatch):
         raise RuntimeError("injected transaction failure")
 
     monkeypatch.setattr(service.repository, "create_session", fail)
-    with pytest.raises(RuntimeError):
+    with pytest.raises(RuntimeError, match="injected transaction failure"):
         service.login("a@b", "Example9!", old)
     assert service.current(old) == user and count(service, "sessions") == 1
 
