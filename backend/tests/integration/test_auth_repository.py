@@ -7,14 +7,14 @@ import pytest
 from argon2 import PasswordHasher
 from sqlalchemy import create_engine, text
 from app.auth.service import AuthService, AuthError
-from app.db import TEST_URL, DEV_URL, migrate, validate_test_database
+from app.db import configured_test_database, migrate
 
 
 @pytest.fixture
 def service():
-    validate_test_database(TEST_URL, DEV_URL)
-    migrate(TEST_URL, "head")
-    engine = create_engine(TEST_URL)
+    url = configured_test_database()
+    migrate(url, "head")
+    engine = create_engine(url)
     with engine.begin() as conn:
         conn.execute(text("TRUNCATE sessions, users CASCADE"))
     now = [datetime(2026, 12, 5, tzinfo=timezone.utc)]

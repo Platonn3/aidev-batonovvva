@@ -1,6 +1,7 @@
 """Local HTTPS only. Private key stays in ignored .local/."""
 
 import os
+import socket
 import ssl
 import subprocess
 import sys
@@ -48,4 +49,9 @@ config = uvicorn.Config(
 )
 config.load()
 config.ssl.minimum_version = ssl.TLSVersion.TLSv1_2
-uvicorn.Server(config).run()
+server = uvicorn.Server(config)
+if "TRAVELMATE_LISTEN_FD" in os.environ:
+    listener = socket.socket(fileno=int(os.environ["TRAVELMATE_LISTEN_FD"]))
+    server.run(sockets=[listener])
+else:
+    server.run()

@@ -67,3 +67,48 @@ test("form layout and accessible controls at 360px", async ({ page }) => {
   });
   expect((await page.request.get("/api/v1/unknown")).status()).toBe(404);
 });
+
+test("network logout failure preserves user; pending login blocks duplicate submission", async ({
+  page,
+}) => {
+  const email = `network-${test.info().project.name}-${Date.now()}@example.com`;
+  await page.goto("/register");
+  await page.getByLabel("Электронная почта").fill(email);
+  await page.getByLabel("Пароль").fill("Example9!");
+  await page.getByRole("button", { name: "Зарегистрироваться" }).click();
+  await expect(page.getByText(email, { exact: true })).toBeVisible();
+  await page.route("**/api/v1/auth/logout", (route) => route.abort("failed"));
+  await page.getByRole("button", { name: "Выйти" }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await expect(page.getByText(email, { exact: true })).toBeVisible();
+  await page.unroute("**/api/v1/auth/logout");
+  await page.getByRole("button", { name: "Выйти" }).click();
+  await expect(page.getByRole("button", { name: "Войти" })).toBeVisible();
+  let release!: () => void;
+  let requests = 0;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/v1/auth/login", async (route) => {
+    requests++;
+    await pending;
+    await route.continue();
+  });
+  await page.getByLabel("Электронная почта").fill(email);
+  await page.getByLabel("Пароль").fill("Example9!");
+  await page.getByRole("button", { name: "Войти" }).click();
+  await expect.poll(() => requests).toBe(1);
+  await expect(page.getByRole("button", { name: "Войти" })).toBeDisabled();
+  await page.locator("form").evaluate((form) => {
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    );
+    form.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true }),
+    );
+  });
+  expect(requests).toBe(1);
+  release();
+  await expect(page.getByText(email, { exact: true })).toBeVisible();
+  expect(requests).toBe(1);
+});

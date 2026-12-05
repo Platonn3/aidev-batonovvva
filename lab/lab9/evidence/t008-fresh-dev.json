@@ -1,0 +1,14 @@
+{
+  "command": "make dev against a newly created isolated dev-smoke DB, without frontend/dist",
+  "database_is_ephemeral": true,
+  "register_status": 201,
+  "tables": [
+    "alembic_version",
+    "sessions",
+    "users"
+  ],
+  "result": "PASS",
+  "exit_code": 0,
+  "startup_output": "backend/.venv/bin/python scripts/dev.py\n\n> travelmate-frontend@0.1.0 dev\n> vite --host 127.0.0.1 --strictPort\n\n\n  VITE v8.4.1  ready in 635 ms\n\n  ➜  Local:   http://127.0.0.1:5173/\nmake: *** [dev] Terminated: 15\n",
+  "elapsed_seconds": 1.8948422499815933
+}

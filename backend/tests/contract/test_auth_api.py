@@ -4,7 +4,7 @@ from threading import Barrier
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
-from app.db import TEST_URL, DEV_URL, migrate, validate_test_database
+from app.db import configured_test_database, migrate
 from app.main import create_auth_app
 
 ORIGIN = "https://testserver"
@@ -13,9 +13,9 @@ PAIR = {"email": "anna@example.com", "password": "Example9!"}
 
 @pytest.fixture
 def app():
-    validate_test_database(TEST_URL, DEV_URL)
-    migrate(TEST_URL, "head")
-    engine = create_engine(TEST_URL)
+    url = configured_test_database()
+    migrate(url, "head")
+    engine = create_engine(url)
     with engine.begin() as conn:
         conn.execute(text("TRUNCATE sessions, users CASCADE"))
     now = [datetime(2026, 12, 5, tzinfo=timezone.utc)]
@@ -174,3 +174,36 @@ def test_concurrent_http_registration(app):
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         assert sorted(pool.map(register, range(2))) == [201, 409]
+
+
+@pytest.mark.parametrize(
+    "password,expected", [("a" * 7, 400), ("a" * 8, 201), ("🙂" * 128, 201), ("a" * 129, 400)]
+)
+def test_password_boundaries_map_to_http_and_no_write(client, app, password, expected):
+    before = snapshot(app)
+    response = client.post(
+        "/api/v1/auth/register", json={"email": "boundary@example.com", "password": password}
+    )
+    assert response.status_code == expected
+    if expected == 400:
+        assert "password" in [field["field"] for field in response.json()["error"]["fields"]]
+        assert snapshot(app) == before
+    else:
+        assert (
+            client.post(
+                "/api/v1/auth/login", json={"email": "boundary@example.com", "password": password}
+            ).status_code
+            == 200
+        )
+
+
+@pytest.mark.parametrize("length,expected", [(254, 201), (255, 400)])
+def test_email_boundary_maps_to_http(client, app, length, expected):
+    before = snapshot(app)
+    response = client.post(
+        "/api/v1/auth/register", json={"email": "a" * (length - 2) + "@b", "password": "Example9!"}
+    )
+    assert response.status_code == expected
+    if expected == 400:
+        assert "email" in [field["field"] for field in response.json()["error"]["fields"]]
+        assert snapshot(app) == before

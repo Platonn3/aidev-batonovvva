@@ -1,0 +1,49 @@
+diff --git a/backend/tests/contract/test_auth_api.py b/backend/tests/contract/test_auth_api.py
+index 941c790..70cbe82 100644
+--- a/backend/tests/contract/test_auth_api.py
++++ b/backend/tests/contract/test_auth_api.py
+@@ -4,7 +4,7 @@ from threading import Barrier
+ import pytest
+ from fastapi.testclient import TestClient
+ from sqlalchemy import create_engine, text
+-from app.db import TEST_URL, DEV_URL, migrate, validate_test_database
++from app.db import configured_test_database, migrate
+ from app.main import create_auth_app
+ 
+ ORIGIN = "https://testserver"
+@@ -13,9 +13,9 @@ PAIR = {"email": "anna@example.com", "password": "Example9!"}
+ 
+ @pytest.fixture
+ def app():
+-    validate_test_database(TEST_URL, DEV_URL)
+-    migrate(TEST_URL, "head")
+-    engine = create_engine(TEST_URL)
++    url = configured_test_database()
++    migrate(url, "head")
++    engine = create_engine(url)
+     with engine.begin() as conn:
+         conn.execute(text("TRUNCATE sessions, users CASCADE"))
+     now = [datetime(2026, 12, 5, tzinfo=timezone.utc)]
+diff --git a/backend/tests/integration/test_auth_repository.py b/backend/tests/integration/test_auth_repository.py
+index 6956319..286af8f 100644
+--- a/backend/tests/integration/test_auth_repository.py
++++ b/backend/tests/integration/test_auth_repository.py
+@@ -7,14 +7,14 @@ import pytest
+ from argon2 import PasswordHasher
+ from sqlalchemy import create_engine, text
+ from app.auth.service import AuthService, AuthError
+-from app.db import TEST_URL, DEV_URL, migrate, validate_test_database
++from app.db import configured_test_database, migrate
+ 
+ 
+ @pytest.fixture
+ def service():
+-    validate_test_database(TEST_URL, DEV_URL)
+-    migrate(TEST_URL, "head")
+-    engine = create_engine(TEST_URL)
++    url = configured_test_database()
++    migrate(url, "head")
++    engine = create_engine(url)
+     with engine.begin() as conn:
+         conn.execute(text("TRUNCATE sessions, users CASCADE"))
+     now = [datetime(2026, 12, 5, tzinfo=timezone.utc)]

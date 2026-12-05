@@ -1,6 +1,7 @@
 """Serve the built browser client and real API from one localhost origin."""
 
 import os
+import socket
 import sys
 from pathlib import Path
 
@@ -14,11 +15,18 @@ if "--test" in sys.argv:
     validate_test_database(url, os.environ.get("DATABASE_URL", DEV_URL))
 else:
     url = os.environ.get("DATABASE_URL", DEV_URL)
-if not (ROOT / "frontend/dist/index.html").exists():
+if "--dev" not in sys.argv and not (ROOT / "frontend/dist/index.html").exists():
     raise SystemExit("Build the frontend before starting the server")
 migrate(url, "head")
 os.environ["DATABASE_URL"] = url
-os.environ["PUBLIC_ORIGIN"] = "http://localhost:8000"
-uvicorn.run(
+if "--dev" not in sys.argv:
+    os.environ["PUBLIC_ORIGIN"] = "http://localhost:8000"
+config = uvicorn.Config(
     "app.main:create_app", factory=True, host="127.0.0.1", port=8000, access_log=False
 )
+server = uvicorn.Server(config)
+if "TRAVELMATE_LISTEN_FD" in os.environ:
+    listener = socket.socket(fileno=int(os.environ["TRAVELMATE_LISTEN_FD"]))
+    server.run(sockets=[listener])
+else:
+    server.run()

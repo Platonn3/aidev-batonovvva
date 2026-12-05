@@ -24,7 +24,7 @@ check:
 	cd frontend && npm run typecheck && npm test && npm run build && npm run lint
 
 dev:
-	python3.12 scripts/dev.py
+	backend/.venv/bin/python scripts/dev.py
 
 test-tls:
 	backend/.venv/bin/python scripts/tls_check.py
@@ -44,3 +44,7 @@ serve-built:
 test-e2e:
 	cd frontend && npm run build
 	backend/.venv/bin/python scripts/e2e.py
+
+.PHONY: test-https-cookie
+test-https-cookie:
+	backend/.venv/bin/python scripts/https_cookie_check.py

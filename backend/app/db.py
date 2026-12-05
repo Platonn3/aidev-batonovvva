@@ -51,4 +51,7 @@ if __name__ == "__main__":
 
 
 def configured_test_database() -> str:
-    raise NotImplementedError("resolve and validate actual test environment")
+    return validate_test_database(
+        os.environ.get("TEST_DATABASE_URL", TEST_URL),
+        os.environ.get("DATABASE_URL", DEV_URL),
+    )

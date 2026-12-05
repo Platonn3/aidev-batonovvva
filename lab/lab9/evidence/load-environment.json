@@ -1,0 +1,71 @@
+{
+  "machine": "arm64",
+  "api_workers": 1,
+  "sqlalchemy_pool_size": 10,
+  "sqlalchemy_max_overflow": 10,
+  "argon2id": {
+    "memory_kib": 65536,
+    "time_cost": 3,
+    "parallelism": 4
+  },
+  "load_profile": "50 VU; warmup60s and measure300s; 6 requests per cycle; pacing1s",
+  "smoke_seconds": 4.032366,
+  "full_run_wall_estimate_seconds": 365,
+  "comparison": "smoke validates one cycle; full run length is fixed by approved profile, not extrapolated from CPU or monetary cost",
+  "tokens_and_cost": "unavailable",
+  "commands": [
+    {
+      "command": [
+        "sysctl",
+        "-n",
+        "hw.ncpu"
+      ],
+      "exit_code": 0,
+      "stdout": "8\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exit_code": 0,
+      "stdout": "17179869184\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sw_vers",
+        "-productVersion"
+      ],
+      "exit_code": 0,
+      "stdout": "27.0.1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{{json .NCPU}} {{json .MemTotal}}"
+      ],
+      "exit_code": 0,
+      "stdout": "8 8218316800\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{json .}}",
+        "travelmate-lab9-db-1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"BlockIO\":\"2.61MB / 115MB\",\"CPUPerc\":\"1.26%\",\"Container\":\"travelmate-lab9-db-1\",\"ID\":\"c31f90c3639f\",\"MemPerc\":\"0.50%\",\"MemUsage\":\"39.44MiB / 7.654GiB\",\"Name\":\"travelmate-lab9-db-1\",\"NetIO\":\"1.8MB / 1.73MB\",\"PIDs\":\"6\"}\n",
+      "stderr": ""
+    }
+  ]
+}

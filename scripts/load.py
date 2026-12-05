@@ -1,7 +1,6 @@
 """Run the approved workload against a separate local load database."""
 
 import os
-import socket
 import subprocess
 import sys
 import time
@@ -25,26 +24,26 @@ if (
     }
 ):
     raise SystemExit("Load database must be separate from dev/test")
-migrate(url, "head")
+from local_runtime import local_server
+
 env = {**os.environ, "DATABASE_URL": url, "PUBLIC_ORIGIN": "https://localhost:8443"}
-server = subprocess.Popen(
-    [sys.executable, str(ROOT / "scripts/serve_tls.py")],
+with local_server(
+    "serve_tls.py",
+    8443,
     env=env,
-    stdout=subprocess.DEVNULL,
-    stderr=subprocess.DEVNULL,
-)
-try:
-    deadline = time.monotonic() + 15
-    while True:
-        try:
-            with socket.create_connection(("127.0.0.1", 8443), timeout=0.1):
-                break
-        except OSError:
-            if server.poll() is not None or time.monotonic() > deadline:
-                raise RuntimeError("Load server failed to start")
-            time.sleep(0.05)
+    secure=True,
+    before_start=lambda: migrate(url, "head"),
+):
     smoke = "--smoke" in sys.argv
-    steps = [("smoke", 2, 1)] if smoke else [("warmup", 60, 50), ("measure", 300, 50)]
+    steps = (
+        [("smoke", 2, 1)]
+        if smoke
+        else (
+            [("diagnostic", 20, 50)]
+            if "--diagnostic" in sys.argv
+            else [("warmup", 60, 50), ("measure", 300, 50)]
+        )
+    )
     for label, seconds, vus in steps:
         command = [
             "docker",
@@ -58,12 +57,11 @@ try:
             f"VUS={vus}",
             "-e",
             f"RUN_PREFIX=lab9-{label}-{time.time_ns()}",
+            "-e",
+            f"PHASE={label}",
             "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e",
             "run",
             "/scripts/auth.js",
         ]
         print(f"Starting {label}: {vus} users, {seconds}s", flush=True)
         subprocess.run(command, check=True)
-finally:
-    server.terminate()
-    server.wait()

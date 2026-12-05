@@ -2,28 +2,13 @@
 
 import socket
 import ssl
-import subprocess
-import sys
-import time
 import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-process = subprocess.Popen(
-    [sys.executable, str(ROOT / "scripts/serve_tls.py")],
-    stdout=subprocess.DEVNULL,
-    stderr=subprocess.DEVNULL,
-)
-try:
-    deadline = time.monotonic() + 15
-    while True:
-        try:
-            with socket.create_connection(("127.0.0.1", 8443), timeout=0.1):
-                break
-        except OSError:
-            if process.poll() is not None or time.monotonic() > deadline:
-                raise RuntimeError("Local TLS server failed to start")
-            time.sleep(0.05)
+from local_runtime import local_server
+
+with local_server("serve_tls.py", 8443, secure=True):
 
     def handshake(version):
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
@@ -57,6 +42,3 @@ try:
     print(
         "PASS: TLS 1.2 accepted; TLS 1.0/1.1 rejected during handshake (server minimum TLS 1.2)"
     )
-finally:
-    process.terminate()
-    process.wait()

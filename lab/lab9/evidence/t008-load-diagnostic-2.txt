@@ -1,0 +1,138 @@
+cwd: .
+command: ['backend/.venv/bin/python', 'scripts/load.py', '--diagnostic']
+Starting diagnostic: 50 users, 20s
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/auth.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 50s max duration (incl. graceful stop):
+              * auth: 50 looping VUs for 20s (gracefulStop: 30s)
+
+
+running (01.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+auth   [   5% ] 50 VUs  01.0s/20s
+
+running (02.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+auth   [  10% ] 50 VUs  02.0s/20s
+
+running (03.0s), 50/50 VUs, 11 complete and 0 interrupted iterations
+auth   [  15% ] 50 VUs  03.0s/20s
+
+running (04.0s), 50/50 VUs, 49 complete and 0 interrupted iterations
+auth   [  20% ] 50 VUs  04.0s/20s
+
+running (05.0s), 50/50 VUs, 60 complete and 0 interrupted iterations
+auth   [  25% ] 50 VUs  05.0s/20s
+
+running (06.0s), 50/50 VUs, 75 complete and 0 interrupted iterations
+auth   [  30% ] 50 VUs  06.0s/20s
+
+running (07.0s), 50/50 VUs, 92 complete and 0 interrupted iterations
+auth   [  35% ] 50 VUs  07.0s/20s
+
+running (08.0s), 50/50 VUs, 113 complete and 0 interrupted iterations
+auth   [  40% ] 50 VUs  08.0s/20s
+
+running (09.0s), 50/50 VUs, 135 complete and 0 interrupted iterations
+auth   [  45% ] 50 VUs  09.0s/20s
+
+running (10.0s), 50/50 VUs, 157 complete and 0 interrupted iterations
+auth   [  50% ] 50 VUs  10.0s/20s
+
+running (11.0s), 50/50 VUs, 179 complete and 0 interrupted iterations
+auth   [  55% ] 50 VUs  11.0s/20s
+
+running (12.0s), 50/50 VUs, 201 complete and 0 interrupted iterations
+auth   [  60% ] 50 VUs  12.0s/20s
+
+running (13.0s), 50/50 VUs, 223 complete and 0 interrupted iterations
+auth   [  65% ] 50 VUs  13.0s/20s
+
+running (14.0s), 50/50 VUs, 242 complete and 0 interrupted iterations
+auth   [  70% ] 50 VUs  14.0s/20s
+
+running (15.0s), 50/50 VUs, 265 complete and 0 interrupted iterations
+auth   [  75% ] 50 VUs  15.0s/20s
+
+running (16.0s), 50/50 VUs, 273 complete and 0 interrupted iterations
+auth   [  80% ] 50 VUs  16.0s/20s
+
+running (17.0s), 50/50 VUs, 283 complete and 0 interrupted iterations
+auth   [  85% ] 50 VUs  17.0s/20s
+
+running (18.0s), 50/50 VUs, 306 complete and 0 interrupted iterations
+auth   [  90% ] 50 VUs  18.0s/20s
+
+running (19.0s), 50/50 VUs, 326 complete and 0 interrupted iterations
+auth   [  95% ] 50 VUs  19.0s/20s
+
+running (20.0s), 50/50 VUs, 341 complete and 0 interrupted iterations
+auth   [ 100% ] 50 VUs  20.0s/20s
+
+running (21.0s), 04/50 VUs, 388 complete and 0 interrupted iterations
+auth ↓ [ 100% ] 50 VUs  20s
+
+
+  █ THRESHOLDS 
+
+    auth_errors
+    ✓ 'count==0' count=0
+
+    http_req_duration
+    ✗ 'p(95)<=500' p(95)=1s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2259    107.47181/s
+    checks_succeeded...: 100.00% 2259 out of 2259
+    checks_failed......: 0.00%   0 out of 2259
+
+    ✓ expected status and user
+
+    CUSTOM
+    auth_errors....................: 0      0/s
+    login_latency..................: avg=736.17ms min=148.82ms med=621.23ms max=1.28s    p(90)=1.16s    p(95)=1.21s   
+    logout_latency.................: avg=84.15ms  min=22.24ms  med=78.64ms  max=396.78ms p(90)=125.45ms p(95)=161.18ms
+    me_latency.....................: avg=69.47ms  min=13.08ms  med=66.86ms  max=358.61ms p(90)=105.7ms  p(95)=127.1ms 
+    register_latency...............: avg=659.61ms min=112ms    med=588.41ms max=1.41s    p(90)=1.01s    p(95)=1.09s   
+
+    HTTP
+    http_req_duration..............: avg=287.68ms min=13.08ms  med=94.07ms  max=1.41s    p(90)=810.19ms p(95)=1s      
+      { expected_response:true }...: avg=287.68ms min=13.08ms  med=94.07ms  max=1.41s    p(90)=810.19ms p(95)=1s      
+    http_req_failed................: 0.00%  0 out of 2259
+    http_reqs......................: 2259   107.47181/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.59s    min=467.18ms med=2.48s    max=3.99s    p(90)=3.44s    p(95)=3.54s   
+    iterations.....................: 392    18.64938/s
+    vus............................: 4      min=4         max=50
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 853 kB 41 kB/s
+    data_sent......................: 685 kB 33 kB/s
+
+
+
+
+running (21.0s), 00/50 VUs, 392 complete and 0 interrupted iterations
+auth ✓ [ 100% ] 50 VUs  20s
+time="2026-12-05T14:19:58Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/load.py", line 67, in <module>
+    subprocess.run(command, check=True)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', 'run', '--rm', '-v', '<REPOSITORY>/backend/tests/performance:/scripts:ro', '-e', 'WINDOW_SECONDS=20', '-e', 'VUS=50', '-e', 'RUN_PREFIX=lab9-diagnostic-1796480377166162000', '-e', 'PHASE=diagnostic', 'grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e', 'run', '/scripts/auth.js']' returned non-zero exit status 99.
+
+exit_code=1
+elapsed_seconds=22.687392

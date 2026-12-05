@@ -2,16 +2,16 @@ import secrets
 from datetime import UTC, datetime
 from hashlib import sha256
 
-from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from sqlalchemy.exc import IntegrityError
 
 from .errors import AuthError
+from .passwords import Passwords
 from .repository import Repository
 from .validation import credentials
 
-HASHER = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=4)
-DUMMY_HASH = HASHER.hash("not-a-user-password")
+PASSWORDS = Passwords()
+DUMMY_HASH = PASSWORDS.hash("not-a-user-password")
 
 
 def user_json(row):
@@ -41,7 +41,7 @@ class AuthService:
 
     def register(self, email, password, previous_token=None):
         email, password = credentials({"email": email, "password": password})
-        hashed = HASHER.hash(password)
+        hashed = PASSWORDS.hash(password)
         try:
             with self.engine.begin() as conn:
                 user = self.repository.create_user(conn, email, hashed)
@@ -59,7 +59,7 @@ class AuthService:
         with self.engine.connect() as conn:
             user = self.repository.find_user(conn, email)
         try:
-            HASHER.verify(user["password_hash"] if user else DUMMY_HASH, password)
+            PASSWORDS.verify(user["password_hash"] if user else DUMMY_HASH, password)
         except VerifyMismatchError:
             raise AuthError("invalid_credentials") from None
         if not user:

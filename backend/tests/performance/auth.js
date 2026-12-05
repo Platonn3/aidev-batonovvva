@@ -11,7 +11,7 @@ if (!prefix) throw new Error('RUN_PREFIX must identify an isolated load run');
 export const options = {
   scenarios: { auth: { executor: 'constant-vus', vus: Number(__ENV.VUS || 50), duration: `${duration}s`, gracefulStop: '30s' } },
   insecureSkipTLSVerify: true,
-  thresholds: { http_req_duration: ['p(95)<=500'], auth_errors: ['count==0'] },
+  thresholds: __ENV.PHASE === 'warmup' ? { auth_errors: ['count==0'] } : { http_req_duration: ['p(95)<=500'], auth_errors: ['count==0'] },
 };
 export function setup() { return { deadline: Date.now() + duration * 1000 }; }
 export default function(data) {

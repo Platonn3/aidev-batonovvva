@@ -1,7 +1,10 @@
 """HTTP adapter: parse before running blocking service work in a thread."""
 
 import json
+from functools import partial
 
+from anyio import CapacityLimiter
+from anyio.to_thread import run_sync
 from fastapi import Request
 from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
@@ -42,6 +45,8 @@ def error_response(error: AuthError) -> JSONResponse:
 
 
 def install_auth(app, service, public_origin, secure_cookie):
+    auth_limiter = CapacityLimiter(4)
+
     @app.middleware("http")
     async def guard(request, call_next):
         auth_path = request.url.path.startswith("/api/v1/auth/")
@@ -63,8 +68,9 @@ def install_auth(app, service, public_origin, secure_cookie):
             except (ValueError, UnicodeDecodeError):
                 raise AuthError("validation_failed") from None
             email, password = credentials(payload)
-            user, token = await run_in_threadpool(
-                operation, email, password, request.cookies.get("session")
+            user, token = await run_sync(
+                partial(operation, email, password, request.cookies.get("session")),
+                limiter=auth_limiter,
             )
             response = JSONResponse(
                 {"user": user}, status_code=201 if request.url.path.endswith("register") else 200
