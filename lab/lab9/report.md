@@ -242,3 +242,15 @@ Raw pytest traceback содержит конечные пробелы: git diff 
 в обоих случаях fault injection. Это усиливает проверку конкретного сбоя,
 не ослабляет поведение; полный diff сохраняется отдельным тестовым коммитом
 до реализации. Исправленный красный вывод — t005-red-corrected.txt.
+
+## T-005 — правила и PostgreSQL repository
+
+Исправленный красный a1465b8: 30 failed/20 passed, все новые проверки
+выявляют отсутствие поведения. Затем реализованы нормализация/валидация,
+Argon2id (64 MiB, t=3, p=4), 24-часовые серверные сессии, digest токенов,
+отзыв/ротация и транзакционные rollback/гонка UNIQUE. Итог make check:
+50 backend passed + frontend types/test/build/lint, exit 0, 4.371897 с
+(t005-green.txt), меньше 2× пробного 4.418975 с. Тесты после a1465b8 неизменны.
+Внутренняя граница для HTTP: AuthService(engine, clock, token_factory),
+register/login возвращают (User, token), current — User, logout — None;
+AuthError(code, fields) адаптируется HTTP-слоем, repository не владеет commit.
