@@ -35,3 +35,12 @@ test-load:
 
 test-load-smoke:
 	backend/.venv/bin/python scripts/load.py --smoke
+
+.PHONY: serve-built test-e2e
+serve-built:
+	cd frontend && npm run build
+	backend/.venv/bin/python scripts/serve_built.py
+
+test-e2e:
+	cd frontend && npm run build
+	backend/.venv/bin/python scripts/e2e.py

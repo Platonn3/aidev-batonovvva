@@ -1,2 +1,3 @@
 import { createRoot } from "react-dom/client";
-createRoot(document.getElementById("root")!).render(<main />);
+import { App } from "./auth/App";
+createRoot(document.getElementById("root")!).render(<App />);

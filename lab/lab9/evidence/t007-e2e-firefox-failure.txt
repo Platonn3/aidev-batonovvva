@@ -1,0 +1,105 @@
+cwd: .
+command: ['make', 'test-e2e']
+cd frontend && npm run build
+
+> travelmate-frontend@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-LDE2QYgN.css    2.02 kB │ gzip:  0.79 kB
+dist/assets/index-CLR9xDlA.js   223.38 kB │ gzip: 70.21 kB
+
+✓ built in 71ms
+backend/.venv/bin/python scripts/e2e.py
+
+Running 6 tests using 1 worker
+
+(node:63496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (835ms)
+  ✓  2 [chromium] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (193ms)
+(node:63541) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [firefox] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (0ms)
+(node:63546) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  4 [firefox] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (1ms)
+(node:63550) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [webkit] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (1.4s)
+  ✓  6 [webkit] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (540ms)
+
+
+  1) [firefox] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login 
+
+    Error: browserType.launch: Failed to launch the browser process.
+    Browser logs:
+
+    <launching> <USER_HOME>/Library/Caches/ms-playwright/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/playwright_firefoxdev_profile-zuziXs -juggler-pipe -silent
+    <launched> pid=63542
+    [pid=63542][err] *** You are running in headless mode.
+    [pid=63542][err] Could not find profile folder.
+    [pid=63542] <process did exit: exitCode=1, signal=null>
+    [pid=63542] starting temporary directories cleanup
+    Call log:
+      - <launching> <USER_HOME>/Library/Caches/ms-playwright/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/playwright_firefoxdev_profile-zuziXs -juggler-pipe -silent
+      - <launched> pid=63542
+      - [pid=63542][err] *** You are running in headless mode.
+      - [pid=63542][err] Could not find profile folder.
+      - [pid=63542] <process did exit: exitCode=1, signal=null>
+      - [pid=63542] starting temporary directories cleanup
+      - [pid=63542] <gracefully close start>
+      - [pid=63542] <kill>
+      - [pid=63542] <skipped force kill spawnedProcess.killed=false processClosed=true>
+      - [pid=63542] finished temporary directories cleanup
+      - [pid=63542] <gracefully close end>
+
+
+    Error Context: test-results/auth-real-built-UI-registe-bac4e--denied-old-token-and-login-firefox/error-context.md
+
+  2) [firefox] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px ────────
+
+    Error: browserType.launch: Failed to launch the browser process.
+    Browser logs:
+
+    <launching> <USER_HOME>/Library/Caches/ms-playwright/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/playwright_firefoxdev_profile-srFTrl -juggler-pipe -silent
+    <launched> pid=63547
+    [pid=63547][err] *** You are running in headless mode.
+    [pid=63547][err] Could not find profile folder.
+    [pid=63547] <process did exit: exitCode=1, signal=null>
+    [pid=63547] starting temporary directories cleanup
+    Call log:
+      - <launching> <USER_HOME>/Library/Caches/ms-playwright/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/playwright_firefoxdev_profile-srFTrl -juggler-pipe -silent
+      - <launched> pid=63547
+      - [pid=63547][err] *** You are running in headless mode.
+      - [pid=63547][err] Could not find profile folder.
+      - [pid=63547] <process did exit: exitCode=1, signal=null>
+      - [pid=63547] starting temporary directories cleanup
+      - [pid=63547] <gracefully close start>
+      - [pid=63547] <kill>
+      - [pid=63547] <skipped force kill spawnedProcess.killed=false processClosed=true>
+      - [pid=63547] finished temporary directories cleanup
+      - [pid=63547] <gracefully close end>
+
+
+    Error Context: test-results/auth-form-layout-and-accessible-controls-at-360px-firefox/error-context.md
+
+  2 failed
+    [firefox] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login 
+    [firefox] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px ─────────
+  4 passed (14.1s)
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/e2e.py", line 25, in <module>
+    subprocess.run(
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['npx', 'playwright', 'test']' returned non-zero exit status 1.
+make: *** [test-e2e] Error 1
+
+exit_code=2
+elapsed_seconds=15.762309

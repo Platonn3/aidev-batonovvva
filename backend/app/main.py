@@ -1,7 +1,10 @@
 import os
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.auth.routes import install_auth
 from app.auth.service import AuthService
@@ -21,6 +24,15 @@ def create_auth_app(engine=None, public_origin="http://localhost:8000", clock=No
     )
     app.state.auth = service
     install_auth(app, service, public_origin, secure_cookie=origin.scheme == "https")
+    dist = Path(__file__).resolve().parents[2] / "frontend/dist"
+    if dist.is_dir():
+        app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
+
+        def index():
+            return FileResponse(dist / "index.html", headers={"Cache-Control": "no-store"})
+
+        for path in ["/", "/login", "/register"]:
+            app.add_api_route(path, index, methods=["GET"], include_in_schema=False)
     return app
 
 
