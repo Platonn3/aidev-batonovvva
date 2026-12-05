@@ -48,3 +48,7 @@ if __name__ == "__main__":
     url = os.environ.get("TEST_DATABASE_URL", TEST_URL)
     validate_test_database(url, os.environ.get("DATABASE_URL", DEV_URL))
     migrate(url, target)
+
+
+def configured_test_database() -> str:
+    raise NotImplementedError("resolve and validate actual test environment")
