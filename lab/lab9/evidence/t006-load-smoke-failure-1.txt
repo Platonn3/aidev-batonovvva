@@ -1,0 +1,81 @@
+cwd: .
+command: ['make', 'test-load-smoke']
+backend/.venv/bin/python scripts/load.py --smoke
+Starting smoke: 1 users, 2s
+time="2026-12-05T11:35:06Z" level=warning msg="There were unknown fields in the options exported in the script" error="json: unknown field \"gracefulStop\""
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/auth.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 32s max duration (incl. graceful stop):
+              * default: 1 looping VUs for 2s (gracefulStop: 30s)
+
+
+running (01.0s), 1/1 VUs, 19 complete and 0 interrupted iterations
+default   [  50% ] 1 VUs  1.0s/2s
+
+running (02.0s), 1/1 VUs, 39 complete and 0 interrupted iterations
+default   [ 100% ] 1 VUs  2.0s/2s
+
+
+  █ THRESHOLDS 
+
+    auth_errors
+    ✗ 'count==0' count=39
+
+    http_req_duration
+    ✓ 'p(95)<=500' p(95)=43.24ms
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 118    58.499437/s
+    checks_succeeded...: 66.94% 79 out of 118
+    checks_failed......: 33.05% 39 out of 118
+
+    ✗ expected status and user
+      ↳  66% — ✓ 79 / ✗ 39
+
+    CUSTOM
+    auth_errors....................: 39    19.33456/s
+
+    HTTP
+    http_req_duration..............: avg=16.74ms min=2.13ms  med=4.55ms  max=68.84ms p(90)=42.24ms p(95)=43.24ms
+      { expected_response:true }...: avg=16.74ms min=2.13ms  med=4.55ms  max=68.84ms p(90)=42.24ms p(95)=43.24ms
+    http_req_failed................: 0.00% 0 out of 118
+    http_reqs......................: 118   58.499437/s
+
+    EXECUTION
+    iteration_duration.............: avg=50.39ms min=42.28ms med=50.71ms max=90.03ms p(90)=53.18ms p(95)=53.71ms
+    iterations.....................: 40    19.830318/s
+    vus............................: 1     min=1        max=1
+    vus_max........................: 1     min=1        max=1
+
+    NETWORK
+    data_received..................: 41 kB 21 kB/s
+    data_sent......................: 33 kB 16 kB/s
+
+
+
+
+running (02.0s), 0/1 VUs, 40 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  2s
+time="2026-12-05T11:35:09Z" level=error msg="thresholds on metrics 'auth_errors' have been crossed"
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/load.py", line 66, in <module>
+    subprocess.run(command, check=True)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['docker', 'run', '--rm', '-v', '<REPOSITORY>/backend/tests/performance:/scripts:ro', '-e', 'WINDOW_SECONDS=2', '-e', 'VUS=1', '-e', 'RUN_PREFIX=lab9-smoke-1796470506091779000', 'grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e', 'run', '/scripts/auth.js']' returned non-zero exit status 99.
+make: *** [test-load-smoke] Error 1
+
+exit_code=2
+elapsed_seconds=4.166067

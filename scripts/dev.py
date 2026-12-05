@@ -1,5 +1,6 @@
 """Run API and Vite together locally; Ctrl-C stops both."""
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -18,6 +19,7 @@ processes = [
             "8000",
         ],
         cwd=root / "backend",
+        env={**os.environ, "PUBLIC_ORIGIN": "http://127.0.0.1:5173"},
     ),
     subprocess.Popen(["npm", "run", "dev"], cwd=root / "frontend"),
 ]

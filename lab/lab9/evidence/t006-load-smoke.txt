@@ -1,0 +1,75 @@
+cwd: .
+command: ['make', 'test-load-smoke']
+backend/.venv/bin/python scripts/load.py --smoke
+Starting smoke: 1 users, 2s
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/auth.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 32s max duration (incl. graceful stop):
+              * auth: 1 looping VUs for 2s (gracefulStop: 30s)
+
+
+running (01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+auth   [  50% ] 1 VUs  1.0s/2s
+
+running (02.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+auth   [ 100% ] 1 VUs  2.0s/2s
+
+
+  █ THRESHOLDS 
+
+    auth_errors
+    ✓ 'count==0' count=0
+
+    http_req_duration
+    ✓ 'p(95)<=500' p(95)=61.08ms
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12      5.31023/s
+    checks_succeeded...: 100.00% 12 out of 12
+    checks_failed......: 0.00%   0 out of 12
+
+    ✓ expected status and user
+
+    CUSTOM
+    auth_errors....................: 0      0/s
+    login_latency..................: avg=42.8ms  min=39.05ms med=42.8ms  max=46.55ms p(90)=45.8ms  p(95)=46.18ms
+    logout_latency.................: avg=4.03ms  min=2.52ms  med=3.63ms  max=6.33ms  p(90)=5.81ms  p(95)=6.07ms 
+    me_latency.....................: avg=3.26ms  min=2.1ms   med=3.45ms  max=4.04ms  p(90)=3.92ms  p(95)=3.98ms 
+    register_latency...............: avg=61.55ms min=56.89ms med=61.55ms max=66.21ms p(90)=65.28ms p(95)=65.74ms
+
+    HTTP
+    http_req_duration..............: avg=19.82ms min=2.1ms   med=4.32ms  max=66.21ms p(90)=55.85ms p(95)=61.08ms
+      { expected_response:true }...: avg=19.82ms min=2.1ms   med=4.32ms  max=66.21ms p(90)=55.85ms p(95)=61.08ms
+    http_req_failed................: 0.00%  0 out of 12
+    http_reqs......................: 12     5.31023/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.12s   min=1.12s   med=1.12s   max=1.13s   p(90)=1.13s   p(95)=1.13s  
+    iterations.....................: 2      0.885038/s
+    vus............................: 1      min=1       max=1
+    vus_max........................: 1      min=1       max=1
+
+    NETWORK
+    data_received..................: 5.8 kB 2.5 kB/s
+    data_sent......................: 4.8 kB 2.1 kB/s
+
+
+
+
+running (02.3s), 0/1 VUs, 2 complete and 0 interrupted iterations
+auth ✓ [ 100% ] 1 VUs  2s
+
+exit_code=0
+elapsed_seconds=4.032366

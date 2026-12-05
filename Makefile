@@ -28,3 +28,10 @@ dev:
 
 test-tls:
 	backend/.venv/bin/python scripts/tls_check.py
+
+.PHONY: test-load test-load-smoke
+test-load:
+	backend/.venv/bin/python scripts/load.py
+
+test-load-smoke:
+	backend/.venv/bin/python scripts/load.py --smoke
