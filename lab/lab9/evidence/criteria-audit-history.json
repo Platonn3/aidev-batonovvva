@@ -1,0 +1,47 @@
+{
+  "reviewed_commit": "6c00a8892386ebc187cda841d1b2f9a082925803",
+  "missing_deliverables": [],
+  "red_green_history": [
+    {
+      "task": "T-004",
+      "red": "8269789",
+      "green": "2cb034c",
+      "red_precedes_green": true,
+      "tests_unchanged_in_pair": true
+    },
+    {
+      "task": "T-005",
+      "red": "a1465b8",
+      "green": "d9090a3",
+      "red_precedes_green": true,
+      "tests_unchanged_in_pair": true
+    },
+    {
+      "task": "T-006",
+      "red": "4fd7f66",
+      "green": "1a26d6b",
+      "red_precedes_green": true,
+      "tests_unchanged_in_pair": true
+    },
+    {
+      "task": "T-007",
+      "red": "4ea05fd",
+      "green": "bb1ad74",
+      "red_precedes_green": true,
+      "tests_unchanged_in_pair": true
+    }
+  ],
+  "statuses": {
+    "T-003.md": "готов",
+    "T-004.md": "на проверке",
+    "T-005.md": "на проверке",
+    "T-006.md": "на проверке",
+    "T-007.md": "на проверке",
+    "T-008.md": "в работе"
+  },
+  "code_identical_to_saved_final_load": true,
+  "ADR001_unchanged": true,
+  "history_scan": "criteria-audit-secrets.json",
+  "performance": "existing full run t008-load-final.txt is still applicable, unchanged code; p95 1.06s > 500ms, exit2",
+  "overall_acceptance": "NOT MET"
+}

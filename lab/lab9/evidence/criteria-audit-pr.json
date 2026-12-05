@@ -1,0 +1,13 @@
+{
+  "repository": "irit-urfu/aidev-batonovvva",
+  "number": 25,
+  "read_result": "verified",
+  "url": "https://github.com/irit-urfu/aidev-batonovvva/pull/25",
+  "state": "open",
+  "draft": true,
+  "base": "main",
+  "head": "lab9",
+  "head_sha": "6c00a8892386ebc187cda841d1b2f9a082925803",
+  "matches_local_head": true,
+  "elapsed_seconds": 2.033855792018585
+}
