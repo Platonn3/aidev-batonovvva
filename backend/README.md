@@ -1,13 +1,22 @@
-# Backend TravelMate
+# Backend TravelMate — локальный S2
 
-Текущий каркас предназначен для Python 3.12. Установка тестовых зависимостей и запуск из корня репозитория:
+Python 3.12; установка из корня: `make dev-setup`. Зафиксированы прямые и
+транзитивные Python-зависимости в requirements-dev.lock, npm — package-lock.json.
+Node 24.13.1, npm 11.8.0. Docker Desktop должен работать.
 
-```sh
-cd backend
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-dev.lock
-python -m pytest
-```
+`make test-db-up` запускает PostgreSQL 17.12 только на 127.0.0.1:55439.
+Локальные базы: travelmate_dev, travelmate_test, travelmate_load. Trust-auth
+только для локальной разработки, не конфигурация стенда. Пример переменных
+в .env.example; переменные экспортируются оболочкой, .env автоматически не читается.
+`make test-db-upgrade`/`make test-db-downgrade` меняют только test DB;
+совпадение имени test/dev отклоняется независимо от пароля или host alias.
 
-`requirements-dev.lock` фиксирует версии pytest и его зависимостей для Python 3.12. Для повторного запуска в новом терминале достаточно перейти в `backend`, активировать `.venv` и выполнить `python -m pytest`. Приложение, API и база данных пока не реализованы.
+Из backend: `.venv/bin/python -m pytest`. Из корня: `make check`, `make test-db`.
+Интеграционные тесты требуют настоящую отдельную БД; недоступная БД — ошибка.
+Никогда не запускайте тесты на рабочих данных. Миграционный тест удаляет
+только схему тестовой базы. Не запускайте pytest одновременно с E2E/нагрузкой.
+
+`make dev` запускает API и Vite (127.0.0.1:5173, proxy /api); Ctrl-C останавливает
+оба. `make test-tls` запускает временный HTTPS на localhost:8443, проверяет TLS
+и завершает процесс. Самоподписанный локальный сертификат/ключ в .local/tls
+не добавляются в Git. Проверка не доказывает TLS будущего стенда. Деплоя нет.

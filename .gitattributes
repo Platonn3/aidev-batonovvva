@@ -1,0 +1,2 @@
+# Preserve raw test output, whose traceback separators contain trailing spaces.
+lab/lab9/evidence/*.txt -whitespace

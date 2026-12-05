@@ -1,0 +1,28 @@
+cwd: .
+command: ['make', 'test-tls']
+backend/.venv/bin/python scripts/tls_check.py
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/tls_check.py", line 46, in <module>
+    handshake(old)
+  File "<REPOSITORY>/scripts/tls_check.py", line 37, in handshake
+    context.wrap_socket(raw, server_hostname="localhost") as client,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py", line 1042, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py", line 1320, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/tls_check.py", line 49, in <module>
+    raise RuntimeError(
+RuntimeError: Old TLS failed for an unverified reason
+make: *** [test-tls] Error 1
+
+exit_code=2
+elapsed_seconds=0.580764
