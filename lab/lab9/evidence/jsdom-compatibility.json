@@ -1,0 +1,9 @@
+{
+  "package": "jsdom",
+  "version": "26.1.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "source": "https://registry.npmjs.org/jsdom/26.1.0",
+  "elapsed_seconds": 0.684794
+}
