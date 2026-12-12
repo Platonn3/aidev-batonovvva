@@ -44,3 +44,22 @@ class EventRepository:
             .one()
         )
         return event_json(row)
+
+    def update(self, conn, event, values):
+        row = (
+            conn.execute(
+                text(
+                    "UPDATE events SET title=:title,event_date=:event_date,event_time=:event_time,description=:description,location=:location WHERE trip_id=:trip AND id=:id RETURNING *"
+                ),
+                {**values, "trip": event["trip_id"], "id": event["id"]},
+            )
+            .mappings()
+            .one()
+        )
+        return event_json(row)
+
+    def delete(self, conn, event):
+        conn.execute(
+            text("DELETE FROM events WHERE trip_id=:trip AND id=:id"),
+            {"trip": event["trip_id"], "id": event["id"]},
+        )

@@ -65,3 +65,20 @@ class TripRepository:
             }
             for row in rows
         ]
+
+    def update(self, conn, trip_id, values):
+        return (
+            conn.execute(
+                text(
+                    "UPDATE trips SET title=:title,start_date=:start_date,end_date=:end_date,destination=:destination WHERE id=:id RETURNING *"
+                ),
+                {**values, "id": trip_id},
+            )
+            .mappings()
+            .one()
+        )
+
+    def delete(self, conn, trip_id, now):
+        conn.execute(
+            text("UPDATE trips SET deleted_at=:now WHERE id=:id"), {"id": trip_id, "now": now}
+        )

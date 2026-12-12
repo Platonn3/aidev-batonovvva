@@ -76,3 +76,16 @@ dialog::backdrop {
 .modal-content p {
   margin: 0;
 }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.danger {
+  background: #b92a2a;
+  color: #fff;
+}
+.danger:hover {
+  background: #b92a2a;
+  filter: brightness(0.9);
+}

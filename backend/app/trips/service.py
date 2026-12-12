@@ -1,7 +1,13 @@
 """Application transactions for the agreed MVP operations."""
 
-from app.access import active_trip, require_member, require_user
-from app.events.repository import EventRepository
+from app.access import (
+    active_trip,
+    require_event_owner,
+    require_member,
+    require_organizer,
+    require_user,
+)
+from app.events.repository import EventRepository, event_json
 
 from .repository import TripRepository, trip_json
 from .validation import event_payload, trip_payload
@@ -54,3 +60,33 @@ class TripService:
             trip = active_trip(conn, trip_id, lock=True)
             require_member(conn, user_id, trip_id)
             return {"event": self.events.create(conn, trip, user_id, event_payload(payload))}
+
+    def update(self, token, payload, *, trip_id):
+        with self.engine.begin() as conn:
+            user_id = require_user(conn, self.auth, token, write=True)
+            trip = active_trip(conn, trip_id, lock=True)
+            require_organizer(conn, user_id, trip_id)
+            values = trip_payload(payload, current=trip_json(trip))
+            return {"trip": trip_json(self.repository.update(conn, trip["id"], values))}
+
+    def delete(self, token, payload=None, *, trip_id):
+        with self.engine.begin() as conn:
+            user_id = require_user(conn, self.auth, token, write=True)
+            trip = active_trip(conn, trip_id, lock=True)
+            require_organizer(conn, user_id, trip_id)
+            self.repository.delete(conn, trip["id"], self.auth.clock())
+
+    def update_event(self, token, payload, *, trip_id, event_id):
+        with self.engine.begin() as conn:
+            user_id = require_user(conn, self.auth, token, write=True)
+            active_trip(conn, trip_id, lock=True)
+            event = require_event_owner(conn, user_id, trip_id, event_id)
+            values = event_payload(payload, current=event_json(event))
+            return {"event": self.events.update(conn, event, values)}
+
+    def delete_event(self, token, payload=None, *, trip_id, event_id):
+        with self.engine.begin() as conn:
+            user_id = require_user(conn, self.auth, token, write=True)
+            active_trip(conn, trip_id, lock=True)
+            event = require_event_owner(conn, user_id, trip_id, event_id)
+            self.events.delete(conn, event)

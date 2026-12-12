@@ -97,3 +97,8 @@ def install_trips(app, auth, public_origin):
     register("/trips/{trip_id}/invitations", "POST", invitations.create, 201, body=False)
     register("/invitations/{invitation_token}", "GET", invitations.preview)
     register("/invitations/{invitation_token}/join", "POST", invitations.join, body=False)
+
+    register("/trips/{trip_id}", "PATCH", service.update)
+    register("/trips/{trip_id}", "DELETE", service.delete, 204, body=False)
+    register("/trips/{trip_id}/events/{event_id}", "PATCH", service.update_event)
+    register("/trips/{trip_id}/events/{event_id}", "DELETE", service.delete_event, 204, body=False)

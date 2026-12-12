@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { User } from "../shared/api";
 import { request, RequestError } from "../shared/request";
+import { Modal } from "../shared/Modal";
 import { EventForm, type RouteEvent } from "../events/EventForm";
-import type { Trip } from "./Workspace";
 import { InviteDialog } from "../invitations/InviteDialog";
+import { TripForm } from "./TripForm";
+import type { Trip } from "./Workspace";
 type Detail = {
   trip: Trip;
   members: { user: User; role: "organizer" | "participant" }[];
@@ -21,8 +23,20 @@ export function TripDetail({
   const [data, setData] = useState<Detail | null>(null);
   const [error, setError] = useState<RequestError | null>(null);
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [editEvent, setEditEvent] = useState<RouteEvent | null>(null);
   const [inviting, setInviting] = useState(false);
+  const [deleting, setDeleting] = useState<"trip" | RouteEvent | null>(null);
+  const [busy, setBusy] = useState(false);
+  const pending = useRef(false);
   const [version, setVersion] = useState(0);
+  function fail(e: unknown) {
+    setError(
+      e instanceof RequestError
+        ? e
+        : new RequestError(0, "Не удалось выполнить запрос"),
+    );
+  }
   useEffect(() => {
     let active = true;
     request<Detail>(`/trips/${tripId}`)
@@ -33,28 +47,41 @@ export function TripDetail({
         }
       })
       .catch((e) => {
-        if (active)
-          setError(
-            e instanceof RequestError
-              ? e
-              : new RequestError(0, "Не удалось выполнить запрос"),
-          );
+        if (active) fail(e);
       });
     return () => {
       active = false;
     };
   }, [tripId, version]);
-  if (adding)
-    return (
-      <EventForm
-        tripId={tripId}
-        onCancel={() => setAdding(false)}
-        onSaved={() => {
-          setAdding(false);
-          setVersion((v) => v + 1);
-        }}
-      />
-    );
+  async function remove() {
+    if (!deleting || pending.current) return;
+    pending.current = true;
+    setBusy(true);
+    try {
+      await request(
+        `/trips/${tripId}` +
+          (deleting === "trip" ? "" : `/events/${deleting.id}`),
+        "DELETE",
+      );
+      if (deleting === "trip") {
+        onBack();
+      } else {
+        setData((d) =>
+          d
+            ? { ...d, events: d.events.filter((e) => e.id !== deleting.id) }
+            : d,
+        );
+        setDeleting(null);
+        setVersion((v) => v + 1);
+      }
+    } catch (e) {
+      fail(e);
+      setDeleting(null);
+    } finally {
+      pending.current = false;
+      setBusy(false);
+    }
+  }
   if (error)
     return (
       <section>
@@ -76,6 +103,34 @@ export function TripDetail({
       </section>
     );
   if (!data) return <p role="status">Загрузка</p>;
+  if (editing)
+    return (
+      <TripForm
+        initial={data.trip}
+        onCancel={() => setEditing(false)}
+        onSaved={(t) => {
+          setData({ ...data, trip: t });
+          setEditing(false);
+          setVersion((v) => v + 1);
+        }}
+      />
+    );
+  if (adding || editEvent)
+    return (
+      <EventForm
+        tripId={tripId}
+        initial={editEvent || undefined}
+        onCancel={() => {
+          setAdding(false);
+          setEditEvent(null);
+        }}
+        onSaved={() => {
+          setAdding(false);
+          setEditEvent(null);
+          setVersion((v) => v + 1);
+        }}
+      />
+    );
   return (
     <section>
       <div className="trip-card">
@@ -85,12 +140,17 @@ export function TripDetail({
         </p>
         <p>{data.trip.destination}</p>
         {data.trip.organizer_id === user.id && (
-          <button onClick={() => setInviting(true)}>Пригласить</button>
+          <div className="actions">
+            <button className="secondary" onClick={() => setEditing(true)}>
+              Редактировать
+            </button>
+            <button className="danger" onClick={() => setDeleting("trip")}>
+              Удалить
+            </button>
+            <button onClick={() => setInviting(true)}>Пригласить</button>
+          </div>
         )}
       </div>
-      {inviting && (
-        <InviteDialog tripId={tripId} onClose={() => setInviting(false)} />
-      )}
       <div className="trip-card">
         <h2>Участники</h2>
         {data.members.map((m) => (
@@ -115,6 +175,16 @@ export function TripDetail({
             </p>
             <p>{e.description}</p>
             {e.location && <p>{e.location}</p>}
+            {e.owner_id === user.id && (
+              <div className="actions">
+                <button className="secondary" onClick={() => setEditEvent(e)}>
+                  Изменить
+                </button>
+                <button className="danger" onClick={() => setDeleting(e)}>
+                  Удалить
+                </button>
+              </div>
+            )}
           </article>
         ))
       ) : (
@@ -123,6 +193,24 @@ export function TripDetail({
       <button className="secondary" onClick={onBack}>
         К списку поездок
       </button>
+      {inviting && (
+        <InviteDialog tripId={tripId} onClose={() => setInviting(false)} />
+      )}{" "}
+      {deleting && (
+        <Modal onClose={() => setDeleting(null)} busy={busy}>
+          <h2>
+            {deleting === "trip" ? "Удалить поездку?" : "Удалить мероприятие?"}
+          </h2>
+          <p>
+            {deleting === "trip"
+              ? `Поездка «${data.trip.title}» и её маршрут станут недоступны всем участникам. Действие нельзя отменить.`
+              : `Мероприятие «${deleting.title}» будет удалено из маршрута. Действие нельзя отменить.`}
+          </p>
+          <button className="danger" disabled={busy} onClick={remove}>
+            Удалить
+          </button>
+        </Modal>
+      )}
     </section>
   );
 }

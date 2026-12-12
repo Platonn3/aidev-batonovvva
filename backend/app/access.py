@@ -62,3 +62,29 @@ def require_organizer(conn, user_id, trip_id):
     if active_trip(conn, trip_id)["organizer_id"] != user_id:
         raise TripError("forbidden")
     return membership
+
+
+def require_event_owner(conn, user_id, trip_id, event_id):
+    require_member(conn, user_id, trip_id)
+    if (
+        not isinstance(event_id, str)
+        or not event_id.isascii()
+        or not event_id.isdigit()
+        or event_id.startswith("0")
+        or len(event_id) > 19
+        or not 1 <= int(event_id) <= 9223372036854775807
+    ):
+        raise TripError("not_found")
+    row = (
+        conn.execute(
+            text("SELECT * FROM events WHERE trip_id=:trip AND id=:id FOR UPDATE"),
+            {"trip": trip_uuid(trip_id), "id": int(event_id)},
+        )
+        .mappings()
+        .first()
+    )
+    if row is None:
+        raise TripError("not_found")
+    if row["owner_id"] != user_id:
+        raise TripError("forbidden")
+    return row

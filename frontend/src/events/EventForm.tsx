@@ -21,12 +21,16 @@ export function EventForm({
   tripId,
   onSaved,
   onCancel,
+  initial,
 }: {
   tripId: string;
   onSaved: () => void;
   onCancel: () => void;
+  initial?: RouteEvent;
 }) {
-  const [values, setValues] = useState(blank);
+  const [values, setValues] = useState(
+    initial ? { ...initial, location: initial.location || "" } : blank,
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<RequestError | null>(null);
   const pending = useRef(false);
@@ -37,7 +41,18 @@ export function EventForm({
     setBusy(true);
     setError(null);
     try {
-      await request(`/trips/${tripId}/events`, "POST", values);
+      await request(
+        initial
+          ? `/trips/${tripId}/events/${initial.id}`
+          : `/trips/${tripId}/events`,
+        initial ? "PATCH" : "POST",
+        Object.fromEntries(
+          Object.keys(blank).map((key) => [
+            key,
+            values[key as keyof typeof blank],
+          ]),
+        ),
+      );
       onSaved();
     } catch (e) {
       setError(
@@ -59,7 +74,7 @@ export function EventForm({
   };
   return (
     <section className="trip-card">
-      <h1>Новое мероприятие</h1>
+      <h1>{initial ? "Редактировать мероприятие" : "Новое мероприятие"}</h1>
       <form onSubmit={submit} noValidate>
         {Object.entries(labels).map(([key, label]) => (
           <div key={key}>
@@ -93,7 +108,7 @@ export function EventForm({
             {error.message}
           </p>
         )}
-        <button disabled={busy}>Добавить</button>
+        <button disabled={busy}>{initial ? "Сохранить" : "Добавить"}</button>
         <button
           type="button"
           className="secondary"
