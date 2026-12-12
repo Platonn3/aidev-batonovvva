@@ -1,0 +1,17 @@
+command: ['python3.12', '/tmp/travelmate-dev-probe.py']
+cwd: <REPOSITORY>
+PASS: make dev, Vite root 200, API/proxy auth 401, trips 404; isolated test DB
+startup_seconds= 0.896
+backend/.venv/bin/python scripts/dev.py
+
+> travelmate-frontend@0.1.0 dev
+> vite --host 127.0.0.1 --strictPort
+
+
+  VITE v8.4.1  ready in 169 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+
+
+exit_code=0
+elapsed_seconds=1.211378

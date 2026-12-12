@@ -1,0 +1,5 @@
+command: ['sh', '-c', 'command -v k6']
+cwd: <REPOSITORY>
+
+exit_code=1
+elapsed_seconds=0.005400

@@ -1,0 +1,17 @@
+command: ['sh', '-c', 'git rev-parse HEAD main origin/main; git branch --show-current; python3.12 --version; node --version; npm --version; docker compose exec -T db postgres --version; uname -sm; sw_vers; command -v k6; git diff --check']
+cwd: <REPOSITORY>
+b983d71350472a3c0fb654ae65916ec8998574ac
+b983d71350472a3c0fb654ae65916ec8998574ac
+b983d71350472a3c0fb654ae65916ec8998574ac
+lab10
+Python 3.12.3
+v24.13.1
+11.8.0
+postgres (PostgreSQL) 17.12
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+
+exit_code=0
+elapsed_seconds=0.529625
