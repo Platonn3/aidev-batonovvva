@@ -1,0 +1,400 @@
+command: ['.venv/bin/python', '-m', 'pytest', 'tests/mvp/test_s4.py']
+cwd: <REPOSITORY>/backend
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 14 items
+
+tests/mvp/test_s4.py FFFFFFFFFFFFFF                                      [100%]
+
+=================================== FAILURES ===================================
+________________ test_empty_detail_members_and_member_only_list ________________
+
+client = <starlette.testclient.TestClient object at 0x10692a990>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'adf33c6b-1150-45a3-85d9-7dea0fe12350', 'organizer_id': 'b25dcc8b-cc34-43ba-9069-b1705afc795d', ...}
+app = <fastapi.applications.FastAPI object at 0x1079824b0>
+
+    def test_empty_detail_members_and_member_only_list(client, trip, app):
+        base = "/api/v1/trips/" + trip["id"]
+        r = client.get(base)
+>       assert r.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:32: AssertionError
+_______________ test_two_route_responses_numeric_order_and_owner _______________
+
+client = <starlette.testclient.TestClient object at 0x1069ac2f0>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '80af0d21-96f6-4128-b050-7b630d62fde2', 'organizer_id': 'f5116893-0726-4637-95cf-2c12ea81f233', ...}
+
+    def test_two_route_responses_numeric_order_and_owner(client, trip):
+        base = "/api/v1/trips/" + trip["id"]
+        ids = []
+        for _ in range(10):
+            r = client.post(base + "/events", json=EVENT)
+>           assert r.status_code == 201
+E           assert 404 == 201
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:55: AssertionError
+__________ test_invalid_event_has_field_and_no_write[changes0-title] ___________
+
+client = <starlette.testclient.TestClient object at 0x107a3d4f0>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'd94adea3-25c3-4906-bca9-8d305fb86684', 'organizer_id': '0f1eebcf-07a6-48b8-adc6-c091701d53ce', ...}
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'title': ''}, field = 'title'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"title": ""}, "title"),
+            ({"event_date": ""}, "event_date"),
+            ({"event_date": "2027-02-29"}, "event_date"),
+            ({"event_time": "24:00"}, "event_time"),
+            ({"event_time": "9:00"}, "event_time"),
+            ({"description": None}, "description"),
+            ({"owner_id": "fake"}, "owner_id"),
+            ({"location": 2}, "location"),
+        ],
+    )
+    def test_invalid_event_has_field_and_no_write(client, trip, engine, changes, field):
+        base = "/api/v1/trips/" + trip["id"]
+        r = client.post(base + "/events", json={**EVENT, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:88: AssertionError
+________ test_invalid_event_has_field_and_no_write[changes1-event_date] ________
+
+client = <starlette.testclient.TestClient object at 0x107a77590>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '8dcdd345-7018-423f-b5c9-2e14c23d9214', 'organizer_id': 'ca43169a-653d-4a2c-9531-5a77de5bd491', ...}
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'event_date': ''}, field = 'event_date'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"title": ""}, "title"),
+            ({"event_date": ""}, "event_date"),
+            ({"event_date": "2027-02-29"}, "event_date"),
+            ({"event_time": "24:00"}, "event_time"),
+            ({"event_time": "9:00"}, "event_time"),
+            ({"description": None}, "description"),
+            ({"owner_id": "fake"}, "owner_id"),
+            ({"location": 2}, "location"),
+        ],
+    )
+    def test_invalid_event_has_field_and_no_write(client, trip, engine, changes, field):
+        base = "/api/v1/trips/" + trip["id"]
+        r = client.post(base + "/events", json={**EVENT, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:88: AssertionError
+________ test_invalid_event_has_field_and_no_write[changes2-event_date] ________
+
+client = <starlette.testclient.TestClient object at 0x107a74bc0>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '5c940ea9-ee47-4e22-a6d6-a5b64c935760', 'organizer_id': 'bb86b2dc-f648-4e61-8461-202d70abd120', ...}
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'event_date': '2027-02-29'}, field = 'event_date'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"title": ""}, "title"),
+            ({"event_date": ""}, "event_date"),
+            ({"event_date": "2027-02-29"}, "event_date"),
+            ({"event_time": "24:00"}, "event_time"),
+            ({"event_time": "9:00"}, "event_time"),
+            ({"description": None}, "description"),
+            ({"owner_id": "fake"}, "owner_id"),
+            ({"location": 2}, "location"),
+        ],
+    )
+    def test_invalid_event_has_field_and_no_write(client, trip, engine, changes, field):
+        base = "/api/v1/trips/" + trip["id"]
+        r = client.post(base + "/events", json={**EVENT, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:88: AssertionError
+________ test_invalid_event_has_field_and_no_write[changes3-event_time] ________
+
+client = <starlette.testclient.TestClient object at 0x10692b410>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '146ecdf2-2f1e-4a93-8830-f69ec85c9237', 'organizer_id': 'b9c79cff-b8b6-4fc7-8cf8-168f8a7f49d2', ...}
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'event_time': '24:00'}, field = 'event_time'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"title": ""}, "title"),
+            ({"event_date": ""}, "event_date"),
+            ({"event_date": "2027-02-29"}, "event_date"),
+            ({"event_time": "24:00"}, "event_time"),
+            ({"event_time": "9:00"}, "event_time"),
+            ({"description": None}, "description"),
+            ({"owner_id": "fake"}, "owner_id"),
+            ({"location": 2}, "location"),
+        ],
+    )
+    def test_invalid_event_has_field_and_no_write(client, trip, engine, changes, field):
+        base = "/api/v1/trips/" + trip["id"]
+        r = client.post(base + "/events", json={**EVENT, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:88: AssertionError
+________ test_invalid_event_has_field_and_no_write[changes4-event_time] ________
+
+client = <starlette.testclient.TestClient object at 0x107a40ef0>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '250f87c5-c44a-40b9-ab98-6a852f7e36a5', 'organizer_id': 'bbda320e-a2a3-4bce-a825-6cb898d991d3', ...}
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'event_time': '9:00'}, field = 'event_time'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"title": ""}, "title"),
+            ({"event_date": ""}, "event_date"),
+            ({"event_date": "2027-02-29"}, "event_date"),
+            ({"event_time": "24:00"}, "event_time"),
+            ({"event_time": "9:00"}, "event_time"),
+            ({"description": None}, "description"),
+            ({"owner_id": "fake"}, "owner_id"),
+            ({"location": 2}, "location"),
+        ],
+    )
+    def test_invalid_event_has_field_and_no_write(client, trip, engine, changes, field):
+        base = "/api/v1/trips/" + trip["id"]
+        r = client.post(base + "/events", json={**EVENT, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:88: AssertionError
+_______ test_invalid_event_has_field_and_no_write[changes5-description] ________
+
+client = <starlette.testclient.TestClient object at 0x107ad6e70>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '00e4be12-7459-4f86-9203-5a09921fcfe7', 'organizer_id': '7270ce03-076e-4ee7-bbf3-6011ac5655ff', ...}
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'description': None}, field = 'description'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"title": ""}, "title"),
+            ({"event_date": ""}, "event_date"),
+            ({"event_date": "2027-02-29"}, "event_date"),
+            ({"event_time": "24:00"}, "event_time"),
+            ({"event_time": "9:00"}, "event_time"),
+            ({"description": None}, "description"),
+            ({"owner_id": "fake"}, "owner_id"),
+            ({"location": 2}, "location"),
+        ],
+    )
+    def test_invalid_event_has_field_and_no_write(client, trip, engine, changes, field):
+        base = "/api/v1/trips/" + trip["id"]
+        r = client.post(base + "/events", json={**EVENT, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:88: AssertionError
+_________ test_invalid_event_has_field_and_no_write[changes6-owner_id] _________
+
+client = <starlette.testclient.TestClient object at 0x107a6bda0>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'f8fbbf6b-8704-49f6-a343-08b266c39ac9', 'organizer_id': '975539b2-fddb-4d2e-aebf-9d58c0c46d31', ...}
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'owner_id': 'fake'}, field = 'owner_id'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"title": ""}, "title"),
+            ({"event_date": ""}, "event_date"),
+            ({"event_date": "2027-02-29"}, "event_date"),
+            ({"event_time": "24:00"}, "event_time"),
+            ({"event_time": "9:00"}, "event_time"),
+            ({"description": None}, "description"),
+            ({"owner_id": "fake"}, "owner_id"),
+            ({"location": 2}, "location"),
+        ],
+    )
+    def test_invalid_event_has_field_and_no_write(client, trip, engine, changes, field):
+        base = "/api/v1/trips/" + trip["id"]
+        r = client.post(base + "/events", json={**EVENT, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:88: AssertionError
+_________ test_invalid_event_has_field_and_no_write[changes7-location] _________
+
+client = <starlette.testclient.TestClient object at 0x107b09d60>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '4f6d2b86-e5ab-463a-b589-b7980736798d', 'organizer_id': '4c51ef5e-9667-4ea1-96bd-05c4ea8dc7ee', ...}
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'location': 2}, field = 'location'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"title": ""}, "title"),
+            ({"event_date": ""}, "event_date"),
+            ({"event_date": "2027-02-29"}, "event_date"),
+            ({"event_time": "24:00"}, "event_time"),
+            ({"event_time": "9:00"}, "event_time"),
+            ({"description": None}, "description"),
+            ({"owner_id": "fake"}, "owner_id"),
+            ({"location": 2}, "location"),
+        ],
+    )
+    def test_invalid_event_has_field_and_no_write(client, trip, engine, changes, field):
+        base = "/api/v1/trips/" + trip["id"]
+        r = client.post(base + "/events", json={**EVENT, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:88: AssertionError
+_____________ test_location_optional_description_empty_and_bounds ______________
+
+client = <starlette.testclient.TestClient object at 0x107b3faa0>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'ab813f44-0f0a-4c7d-a1c6-94be89b51192', 'organizer_id': '990b2646-5cab-423e-b9f4-3accdf8d74b4', ...}
+
+    def test_location_optional_description_empty_and_bounds(client, trip):
+        event = {k: v for k, v in EVENT.items() if k != "location"}
+        r = client.post(
+            "/api/v1/trips/" + trip["id"] + "/events",
+            json={**event, "event_time": "00:00", "description": ""},
+        )
+>       assert r.status_code == 201 and r.json()["event"]["location"] is None
+E       assert (404 == 201)
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:101: AssertionError
+_____________________ test_parallel_insert_ids_are_unique ______________________
+
+client = <starlette.testclient.TestClient object at 0x1069296d0>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'a8da1b83-7dc5-4945-9943-8bdb84b461ab', 'organizer_id': 'f8eb72bd-ed1d-4e28-b211-f35797d98ade', ...}
+app = <fastapi.applications.FastAPI object at 0x107b5a060>
+
+    def test_parallel_insert_ids_are_unique(client, trip, app):
+        token1 = client.cookies.get("session")
+        other = TestClient(app, base_url="https://testserver", headers={"Origin": "https://testserver"})
+        other.post("/api/v1/auth/login", json={"email": "anna@example.com", "password": "Example9!"})
+        tokens = [token1, other.cookies.get("session")]
+        barrier = Barrier(2)
+
+        def add(token):
+            c = TestClient(
+                app,
+                base_url="https://testserver",
+                headers={"Origin": "https://testserver", "Cookie": "session=" + token},
+            )
+            barrier.wait(timeout=5)
+            r = c.post("/api/v1/trips/" + trip["id"] + "/events", json=EVENT)
+            assert r.status_code == 201
+            return r.json()["event"]["id"]
+
+        with ThreadPoolExecutor(2) as pool:
+>           assert set(pool.map(add, tokens)) == {"1", "2"}
+
+tests/mvp/test_s4.py:129:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:456: in result
+    return self.__get_result()
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+token = '<TOKEN_REDACTED>'
+
+    def add(token):
+        c = TestClient(
+            app,
+            base_url="https://testserver",
+            headers={"Origin": "https://testserver", "Cookie": "session=" + token},
+        )
+        barrier.wait(timeout=5)
+        r = c.post("/api/v1/trips/" + trip["id"] + "/events", json=EVENT)
+>       assert r.status_code == 201
+E       assert 404 == 201
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s4.py:125: AssertionError
+____________________ test_failed_insert_rolls_back_counter _____________________
+
+client = <starlette.testclient.TestClient object at 0x1079574a0>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '2be82665-19dd-4a9a-9ba9-c2466139d9c1', 'organizer_id': 'be7aba50-8d16-4dc5-97b4-b6d55f9e9fe5', ...}
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+
+    def test_failed_insert_rolls_back_counter(client, trip, engine):
+>       assert "events" in inspect(engine).get_table_names()
+E       AssertionError: assert 'events' in ['alembic_version', 'users', 'sessions', 'trips', 'memberships']
+E        +  where ['alembic_version', 'users', 'sessions', 'trips', 'memberships'] = get_table_names()
+E        +    where get_table_names = <sqlalchemy.dialects.postgresql.base.PGInspector object at 0x107ba5f40>.get_table_names
+E        +      where <sqlalchemy.dialects.postgresql.base.PGInspector object at 0x107ba5f40> = inspect(Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test))
+
+tests/mvp/test_s4.py:136: AssertionError
+_________________ <TOKEN_REDACTED> __________________
+
+client = <starlette.testclient.TestClient object at 0x107ba5970>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '45e02670-563e-45f1-9936-d5a87a0eb2b2', 'organizer_id': '4b8cb863-2eb1-4ab3-9f56-9def289be10b', ...}
+app = <fastapi.applications.FastAPI object at 0x107b68fb0>
+
+    def <TOKEN_REDACTED>(client, trip, app):
+        base = "/api/v1/trips/" + trip["id"]
+        assert client.get("/api/v1/trips/not-a-uuid").status_code == 404
+        old = client.cookies.get("session")
+        client.post("/api/v1/auth/logout")
+        guest = TestClient(app, base_url="https://testserver", headers={"Cookie": "session=" + old})
+        for suffix in ["", "/events", "/members"]:
+>           assert guest.get(base + suffix).status_code == 401
+E           AssertionError: assert 404 == 401
+E            +  where 404 = <Response [404 Not Found]>.status_code
+E            +    where <Response [404 Not Found]> = get(('/api/v1/trips/45e02670-563e-45f1-9936-d5a87a0eb2b2' + ''))
+E            +      where get = <starlette.testclient.TestClient object at 0x107957bc0>.get
+
+tests/mvp/test_s4.py:166: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_s4.py::test_empty_detail_members_and_member_only_list
+FAILED tests/mvp/test_s4.py::test_two_route_responses_numeric_order_and_owner
+FAILED tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes0-title]
+FAILED tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes1-event_date]
+FAILED tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes2-event_date]
+FAILED tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes3-event_time]
+FAILED tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes4-event_time]
+FAILED tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes5-description]
+FAILED tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes6-owner_id]
+FAILED tests/mvp/test_s4.py::test_invalid_event_has_field_and_no_write[changes7-location]
+FAILED tests/mvp/test_s4.py::test_location_optional_description_empty_and_bounds
+FAILED tests/mvp/test_s4.py::test_parallel_insert_ids_are_unique - assert 404...
+FAILED tests/mvp/test_s4.py::test_failed_insert_rolls_back_counter - Assertio...
+FAILED tests/mvp/test_s4.py::<TOKEN_REDACTED> - As...
+======================== 14 failed, 2 warnings in 1.24s ========================
+
+exit_code=1
+elapsed_seconds=1.926012
