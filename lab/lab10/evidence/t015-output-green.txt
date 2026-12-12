@@ -1,0 +1,15 @@
+command: ['.venv/bin/python', '-m', 'pytest', 'tests/test_load_output.py']
+cwd: <REPOSITORY>/backend
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 6 items
+
+tests/test_load_output.py ......                                         [100%]
+
+============================== 6 passed in 0.03s ===============================
+
+exit_code=0
+elapsed_seconds=0.232014

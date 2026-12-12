@@ -1,9 +1,23 @@
 """Protect invitation and session secrets in load-tool diagnostics."""
 
+import re
+import subprocess
+
+OPAQUE_TOKEN = re.compile(r"(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])")
+
 
 def redact_load_output(output: str) -> str:
-    raise NotImplementedError("Load diagnostics must redact opaque tokens")
+    return OPAQUE_TOKEN.sub("<TOKEN_REDACTED>", output)
 
 
 def run_load_command(command: list[str]) -> int:
-    raise NotImplementedError("Load output must be redacted while preserving failure status")
+    with subprocess.Popen(
+        command,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+    ) as process:
+        for line in process.stdout:
+            print(redact_load_output(line), end="", flush=True)
+        return process.wait()

@@ -1,7 +1,6 @@
 """Run the approved workload against a separate local load database."""
 
 import os
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -24,6 +23,7 @@ if (
     }
 ):
     raise SystemExit("Load database must be separate from dev/test")
+from load_output import run_load_command
 from local_runtime import local_server
 
 env = {**os.environ, "DATABASE_URL": url, "PUBLIC_ORIGIN": "https://localhost:8443"}
@@ -65,4 +65,6 @@ with local_server(
             f"/scripts/{profile}.js",
         ]
         print(f"Starting {profile}/{label}: {vus} users, {seconds}s", flush=True)
-        subprocess.run(command, check=True)
+        result = run_load_command(command)
+        if result:
+            raise SystemExit(result)
