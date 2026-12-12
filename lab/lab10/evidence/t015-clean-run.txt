@@ -1,0 +1,316 @@
+command: ['backend/.venv/bin/python', 'lab/lab10/evidence/t015-clean-run.py']
+cwd: <REPOSITORY>
+CLEAN SOURCE SHA: a1226b20178c09a6c480f3759b46eea7615ae68a
+Fresh source, fresh venv, npm ci; existing Docker volume and package caches retained.
+Estimate: prior setup12s + check19s + E2E35s + TLS/cookie10s + DB5s =81s; investigate >162s. Monetary budget unavailable.
+
+COMMAND: make dev-setup
+python3.12 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements-dev.lock
+Collecting alembic==1.20.1 (from -r backend/requirements-dev.lock (line 2))
+  Using cached alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting annotated-doc==0.0.7 (from -r backend/requirements-dev.lock (line 3))
+  Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types==0.8.0 (from -r backend/requirements-dev.lock (line 4))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r backend/requirements-dev.lock (line 5))
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting argon2-cffi==25.1.0 (from -r backend/requirements-dev.lock (line 6))
+  Using cached argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting argon2-cffi-bindings==26.2.0 (from -r backend/requirements-dev.lock (line 7))
+  Using cached argon2_cffi_bindings-26.2.0-cp310-abi3-macosx_11_0_arm64.whl.metadata (7.6 kB)
+Collecting certifi==2026.11.20 (from -r backend/requirements-dev.lock (line 8))
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting cffi==2.1.1 (from -r backend/requirements-dev.lock (line 9))
+  Using cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.5 kB)
+Collecting click==8.5.1 (from -r backend/requirements-dev.lock (line 10))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting fastapi==0.165.1 (from -r backend/requirements-dev.lock (line 11))
+  Using cached fastapi-0.165.1-py3-none-any.whl.metadata (27 kB)
+Collecting h11==0.16.0 (from -r backend/requirements-dev.lock (line 12))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting httpcore==1.0.9 (from -r backend/requirements-dev.lock (line 13))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting httpx==0.29.0 (from -r backend/requirements-dev.lock (line 14))
+  Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting idna==3.21 (from -r backend/requirements-dev.lock (line 15))
+  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting iniconfig==2.3.1 (from -r backend/requirements-dev.lock (line 16))
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting Mako==1.4.3 (from -r backend/requirements-dev.lock (line 17))
+  Using cached mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+Collecting MarkupSafe==3.0.4 (from -r backend/requirements-dev.lock (line 18))
+  Using cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Collecting opentelemetry-api==1.46.1 (from -r backend/requirements-dev.lock (line 19))
+  Using cached opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting packaging==26.4 (from -r backend/requirements-dev.lock (line 20))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy==1.7.0 (from -r backend/requirements-dev.lock (line 21))
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting psycopg==3.3.9 (from -r backend/requirements-dev.lock (line 22))
+  Using cached psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+Collecting psycopg-binary==3.3.9 (from -r backend/requirements-dev.lock (line 23))
+  Using cached psycopg_binary-3.3.9-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Collecting pycparser==3.12 (from -r backend/requirements-dev.lock (line 24))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting pydantic==2.14.4 (from -r backend/requirements-dev.lock (line 25))
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic_core==2.50.5 (from -r backend/requirements-dev.lock (line 26))
+  Using cached pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl.metadata (6.6 kB)
+Collecting pytest==8.3.5 (from -r backend/requirements-dev.lock (line 27))
+  Using cached pytest-8.3.5-py3-none-any.whl.metadata (7.6 kB)
+Collecting ruff==0.17.6 (from -r backend/requirements-dev.lock (line 28))
+  Using cached ruff-0.17.6-py3-none-macosx_11_0_arm64.whl.metadata (20 kB)
+Collecting SQLAlchemy==2.1.10 (from -r backend/requirements-dev.lock (line 29))
+  Using cached sqlalchemy-2.1.10-cp312-cp312-macosx_11_0_arm64.whl.metadata (9.7 kB)
+Collecting starlette==1.10.0 (from -r backend/requirements-dev.lock (line 30))
+  Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting typing-inspection==0.4.5 (from -r backend/requirements-dev.lock (line 31))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r backend/requirements-dev.lock (line 32))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting uvicorn==0.55.0 (from -r backend/requirements-dev.lock (line 33))
+  Using cached uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+Using cached alembic-1.20.1-py3-none-any.whl (270 kB)
+Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Using cached argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Using cached argon2_cffi_bindings-26.2.0-cp310-abi3-macosx_11_0_arm64.whl (24 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl (184 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached fastapi-0.165.1-py3-none-any.whl (159 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+Using cached idna-3.21-py3-none-any.whl (69 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached mako-1.4.3-py3-none-any.whl (80 kB)
+Using cached markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl (12 kB)
+Using cached opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached psycopg-3.3.9-py3-none-any.whl (219 kB)
+Using cached psycopg_binary-3.3.9-cp312-cp312-macosx_11_0_arm64.whl (4.1 MB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl (2.1 MB)
+Using cached pytest-8.3.5-py3-none-any.whl (343 kB)
+Using cached ruff-0.17.6-py3-none-macosx_11_0_arm64.whl (9.6 MB)
+Using cached sqlalchemy-2.1.10-cp312-cp312-macosx_11_0_arm64.whl (2.5 MB)
+Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached uvicorn-0.55.0-py3-none-any.whl (87 kB)
+Installing collected packages: typing_extensions, ruff, pycparser, psycopg-binary, pluggy, packaging, MarkupSafe, iniconfig, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, SQLAlchemy, pytest, pydantic_core, psycopg, opentelemetry-api, Mako, httpcore, cffi, anyio, starlette, pydantic, httpx, argon2-cffi-bindings, alembic, fastapi, argon2-cffi
+Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 SQLAlchemy-2.1.10 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 certifi-2026.11.20 cffi-2.1.1 click-8.5.1 fastapi-0.165.1 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 iniconfig-2.3.1 opentelemetry-api-1.46.1 packaging-26.4 pluggy-1.7.0 psycopg-3.3.9 psycopg-binary-3.3.9 pycparser-3.12 pydantic-2.14.4 pydantic_core-2.50.5 pytest-8.3.5 ruff-0.17.6 starlette-1.10.0 typing-inspection-0.4.5 typing_extensions-4.16.0 uvicorn-0.55.0
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: /private/var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/travelmate-t015-clean-ai6v1ajm/backend/.venv/bin/python -m pip install --upgrade pip
+cd frontend && npm ci
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+
+added 175 packages, and audited 176 packages in 1s
+
+47 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+{"target": "dev-setup", "exit_code": 0, "elapsed_seconds": 11.699836666986812}
+
+COMMAND: make test-db-up
+docker compose up -d --wait db
+ Container travelmate-lab9-db-1  Recreate
+ Container travelmate-lab9-db-1  Recreated
+ Container travelmate-lab9-db-1  Starting
+ Container travelmate-lab9-db-1  Started
+ Container travelmate-lab9-db-1  Waiting
+ Container travelmate-lab9-db-1  Healthy
+{"target": "test-db-up", "exit_code": 0, "elapsed_seconds": 2.164058791997377}
+
+COMMAND: make test-db-upgrade
+cd backend && .venv/bin/python -m app.db head
+{"target": "test-db-upgrade", "exit_code": 0, "elapsed_seconds": 2.635751792055089}
+
+COMMAND: make check
+cd backend && .venv/bin/python -m pytest
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: /private/var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/travelmate-t015-clean-ai6v1ajm/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 189 items
+
+tests/auth/test_password_limiter.py .                                    [  0%]
+tests/auth/test_validation.py .......................                    [ 12%]
+tests/contract/test_auth_api.py .................................        [ 30%]
+tests/events/test_route.py ..........                                    [ 35%]
+tests/integration/test_auth_repository.py .......                        [ 39%]
+tests/integration/test_migrations.py .                                   [ 39%]
+tests/mvp/test_error_encoding.py ......                                  [ 42%]
+tests/mvp/test_review.py ......................                          [ 54%]
+tests/mvp/test_s3.py ................                                    [ 62%]
+tests/mvp/test_s4.py ..............                                      [ 70%]
+tests/mvp/test_s5.py .....                                               [ 73%]
+tests/mvp/test_s6.py ................................                    [ 89%]
+tests/test_infrastructure.py ....                                        [ 92%]
+tests/test_load_output.py ......                                         [ 95%]
+tests/test_runtime_safety.py ....                                        [ 97%]
+tests/test_smoke.py .                                                    [ 97%]
+tests/trips/test_date_validation.py ....                                 [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /private/var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/travelmate-t015-clean-ai6v1ajm/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /private/var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/travelmate-t015-clean-ai6v1ajm/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 189 passed, 2 warnings in 14.69s =======================
+backend/.venv/bin/ruff check backend/app backend/migrations scripts
+All checks passed!
+backend/.venv/bin/ruff format --check backend/app backend/migrations scripts
+40 files already formatted
+cd frontend && npm run typecheck && npm test && npm run build && npm run lint
+
+> travelmate-frontend@0.1.0 typecheck
+> tsc --noEmit
+
+
+> travelmate-frontend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /private/var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/travelmate-t015-clean-ai6v1ajm/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  23:12:24
+   Duration  519ms (environment 75%, transform 10%, import 8%, tests 6%, worker 1%)
+
+
+> travelmate-frontend@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 26 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.27 kB
+dist/assets/index-RKQg8_SO.css    3.25 kB │ gzip:  1.09 kB
+dist/assets/index-DYZbf_WH.js   236.63 kB │ gzip: 73.46 kB
+
+✓ built in 348ms
+
+> travelmate-frontend@0.1.0 lint
+> eslint . && prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+{"target": "check", "exit_code": 0, "elapsed_seconds": 20.688941125001293}
+
+COMMAND: make test-db
+cd backend && .venv/bin/python -m pytest tests/integration
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: /private/var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/travelmate-t015-clean-ai6v1ajm/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 8 items
+
+tests/integration/test_auth_repository.py .......                        [ 87%]
+tests/integration/test_migrations.py .                                   [100%]
+
+============================== 8 passed in 1.26s ===============================
+{"target": "test-db", "exit_code": 0, "elapsed_seconds": 1.5042592919780873}
+
+COMMAND: make test-e2e
+cd frontend && npm run build
+
+> travelmate-frontend@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 26 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.27 kB
+dist/assets/index-RKQg8_SO.css    3.25 kB │ gzip:  1.09 kB
+dist/assets/index-DYZbf_WH.js   236.63 kB │ gzip: 73.46 kB
+
+✓ built in 63ms
+backend/.venv/bin/python scripts/e2e.py
+
+Running 39 tests using 1 worker
+
+(node:69611) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (820ms)
+  ✓   2 [chromium] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (189ms)
+  ✓   3 [chromium] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (498ms)
+  ✓   4 [chromium] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (776ms)
+  ✓   5 [chromium] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives login; repeat does not duplicate membership (1.0s)
+  ✓   6 [chromium] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (958ms)
+  ✓   7 [chromium] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (110ms)
+  ✓   8 [chromium] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (444ms)
+  ✓   9 [chromium] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (387ms)
+  ✓  10 [chromium] › tests/e2e/review.spec.ts:83:1 › review: UI orders date, time and numeric ID for multiple route entries (414ms)
+  ✓  11 [chromium] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (427ms)
+  ✓  12 [chromium] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (551ms)
+  ✓  13 [chromium] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (388ms)
+(node:69636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [firefox] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (1.6s)
+  ✓  15 [firefox] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (405ms)
+  ✓  16 [firefox] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (667ms)
+  ✓  17 [firefox] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (1.4s)
+  ✓  18 [firefox] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives login; repeat does not duplicate membership (1.8s)
+  ✓  19 [firefox] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (1.5s)
+  ✓  20 [firefox] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (622ms)
+  ✓  21 [firefox] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (1.3s)
+  ✓  22 [firefox] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (599ms)
+  ✓  23 [firefox] › tests/e2e/review.spec.ts:83:1 › review: UI orders date, time and numeric ID for multiple route entries (614ms)
+  ✓  24 [firefox] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (594ms)
+  ✓  25 [firefox] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (840ms)
+  ✓  26 [firefox] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (588ms)
+(node:69686) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  27 [webkit] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (1.3s)
+  ✓  28 [webkit] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (400ms)
+  ✓  29 [webkit] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (575ms)
+  ✓  30 [webkit] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (1.3s)
+  ✓  31 [webkit] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives login; repeat does not duplicate membership (1.5s)
+  ✓  32 [webkit] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (1.3s)
+  ✓  33 [webkit] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (248ms)
+  ✓  34 [webkit] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (517ms)
+  ✓  35 [webkit] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (525ms)
+  ✓  36 [webkit] › tests/e2e/review.spec.ts:83:1 › review: UI orders date, time and numeric ID for multiple route entries (548ms)
+  ✓  37 [webkit] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (513ms)
+  ✓  38 [webkit] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (760ms)
+  ✓  39 [webkit] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (558ms)
+
+  39 passed (32.9s)
+WARNING: macOS restricted cleanup of temporary browser app-data; directory remains in system temp, no permission changes attempted
+{"target": "test-e2e", "exit_code": 0, "elapsed_seconds": 34.66502849996323}
+
+COMMAND: make test-tls
+backend/.venv/bin/python scripts/tls_check.py
+PASS: TLS 1.2 accepted; TLS 1.0/1.1 rejected during handshake (server minimum TLS 1.2)
+{"target": "test-tls", "exit_code": 0, "elapsed_seconds": 0.9254406669642776}
+
+COMMAND: make test-https-cookie
+backend/.venv/bin/python scripts/https_cookie_check.py
+{"result":"PASS","browser":"159.0.8154.6","secure":true,"httpOnly":true,"sameSite":"Lax","sessionCookie":true,"jsCannotRead":true,"oldTokenDenied":true}
+{"target": "test-https-cookie", "exit_code": 0, "elapsed_seconds": 1.7905619579833}
+All clean-copy commands passed.
+
+exit_code=0
+elapsed_seconds=77.160899

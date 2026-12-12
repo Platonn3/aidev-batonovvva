@@ -1,0 +1,10 @@
+command: ['backend/.venv/bin/python', 'lab/lab10/evidence/t015-argon-benchmark.py']
+cwd: <REPOSITORY>
+{"concurrency": 1, "hashes": 32, "wall_seconds": 1.121702541015111, "hashes_per_second": 28.528062324830657, "theoretical_argon_memory_mib": 64}
+{"estimated_four_runs_seconds": 4.486810164060444, "monetary_budget": "unavailable", "stop_threshold_seconds": 8.973620328120887}
+{"concurrency": 2, "hashes": 32, "wall_seconds": 0.8799911249661818, "hashes_per_second": 36.36400310426968, "theoretical_argon_memory_mib": 128}
+{"concurrency": 4, "hashes": 32, "wall_seconds": 0.7601937500294298, "hashes_per_second": 42.094531820027676, "theoretical_argon_memory_mib": 256}
+{"concurrency": 8, "hashes": 32, "wall_seconds": 0.7891208750079386, "hashes_per_second": 40.5514554404331, "theoretical_argon_memory_mib": 512}
+
+exit_code=0
+elapsed_seconds=3.605528

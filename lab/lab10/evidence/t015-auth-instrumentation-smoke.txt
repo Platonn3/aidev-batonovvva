@@ -1,0 +1,125 @@
+command: ['backend/.venv/bin/python', 'lab/lab10/evidence/t015-auth-diagnostic.py', '--smoke']
+cwd: <REPOSITORY>
+Starting auth/smoke: 1 users, 2s
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: /scripts/auth.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 32s max duration (incl. graceful stop):
+              * auth: 1 looping VUs for 2s (gracefulStop: 30s)
+
+
+running (01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+auth   [  50% ] 1 VUs  1.0s/2s
+
+running (02.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+auth ↓ [ 100% ] 1 VUs  2s
+
+
+  █ THRESHOLDS
+
+    auth_errors
+    ✓ 'count==0' count=0
+
+    http_req_duration
+    ✓ 'p(95)<=500' p(95)=64.73ms
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 12      5.26444/s
+    checks_succeeded...: 100.00% 12 out of 12
+    checks_failed......: 0.00%   0 out of 12
+
+    ✓ expected status and user
+
+    CUSTOM
+    auth_errors....................: 0      0/s
+    login_latency..................: avg=48.77ms min=46.53ms med=48.77ms max=51.02ms p(90)=50.57ms p(95)=50.79ms
+    logout_latency.................: avg=4.21ms  min=2.8ms   med=4.23ms  max=5.56ms  p(90)=5.4ms   p(95)=5.48ms
+    me_latency.....................: avg=3.41ms  min=2.33ms  med=3.55ms  max=4.21ms  p(90)=4.07ms  p(95)=4.14ms
+    register_latency...............: avg=64.74ms min=64.65ms med=64.74ms max=64.83ms p(90)=64.81ms p(95)=64.82ms
+
+    HTTP
+    http_req_duration..............: avg=21.46ms min=2.33ms  med=4.62ms  max=64.83ms p(90)=63.29ms p(95)=64.73ms
+      { expected_response:true }...: avg=21.46ms min=2.33ms  med=4.62ms  max=64.83ms p(90)=63.29ms p(95)=64.73ms
+    http_req_failed................: 0.00%  0 out of 12
+    http_reqs......................: 12     5.26444/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.13s   min=1.13s   med=1.13s   max=1.14s   p(90)=1.14s   p(95)=1.14s
+    iterations.....................: 2      0.877407/s
+    vus............................: 1      min=1       max=1
+    vus_max........................: 1      min=1       max=1
+
+    NETWORK
+    data_received..................: 5.8 kB 2.5 kB/s
+    data_sent......................: 4.8 kB 2.1 kB/s
+
+
+
+
+running (02.3s), 0/1 VUs, 2 complete and 0 interrupted iterations
+auth ✓ [ 100% ] 1 VUs  2s
+AGGREGATE INTERNAL TIMINGS (instrumented diagnostic, not acceptance):
+{
+  "service_current": {
+    "count": 2,
+    "avg_ms": 1.1322499776724726,
+    "p95_ms": 2.260749984998256,
+    "max_ms": 2.260749984998256
+  },
+  "argon_hash": {
+    "count": 1,
+    "avg_ms": 50.30341696692631,
+    "p95_ms": 50.30341696692631,
+    "max_ms": 50.30341696692631
+  },
+  "limited_hash": {
+    "count": 1,
+    "avg_ms": 50.633625010959804,
+    "p95_ms": 50.633625010959804,
+    "max_ms": 50.633625010959804
+  },
+  "service_register": {
+    "count": 1,
+    "avg_ms": 62.21387500409037,
+    "p95_ms": 62.21387500409037,
+    "max_ms": 62.21387500409037
+  },
+  "service_logout": {
+    "count": 1,
+    "avg_ms": 2.0411249715834856,
+    "p95_ms": 2.0411249715834856,
+    "max_ms": 2.0411249715834856
+  },
+  "argon_verify": {
+    "count": 1,
+    "avg_ms": 44.60737499175593,
+    "p95_ms": 44.60737499175593,
+    "max_ms": 44.60737499175593
+  },
+  "limited_verify": {
+    "count": 1,
+    "avg_ms": 44.85029197530821,
+    "p95_ms": 44.85029197530821,
+    "max_ms": 44.85029197530821
+  },
+  "service_login": {
+    "count": 1,
+    "avg_ms": 49.360500008333474,
+    "p95_ms": 49.360500008333474,
+    "max_ms": 49.360500008333474
+  }
+}
+
+exit_code=0
+elapsed_seconds=4.823014

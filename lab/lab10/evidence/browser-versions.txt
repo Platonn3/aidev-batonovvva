@@ -1,0 +1,6 @@
+command: ['python3.12', '/tmp/travelmate-browser-versions.py']
+cwd: <REPOSITORY>
+{ chromium: '159.0.8154.6', firefox: '159.0', webkit: '27.2' }
+
+exit_code=0
+elapsed_seconds=1.879406

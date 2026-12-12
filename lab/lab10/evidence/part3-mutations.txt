@@ -1,0 +1,596 @@
+command: ['backend/.venv/bin/python', 'lab/lab10/evidence/part3-mutations.py']
+cwd: <REPOSITORY>
+...............                                                          [100%]
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 2 warnings in 2.34s
+{"baseline_exit_code": 0, "elapsed_seconds": 2.907021666993387, "command": ["<USER_HOME>/Desktop/\u0438\u0438/aidev-batonovvva/backend/.venv/bin/python", "-m", "pytest", "-q", "tests/mvp/test_s6.py::test_event_owner_not_organizer_and_route_resort", "tests/mvp/test_s4.py::test_two_route_responses_numeric_order_and_owner", "tests/mvp/test_s3.py::test_guest_origin_and_revoked_cookie_a22", "tests/mvp/test_s3.py::test_membership_failure_rolls_back_trip", "tests/mvp/test_part3_acceptance.py::test_trip_patch_every_field_persists_for_both_members", "tests/mvp/test_part3_acceptance.py::test_event_patch_every_field_and_clear_optional_values", "tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes", "tests/mvp/test_part3_acceptance.py::test_add_event_holds_trip_row_lock_during_counter_allocation"]}
+{"estimated_mutant_seconds": 23.256173335947096, "investigation_threshold_seconds": 46.51234667189419, "budget": "tokens/credits unavailable"}
+MUTATION: owner-check COMMAND: ["<USER_HOME>/Desktop/\u0438\u0438/aidev-batonovvva/backend/.venv/bin/python", "-m", "pytest", "-q", "tests/mvp/test_s6.py::test_event_owner_not_organizer_and_route_resort"]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_event_owner_not_organizer_and_route_resort ________________
+
+client = <starlette.testclient.TestClient object at 0x103d85f70>
+setup_trip = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'cecddc4e-346b-4a04-b912-256963bc7076', 'organizer_id': '6f...id': '1', ...}, '<TOKEN_REDACTED>', <starlette.testclient.TestClient object at 0x104d97050>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+
+    def test_event_owner_not_organizer_and_route_resort(client, setup_trip, engine):
+        trip, event, _, member = setup_trip
+        base = "/api/v1/trips/" + trip["id"]
+        path = base + "/events/" + event["id"]
+        before = snapshot(engine)
+>       assert member.patch(path, json={"event_time": "14:00"}).status_code == 403
+E       AssertionError: assert 200 == 403
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = patch('/api/v1/trips/cecddc4e-346b-4a04-b912-256963bc7076/events/1', json={'event_time': '14:00'})
+E        +      where patch = <starlette.testclient.TestClient object at 0x104d97050>.patch
+
+tests/mvp/test_s6.py:74: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_s6.py::test_event_owner_not_organizer_and_route_resort
+1 failed, 2 warnings in 0.24s
+{"name": "owner-check", "file": "app/access.py", "before": "    if row[\"owner_id\"] != user_id:\n", "after": "    if False:  # deliberately disabled owner check\n", "test": "tests/mvp/test_s6.py::test_event_owner_not_organizer_and_route_resort", "exit_code": 1, "elapsed_seconds": 0.7437348330277018}
+MUTATION: numeric-sort COMMAND: ["<USER_HOME>/Desktop/\u0438\u0438/aidev-batonovvva/backend/.venv/bin/python", "-m", "pytest", "-q", "tests/mvp/test_s4.py::test_two_route_responses_numeric_order_and_owner"]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_two_route_responses_numeric_order_and_owner _______________
+
+client = <starlette.testclient.TestClient object at 0x1065d5130>
+trip = {'destination': 'Казань', 'end_date': '2027-06-05', 'id': '1e064a1e-b41e-4289-b9b1-c9d4b3904260', 'organizer_id': '00953173-0620-4649-b9f3-d93714a75739', ...}
+
+    def test_two_route_responses_numeric_order_and_owner(client, trip):
+        base = "/api/v1/trips/" + trip["id"]
+        ids = []
+        for _ in range(10):
+            r = client.post(base + "/events", json=EVENT)
+            assert r.status_code == 201
+            event = r.json()["event"]
+            ids.append(event["id"])
+            assert event == {
+                **EVENT,
+                "id": event["id"],
+                "trip_id": trip["id"],
+                "owner_id": trip["organizer_id"],
+            }
+        for values in [client.get(base).json()["events"], client.get(base + "/events").json()["items"]]:
+>           assert [v["id"] for v in values] == [str(i) for i in range(1, 11)]
+E           AssertionError: assert ['1', '10', '...'4', '5', ...] == ['1', '2', '3...'5', '6', ...]
+E
+E             At index 1 diff: '10' != '2'
+E             Use -v to get more diff
+
+tests/mvp/test_s4.py:65: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_s4.py::test_two_route_responses_numeric_order_and_owner
+1 failed, 2 warnings in 0.23s
+{"name": "numeric-sort", "file": "app/events/route.py", "before": "            int(event[\"id\"]),", "after": "            event[\"id\"],", "test": "tests/mvp/test_s4.py::test_two_route_responses_numeric_order_and_owner", "exit_code": 1, "elapsed_seconds": 0.7345017499756068}
+MUTATION: session-revocation COMMAND: ["<USER_HOME>/Desktop/\u0438\u0438/aidev-batonovvva/backend/.venv/bin/python", "-m", "pytest", "-q", "tests/mvp/test_s3.py::test_guest_origin_and_revoked_cookie_a22"]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_guest_origin_and_revoked_cookie_a22 ___________________
+
+client = <starlette.testclient.TestClient object at 0x1082947a0>
+app = <fastapi.applications.FastAPI object at 0x10929de20>
+
+    def test_guest_origin_and_revoked_cookie_a22(client, app):
+        guest = TestClient(app, base_url="https://testserver")
+        assert (
+            guest.post("/api/v1/trips", json=TRIP, headers={"Origin": "https://testserver"}).status_code
+            == 401
+        )
+        assert guest.post("/api/v1/trips", content="{bad").status_code == 403
+        old = client.cookies.get("session")
+        assert client.post("/api/v1/auth/logout").status_code == 204
+>       assert (
+            guest.post(
+                "/api/v1/trips",
+                json=TRIP,
+                headers={"Origin": "https://testserver", "Cookie": "session=" + old},
+            ).status_code
+            == 401
+        )
+E       AssertionError: assert 201 == 401
+E        +  where 201 = <Response [201 Created]>.status_code
+E        +    where <Response [201 Created]> = post('/api/v1/trips', json={'destination': 'Казань', 'end_date': '2027-06-05', 'start_date': '2027-06-01', 'title': 'Казань'}, headers={'Cookie': 'session=<REDACTED>', 'Origin': 'https://testserver'})
+E        +      where post = <starlette.testclient.TestClient object at 0x1092d2fc0>.post
+
+tests/mvp/test_s3.py:69: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_s3.py::test_guest_origin_and_revoked_cookie_a22 - Asser...
+1 failed, 2 warnings in 0.18s
+{"name": "session-revocation", "file": "app/auth/repository.py", "before": "AND revoked_at IS NULL AND expires_at>:now", "after": "AND expires_at>:now", "test": "tests/mvp/test_s3.py::test_guest_origin_and_revoked_cookie_a22", "exit_code": 1, "elapsed_seconds": 0.6764405000139959}
+MUTATION: atomic-membership COMMAND: ["<USER_HOME>/Desktop/\u0438\u0438/aidev-batonovvva/backend/.venv/bin/python", "-m", "pytest", "-q", "tests/mvp/test_s3.py::test_membership_failure_rolls_back_trip"]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_membership_failure_rolls_back_trip ____________________
+
+client = <starlette.testclient.TestClient object at 0x107d43470>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+
+    def test_membership_failure_rolls_back_trip(client, engine):
+        assert "memberships" in inspect(engine).get_table_names()
+        with engine.begin() as conn:
+            conn.execute(
+                text(
+                    "CREATE FUNCTION test_fail_member() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected membership failure'; END; $$"
+                )
+            )
+            conn.execute(
+                text(
+                    "CREATE TRIGGER test_fail_member BEFORE INSERT ON memberships FOR EACH ROW EXECUTE FUNCTION test_fail_member()"
+                )
+            )
+        try:
+            r = client.post("/api/v1/trips", json=TRIP)
+            assert r.status_code == 500 and r.json()["error"]["code"] == "internal_error"
+            assert "injected" not in r.text
+            with engine.connect() as conn:
+>               assert conn.execute(text("SELECT count(*) FROM trips")).scalar() == 0
+E               AssertionError: assert 1 == 0
+E                +  where 1 = scalar()
+E                +    where scalar = <sqlalchemy.engine.cursor.CursorResult object at 0x108d86d60>.scalar
+E                +      where <sqlalchemy.engine.cursor.CursorResult object at 0x108d86d60> = execute(<sqlalchemy.sql.elements.TextClause object at 0x107d43020>)
+E                +        where execute = <sqlalchemy.engine.base.Connection object at 0x108e074d0>.execute
+E                +        and   <sqlalchemy.sql.elements.TextClause object at 0x107d43020> = text('SELECT count(*) FROM trips')
+
+tests/mvp/test_s3.py:104: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_s3.py::test_membership_failure_rolls_back_trip - Assert...
+1 failed, 2 warnings in 0.18s
+{"name": "atomic-membership", "file": "app/trips/repository.py", "before": "        conn.execute(\n            text(\"INSERT INTO memberships", "after": "        conn.commit()  # deliberately commit trip before membership\n        conn.execute(\n            text(\"INSERT INTO memberships", "test": "tests/mvp/test_s3.py::test_membership_failure_rolls_back_trip", "exit_code": 1, "elapsed_seconds": 0.6691497910069302}
+MUTATION: ignored-trip-fields COMMAND: ["<USER_HOME>/Desktop/\u0438\u0438/aidev-batonovvva/backend/.venv/bin/python", "-m", "pytest", "-q", "tests/mvp/test_part3_acceptance.py::test_trip_patch_every_field_persists_for_both_members"]
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 2 warnings in 0.26s
+{"old_test_control": "ignored-trip-fields", "exit_code": 0}
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_trip_patch_every_field_persists_for_both_members _____________
+
+client = <starlette.testclient.TestClient object at 0x1080e6c30>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': '057e4d08-d93a-4187-9530-038bd68bdc65', 'organizer_id': '3c...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x1091ab320>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+
+    def test_trip_patch_every_field_persists_for_both_members(client, shared, engine):
+        trip, _, member = shared
+        base = '/api/v1/trips/' + trip['id']
+        changes = {'title':'Казань, 01.06–05.06', 'destination':'Казанский Кремль', 'start_date':'2027-06-02', 'end_date':'2027-06-06'}
+        expected = {**trip, **changes}
+        response = client.patch(base, json=changes)
+        assert response.status_code == 200
+>       assert response.json()['trip'] == expected
+E       AssertionError: assert {'destination...85ded91', ...} == {'destination...85ded91', ...}
+E
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'destination': 'Казань'} != {'destination': 'Казанский Кремль'}
+E         {'title': 'Казань'} != {'title': 'Казань, 01.06–05.06'}
+E         Use -v to get more diff
+
+tests/mvp/test_part3_acceptance.py:32: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_part3_acceptance.py::test_trip_patch_every_field_persists_for_both_members
+1 failed, 2 warnings in 0.23s
+{"name": "ignored-trip-fields", "file": "app/trips/repository.py", "before": "UPDATE trips SET title=:title,start_date=:start_date,end_date=:end_date,destination=:destination", "after": "UPDATE trips SET title=title,start_date=:start_date,end_date=:end_date,destination=destination", "test": "tests/mvp/test_part3_acceptance.py::test_trip_patch_every_field_persists_for_both_members", "exit_code": 1, "elapsed_seconds": 1.4790317920269445}
+MUTATION: ignored-event-fields COMMAND: ["<USER_HOME>/Desktop/\u0438\u0438/aidev-batonovvva/backend/.venv/bin/python", "-m", "pytest", "-q", "tests/mvp/test_part3_acceptance.py::test_event_patch_every_field_and_clear_optional_values"]
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 2 warnings in 0.31s
+{"old_test_control": "ignored-event-fields", "exit_code": 0}
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_event_patch_every_field_and_clear_optional_values ____________
+
+client = <starlette.testclient.TestClient object at 0x103b34710>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'ce464ed3-a34f-4460-bbbf-02e450d53d8b', 'organizer_id': 'ca...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x104b670e0>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+
+    def test_event_patch_every_field_and_clear_optional_values(client, shared, engine):
+        trip, event, member = shared
+        base = '/api/v1/trips/' + trip['id']
+        path = base + '/events/' + event['id']
+        changes = {'title':'Музей естественной истории Татарстана', 'description':'Зал сибирского мамонта', 'location':'Казанский Кремль', 'event_date':'2027-06-02', 'event_time':'14:00'}
+        expected = {**event, **changes}
+        response = client.patch(path, json=changes)
+>       assert response.status_code == 200 and response.json()['event'] == expected
+E       AssertionError: assert (200 == 200 and {'description...id': '1', ...} == {'description...id': '1', ...}
+E        +  where 200 = <Response [200 OK]>.status_code
+E
+E         Omitting 5 identical items, use -vv to show
+E         Differing items:
+E         {'location': 'ул. Баумана'} != {'location': 'Казанский Кремль'}
+E         {'title': 'Прогулка по улице Баумана'} != {'title': 'Музей естественной истории Татарстана'}
+E         {'description': 'Главная пешеходная улица Казани'} != {'description': 'Зал сибирского мамонта'}
+E         Use -v to get more diff)
+
+tests/mvp/test_part3_acceptance.py:48: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_part3_acceptance.py::test_event_patch_every_field_and_clear_optional_values
+1 failed, 2 warnings in 0.23s
+{"name": "ignored-event-fields", "file": "app/events/repository.py", "before": "UPDATE events SET title=:title,event_date=:event_date,event_time=:event_time,description=:description,location=:location", "after": "UPDATE events SET title=title,event_date=:event_date,event_time=:event_time,description=description,location=location", "test": "tests/mvp/test_part3_acceptance.py::test_event_patch_every_field_and_clear_optional_values", "exit_code": 1, "elapsed_seconds": 1.5144188330159523}
+MUTATION: post-only-origin COMMAND: ["<USER_HOME>/Desktop/\u0438\u0438/aidev-batonovvva/backend/.venv/bin/python", "-m", "pytest", "-q", "tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes"]
+................................                                         [100%]
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+32 passed, 2 warnings in 5.40s
+{"old_test_control": "post-only-origin", "exit_code": 0}
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+________ test_s6_wrong_or_missing_origin_has_no_writes[PATCH-trip-None] ________
+
+client = <starlette.testclient.TestClient object at 0x10479ca10>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'faae7670-ac5b-4a49-a23b-ab09af310a21', 'organizer_id': '8c...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x105233440>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+origin = None, method = 'PATCH', kind = 'trip'
+
+    @pytest.mark.parametrize('origin', [None, 'https://other.example'])
+    @pytest.mark.parametrize('method,kind', [('PATCH','trip'),('DELETE','trip'),('PATCH','event'),('DELETE','event')])
+    def test_s6_wrong_or_missing_origin_has_no_writes(client, shared, engine, origin, method, kind):
+        trip, event, _ = shared
+        path = '/api/v1/trips/' + trip['id']
+        if kind == 'event':
+            path += '/events/' + event['id']
+        def snapshot():
+            with engine.connect() as conn:
+                return {table:conn.execute(text('SELECT * FROM ' + table + ' ORDER BY 1,2')).all() for table in ['users','sessions','trips','memberships','events','invitations']}
+        before = snapshot()
+        client.headers.pop('Origin', None)
+        headers = {} if origin is None else {'Origin':origin}
+        kwargs = {'json':{'title':'Музей естественной истории Татарстана'}} if method == 'PATCH' else {}
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert response.status_code == 403 and response.json()['error']['code'] == 'csrf_failed'
+E       assert (200 == 403)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/mvp/test_part3_acceptance.py:77: AssertionError
+_ test_s6_wrong_or_missing_origin_has_no_writes[PATCH-trip-https://other.example] _
+
+client = <starlette.testclient.TestClient object at 0x10479c980>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'e4ee59a4-632f-483b-80ce-a612d97ed742', 'organizer_id': 'b6...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x1052ec590>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+origin = 'https://other.example', method = 'PATCH', kind = 'trip'
+
+    @pytest.mark.parametrize('origin', [None, 'https://other.example'])
+    @pytest.mark.parametrize('method,kind', [('PATCH','trip'),('DELETE','trip'),('PATCH','event'),('DELETE','event')])
+    def test_s6_wrong_or_missing_origin_has_no_writes(client, shared, engine, origin, method, kind):
+        trip, event, _ = shared
+        path = '/api/v1/trips/' + trip['id']
+        if kind == 'event':
+            path += '/events/' + event['id']
+        def snapshot():
+            with engine.connect() as conn:
+                return {table:conn.execute(text('SELECT * FROM ' + table + ' ORDER BY 1,2')).all() for table in ['users','sessions','trips','memberships','events','invitations']}
+        before = snapshot()
+        client.headers.pop('Origin', None)
+        headers = {} if origin is None else {'Origin':origin}
+        kwargs = {'json':{'title':'Музей естественной истории Татарстана'}} if method == 'PATCH' else {}
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert response.status_code == 403 and response.json()['error']['code'] == 'csrf_failed'
+E       assert (200 == 403)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/mvp/test_part3_acceptance.py:77: AssertionError
+_______ test_s6_wrong_or_missing_origin_has_no_writes[DELETE-trip-None] ________
+
+client = <starlette.testclient.TestClient object at 0x1052ef7d0>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': '93dedf9b-7ad5-4f46-9f92-7561bba04a44', 'organizer_id': 'e3...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x1052ed6a0>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+origin = None, method = 'DELETE', kind = 'trip'
+
+    @pytest.mark.parametrize('origin', [None, 'https://other.example'])
+    @pytest.mark.parametrize('method,kind', [('PATCH','trip'),('DELETE','trip'),('PATCH','event'),('DELETE','event')])
+    def test_s6_wrong_or_missing_origin_has_no_writes(client, shared, engine, origin, method, kind):
+        trip, event, _ = shared
+        path = '/api/v1/trips/' + trip['id']
+        if kind == 'event':
+            path += '/events/' + event['id']
+        def snapshot():
+            with engine.connect() as conn:
+                return {table:conn.execute(text('SELECT * FROM ' + table + ' ORDER BY 1,2')).all() for table in ['users','sessions','trips','memberships','events','invitations']}
+        before = snapshot()
+        client.headers.pop('Origin', None)
+        headers = {} if origin is None else {'Origin':origin}
+        kwargs = {'json':{'title':'Музей естественной истории Татарстана'}} if method == 'PATCH' else {}
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert response.status_code == 403 and response.json()['error']['code'] == 'csrf_failed'
+E       assert (204 == 403)
+E        +  where 204 = <Response [204 No Content]>.status_code
+
+tests/mvp/test_part3_acceptance.py:77: AssertionError
+_ test_s6_wrong_or_missing_origin_has_no_writes[DELETE-trip-https://other.example] _
+
+client = <starlette.testclient.TestClient object at 0x105330650>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': '74f484a5-bf30-426e-b8a6-e2d80cbad1ba', 'organizer_id': '69...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x105377650>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+origin = 'https://other.example', method = 'DELETE', kind = 'trip'
+
+    @pytest.mark.parametrize('origin', [None, 'https://other.example'])
+    @pytest.mark.parametrize('method,kind', [('PATCH','trip'),('DELETE','trip'),('PATCH','event'),('DELETE','event')])
+    def test_s6_wrong_or_missing_origin_has_no_writes(client, shared, engine, origin, method, kind):
+        trip, event, _ = shared
+        path = '/api/v1/trips/' + trip['id']
+        if kind == 'event':
+            path += '/events/' + event['id']
+        def snapshot():
+            with engine.connect() as conn:
+                return {table:conn.execute(text('SELECT * FROM ' + table + ' ORDER BY 1,2')).all() for table in ['users','sessions','trips','memberships','events','invitations']}
+        before = snapshot()
+        client.headers.pop('Origin', None)
+        headers = {} if origin is None else {'Origin':origin}
+        kwargs = {'json':{'title':'Музей естественной истории Татарстана'}} if method == 'PATCH' else {}
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert response.status_code == 403 and response.json()['error']['code'] == 'csrf_failed'
+E       assert (204 == 403)
+E        +  where 204 = <Response [204 No Content]>.status_code
+
+tests/mvp/test_part3_acceptance.py:77: AssertionError
+_______ test_s6_wrong_or_missing_origin_has_no_writes[PATCH-event-None] ________
+
+client = <starlette.testclient.TestClient object at 0x105287650>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'a181efa1-8c49-4b6f-afce-ac73c740964a', 'organizer_id': '6d...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x103b57890>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+origin = None, method = 'PATCH', kind = 'event'
+
+    @pytest.mark.parametrize('origin', [None, 'https://other.example'])
+    @pytest.mark.parametrize('method,kind', [('PATCH','trip'),('DELETE','trip'),('PATCH','event'),('DELETE','event')])
+    def test_s6_wrong_or_missing_origin_has_no_writes(client, shared, engine, origin, method, kind):
+        trip, event, _ = shared
+        path = '/api/v1/trips/' + trip['id']
+        if kind == 'event':
+            path += '/events/' + event['id']
+        def snapshot():
+            with engine.connect() as conn:
+                return {table:conn.execute(text('SELECT * FROM ' + table + ' ORDER BY 1,2')).all() for table in ['users','sessions','trips','memberships','events','invitations']}
+        before = snapshot()
+        client.headers.pop('Origin', None)
+        headers = {} if origin is None else {'Origin':origin}
+        kwargs = {'json':{'title':'Музей естественной истории Татарстана'}} if method == 'PATCH' else {}
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert response.status_code == 403 and response.json()['error']['code'] == 'csrf_failed'
+E       assert (200 == 403)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/mvp/test_part3_acceptance.py:77: AssertionError
+_ test_s6_wrong_or_missing_origin_has_no_writes[PATCH-event-https://other.example] _
+
+client = <starlette.testclient.TestClient object at 0x105374e00>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': '619b8234-ef59-4e26-86bb-2a70055328fb', 'organizer_id': '4e...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x1053d0e60>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+origin = 'https://other.example', method = 'PATCH', kind = 'event'
+
+    @pytest.mark.parametrize('origin', [None, 'https://other.example'])
+    @pytest.mark.parametrize('method,kind', [('PATCH','trip'),('DELETE','trip'),('PATCH','event'),('DELETE','event')])
+    def test_s6_wrong_or_missing_origin_has_no_writes(client, shared, engine, origin, method, kind):
+        trip, event, _ = shared
+        path = '/api/v1/trips/' + trip['id']
+        if kind == 'event':
+            path += '/events/' + event['id']
+        def snapshot():
+            with engine.connect() as conn:
+                return {table:conn.execute(text('SELECT * FROM ' + table + ' ORDER BY 1,2')).all() for table in ['users','sessions','trips','memberships','events','invitations']}
+        before = snapshot()
+        client.headers.pop('Origin', None)
+        headers = {} if origin is None else {'Origin':origin}
+        kwargs = {'json':{'title':'Музей естественной истории Татарстана'}} if method == 'PATCH' else {}
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert response.status_code == 403 and response.json()['error']['code'] == 'csrf_failed'
+E       assert (200 == 403)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/mvp/test_part3_acceptance.py:77: AssertionError
+_______ test_s6_wrong_or_missing_origin_has_no_writes[DELETE-event-None] _______
+
+client = <starlette.testclient.TestClient object at 0x1053d2810>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'f670af5f-c429-46ab-b596-87bc40dbdf50', 'organizer_id': '9e...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x105412cf0>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+origin = None, method = 'DELETE', kind = 'event'
+
+    @pytest.mark.parametrize('origin', [None, 'https://other.example'])
+    @pytest.mark.parametrize('method,kind', [('PATCH','trip'),('DELETE','trip'),('PATCH','event'),('DELETE','event')])
+    def test_s6_wrong_or_missing_origin_has_no_writes(client, shared, engine, origin, method, kind):
+        trip, event, _ = shared
+        path = '/api/v1/trips/' + trip['id']
+        if kind == 'event':
+            path += '/events/' + event['id']
+        def snapshot():
+            with engine.connect() as conn:
+                return {table:conn.execute(text('SELECT * FROM ' + table + ' ORDER BY 1,2')).all() for table in ['users','sessions','trips','memberships','events','invitations']}
+        before = snapshot()
+        client.headers.pop('Origin', None)
+        headers = {} if origin is None else {'Origin':origin}
+        kwargs = {'json':{'title':'Музей естественной истории Татарстана'}} if method == 'PATCH' else {}
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert response.status_code == 403 and response.json()['error']['code'] == 'csrf_failed'
+E       assert (204 == 403)
+E        +  where 204 = <Response [204 No Content]>.status_code
+
+tests/mvp/test_part3_acceptance.py:77: AssertionError
+_ test_s6_wrong_or_missing_origin_has_no_writes[DELETE-event-https://other.example] _
+
+client = <starlette.testclient.TestClient object at 0x105411460>
+shared = ({'destination': 'Казань', 'end_date': '2027-06-05', 'id': 'd8a6da69-c5d6-4cdb-aca8-48c3e9e06303', 'organizer_id': '13...t_date': '2027-06-01', 'event_time': '10:00', 'id': '1', ...}, <starlette.testclient.TestClient object at 0x1053233b0>)
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+origin = 'https://other.example', method = 'DELETE', kind = 'event'
+
+    @pytest.mark.parametrize('origin', [None, 'https://other.example'])
+    @pytest.mark.parametrize('method,kind', [('PATCH','trip'),('DELETE','trip'),('PATCH','event'),('DELETE','event')])
+    def test_s6_wrong_or_missing_origin_has_no_writes(client, shared, engine, origin, method, kind):
+        trip, event, _ = shared
+        path = '/api/v1/trips/' + trip['id']
+        if kind == 'event':
+            path += '/events/' + event['id']
+        def snapshot():
+            with engine.connect() as conn:
+                return {table:conn.execute(text('SELECT * FROM ' + table + ' ORDER BY 1,2')).all() for table in ['users','sessions','trips','memberships','events','invitations']}
+        before = snapshot()
+        client.headers.pop('Origin', None)
+        headers = {} if origin is None else {'Origin':origin}
+        kwargs = {'json':{'title':'Музей естественной истории Татарстана'}} if method == 'PATCH' else {}
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert response.status_code == 403 and response.json()['error']['code'] == 'csrf_failed'
+E       assert (204 == 403)
+E        +  where 204 = <Response [204 No Content]>.status_code
+
+tests/mvp/test_part3_acceptance.py:77: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[PATCH-trip-None]
+FAILED tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[PATCH-trip-https://other.example]
+FAILED tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[DELETE-trip-None]
+FAILED tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[DELETE-trip-https://other.example]
+FAILED tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[PATCH-event-None]
+FAILED tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[PATCH-event-https://other.example]
+FAILED tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[DELETE-event-None]
+FAILED tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes[DELETE-event-https://other.example]
+8 failed, 2 warnings in 1.27s
+{"name": "post-only-origin", "file": "app/trips/routes.py", "before": "if method != \"GET\" and request.headers.get(\"origin\") != public_origin:", "after": "if method == \"POST\" and request.headers.get(\"origin\") != public_origin:", "test": "tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes", "exit_code": 1, "elapsed_seconds": 7.7119410000159405}
+MUTATION: missing-row-lock COMMAND: ["<USER_HOME>/Desktop/\u0438\u0438/aidev-batonovvva/backend/.venv/bin/python", "-m", "pytest", "-q", "tests/mvp/test_part3_acceptance.py::test_add_event_holds_trip_row_lock_during_counter_allocation"]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_add_event_holds_trip_row_lock_during_counter_allocation _________
+
+client = <starlette.testclient.TestClient object at 0x1056c85f0>
+app = <fastapi.applications.FastAPI object at 0x106556240>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106555df0>
+
+    def test_add_event_holds_trip_row_lock_during_counter_allocation(client, app, engine, monkeypatch):
+        trip = client.post('/api/v1/trips', json=TRIP).json()['trip']
+        base = '/api/v1/trips/' + trip['id'] + '/events'
+        reached, release = Event(), Event()
+        original = app.state.trips.events.create
+        def held_create(*args):
+            reached.set()
+            assert release.wait(5), 'test did not release allocation stage'
+            return original(*args)
+        monkeypatch.setattr(app.state.trips.events, 'create', held_create)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            request = pool.submit(client.post, base, json=EVENT)
+            try:
+                assert reached.wait(3), 'request did not reach allocation stage'
+>               with pytest.raises(OperationalError) as caught:
+E               Failed: DID NOT RAISE <class 'sqlalchemy.exc.OperationalError'>
+
+tests/mvp/test_part3_acceptance.py:95: Failed
+=============================== warnings summary ===============================
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../../../../../../../..<REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_part3_acceptance.py::test_add_event_holds_trip_row_lock_during_counter_allocation
+1 failed, 2 warnings in 0.18s
+{"name": "missing-row-lock", "file": "app/access.py", "before": "+ (\" FOR UPDATE\" if lock else \"\")", "after": "+ \"\"", "test": "tests/mvp/test_part3_acceptance.py::test_add_event_holds_trip_row_lock_during_counter_allocation", "exit_code": 1, "elapsed_seconds": 0.6696366670075804}
+PASS: eight meaningful violations detected by unchanged tests; working source untouched
+
+exit_code=0
+elapsed_seconds=17.458131

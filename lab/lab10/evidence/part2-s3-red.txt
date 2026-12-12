@@ -1,0 +1,371 @@
+command: ['.venv/bin/python', '-m', 'pytest', 'tests/mvp/test_s3.py', 'tests/test_infrastructure.py']
+cwd: <REPOSITORY>/backend
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 20 items
+
+tests/mvp/test_s3.py FFFFFFFFFFFFFFFF                                    [ 80%]
+tests/test_infrastructure.py F...                                        [100%]
+
+=================================== FAILURES ===================================
+______________________ test_create_membership_and_one_day ______________________
+
+client = <starlette.testclient.TestClient object at 0x10e118710>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+
+    def test_create_membership_and_one_day(client, engine):
+        response = client.post("/api/v1/trips", json={**TRIP, "end_date": TRIP["start_date"]})
+>       assert response.status_code == 201
+E       assert 404 == 201
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s3.py:17: AssertionError
+_____________ test_invalid_trip_is_not_written[changes0-end_date] ______________
+
+client = <starlette.testclient.TestClient object at 0x109f345c0>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'end_date': '2027-05-01'}, field = 'end_date'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"end_date": "2027-05-01"}, "end_date"),
+            ({"start_date": "2027-02-29"}, "start_date"),
+            ({"start_date": "20270601"}, "start_date"),
+            ({"title": ""}, "title"),
+            ({"title": "   "}, "title"),
+            ({"destination": None}, "destination"),
+            ({"title": 4}, "title"),
+            ({"organizer_id": "fake"}, "organizer_id"),
+        ],
+    )
+    def test_invalid_trip_is_not_written(client, engine, changes, field):
+        r = client.post("/api/v1/trips", json={**TRIP, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s3.py:48: AssertionError
+____________ test_invalid_trip_is_not_written[changes1-start_date] _____________
+
+client = <starlette.testclient.TestClient object at 0x10ef8ac00>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'start_date': '2027-02-29'}, field = 'start_date'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"end_date": "2027-05-01"}, "end_date"),
+            ({"start_date": "2027-02-29"}, "start_date"),
+            ({"start_date": "20270601"}, "start_date"),
+            ({"title": ""}, "title"),
+            ({"title": "   "}, "title"),
+            ({"destination": None}, "destination"),
+            ({"title": 4}, "title"),
+            ({"organizer_id": "fake"}, "organizer_id"),
+        ],
+    )
+    def test_invalid_trip_is_not_written(client, engine, changes, field):
+        r = client.post("/api/v1/trips", json={**TRIP, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s3.py:48: AssertionError
+____________ test_invalid_trip_is_not_written[changes2-start_date] _____________
+
+client = <starlette.testclient.TestClient object at 0x10f03f020>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'start_date': '20270601'}, field = 'start_date'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"end_date": "2027-05-01"}, "end_date"),
+            ({"start_date": "2027-02-29"}, "start_date"),
+            ({"start_date": "20270601"}, "start_date"),
+            ({"title": ""}, "title"),
+            ({"title": "   "}, "title"),
+            ({"destination": None}, "destination"),
+            ({"title": 4}, "title"),
+            ({"organizer_id": "fake"}, "organizer_id"),
+        ],
+    )
+    def test_invalid_trip_is_not_written(client, engine, changes, field):
+        r = client.post("/api/v1/trips", json={**TRIP, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s3.py:48: AssertionError
+_______________ test_invalid_trip_is_not_written[changes3-title] _______________
+
+client = <starlette.testclient.TestClient object at 0x10f0715e0>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'title': ''}, field = 'title'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"end_date": "2027-05-01"}, "end_date"),
+            ({"start_date": "2027-02-29"}, "start_date"),
+            ({"start_date": "20270601"}, "start_date"),
+            ({"title": ""}, "title"),
+            ({"title": "   "}, "title"),
+            ({"destination": None}, "destination"),
+            ({"title": 4}, "title"),
+            ({"organizer_id": "fake"}, "organizer_id"),
+        ],
+    )
+    def test_invalid_trip_is_not_written(client, engine, changes, field):
+        r = client.post("/api/v1/trips", json={**TRIP, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s3.py:48: AssertionError
+_______________ test_invalid_trip_is_not_written[changes4-title] _______________
+
+client = <starlette.testclient.TestClient object at 0x10f063170>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'title': '   '}, field = 'title'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"end_date": "2027-05-01"}, "end_date"),
+            ({"start_date": "2027-02-29"}, "start_date"),
+            ({"start_date": "20270601"}, "start_date"),
+            ({"title": ""}, "title"),
+            ({"title": "   "}, "title"),
+            ({"destination": None}, "destination"),
+            ({"title": 4}, "title"),
+            ({"organizer_id": "fake"}, "organizer_id"),
+        ],
+    )
+    def test_invalid_trip_is_not_written(client, engine, changes, field):
+        r = client.post("/api/v1/trips", json={**TRIP, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s3.py:48: AssertionError
+____________ test_invalid_trip_is_not_written[changes5-destination] ____________
+
+client = <starlette.testclient.TestClient object at 0x10f068ce0>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'destination': None}, field = 'destination'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"end_date": "2027-05-01"}, "end_date"),
+            ({"start_date": "2027-02-29"}, "start_date"),
+            ({"start_date": "20270601"}, "start_date"),
+            ({"title": ""}, "title"),
+            ({"title": "   "}, "title"),
+            ({"destination": None}, "destination"),
+            ({"title": 4}, "title"),
+            ({"organizer_id": "fake"}, "organizer_id"),
+        ],
+    )
+    def test_invalid_trip_is_not_written(client, engine, changes, field):
+        r = client.post("/api/v1/trips", json={**TRIP, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s3.py:48: AssertionError
+_______________ test_invalid_trip_is_not_written[changes6-title] _______________
+
+client = <starlette.testclient.TestClient object at 0x10efe59d0>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'title': 4}, field = 'title'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"end_date": "2027-05-01"}, "end_date"),
+            ({"start_date": "2027-02-29"}, "start_date"),
+            ({"start_date": "20270601"}, "start_date"),
+            ({"title": ""}, "title"),
+            ({"title": "   "}, "title"),
+            ({"destination": None}, "destination"),
+            ({"title": 4}, "title"),
+            ({"organizer_id": "fake"}, "organizer_id"),
+        ],
+    )
+    def test_invalid_trip_is_not_written(client, engine, changes, field):
+        r = client.post("/api/v1/trips", json={**TRIP, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s3.py:48: AssertionError
+___________ test_invalid_trip_is_not_written[changes7-organizer_id] ____________
+
+client = <starlette.testclient.TestClient object at 0x10f03f9e0>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+changes = {'organizer_id': 'fake'}, field = 'organizer_id'
+
+    @pytest.mark.parametrize(
+        "changes,field",
+        [
+            ({"end_date": "2027-05-01"}, "end_date"),
+            ({"start_date": "2027-02-29"}, "start_date"),
+            ({"start_date": "20270601"}, "start_date"),
+            ({"title": ""}, "title"),
+            ({"title": "   "}, "title"),
+            ({"destination": None}, "destination"),
+            ({"title": 4}, "title"),
+            ({"organizer_id": "fake"}, "organizer_id"),
+        ],
+    )
+    def test_invalid_trip_is_not_written(client, engine, changes, field):
+        r = client.post("/api/v1/trips", json={**TRIP, **changes})
+>       assert r.status_code == 400
+E       assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/mvp/test_s3.py:48: AssertionError
+__________________ test_missing_payload_no_creation[payload0] __________________
+
+client = <starlette.testclient.TestClient object at 0x10f0aa690>, payload = {}
+
+    @pytest.mark.parametrize("payload", [{}, None, [], {"title": "Казань"}])
+    def test_missing_payload_no_creation(client, payload):
+>       assert client.post("/api/v1/trips", json=payload).status_code == 400
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = post('/api/v1/trips', json={})
+E        +      where post = <starlette.testclient.TestClient object at 0x10f0aa690>.post
+
+tests/mvp/test_s3.py:57: AssertionError
+____________________ test_missing_payload_no_creation[None] ____________________
+
+client = <starlette.testclient.TestClient object at 0x10f0a8cb0>, payload = None
+
+    @pytest.mark.parametrize("payload", [{}, None, [], {"title": "Казань"}])
+    def test_missing_payload_no_creation(client, payload):
+>       assert client.post("/api/v1/trips", json=payload).status_code == 400
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = post('/api/v1/trips', json=None)
+E        +      where post = <starlette.testclient.TestClient object at 0x10f0a8cb0>.post
+
+tests/mvp/test_s3.py:57: AssertionError
+__________________ test_missing_payload_no_creation[payload2] __________________
+
+client = <starlette.testclient.TestClient object at 0x10f03d100>, payload = []
+
+    @pytest.mark.parametrize("payload", [{}, None, [], {"title": "Казань"}])
+    def test_missing_payload_no_creation(client, payload):
+>       assert client.post("/api/v1/trips", json=payload).status_code == 400
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = post('/api/v1/trips', json=[])
+E        +      where post = <starlette.testclient.TestClient object at 0x10f03d100>.post
+
+tests/mvp/test_s3.py:57: AssertionError
+__________________ test_missing_payload_no_creation[payload3] __________________
+
+client = <starlette.testclient.TestClient object at 0x10f0ad220>
+payload = {'title': 'Казань'}
+
+    @pytest.mark.parametrize("payload", [{}, None, [], {"title": "Казань"}])
+    def test_missing_payload_no_creation(client, payload):
+>       assert client.post("/api/v1/trips", json=payload).status_code == 400
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = post('/api/v1/trips', json={'title': 'Казань'})
+E        +      where post = <starlette.testclient.TestClient object at 0x10f0ad220>.post
+
+tests/mvp/test_s3.py:57: AssertionError
+___________________ test_guest_origin_and_revoked_cookie_a22 ___________________
+
+client = <starlette.testclient.TestClient object at 0x10f11c6e0>
+app = <fastapi.applications.FastAPI object at 0x10f11f890>
+
+    def test_guest_origin_and_revoked_cookie_a22(client, app):
+        guest = TestClient(app, base_url="https://testserver")
+>       assert (
+            guest.post("/api/v1/trips", json=TRIP, headers={"Origin": "https://testserver"}).status_code
+            == 401
+        )
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <Response [404 Not Found]>.status_code
+E        +    where <Response [404 Not Found]> = post('/api/v1/trips', json={'destination': 'Казань', 'end_date': '2027-06-05', 'start_date': '2027-06-01', 'title': 'Казань'}, headers={'Origin': 'https://testserver'})
+E        +      where post = <starlette.testclient.TestClient object at 0x10f126330>.post
+
+tests/mvp/test_s3.py:62: AssertionError
+___________________ test_membership_failure_rolls_back_trip ____________________
+
+client = <starlette.testclient.TestClient object at 0x10f0acd10>
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+
+    def test_membership_failure_rolls_back_trip(client, engine):
+>       assert "memberships" in inspect(engine).get_table_names()
+E       AssertionError: assert 'memberships' in ['alembic_version', 'users', 'sessions']
+E        +  where ['alembic_version', 'users', 'sessions'] = get_table_names()
+E        +    where get_table_names = <sqlalchemy.dialects.postgresql.base.PGInspector object at 0x10f073cb0>.get_table_names
+E        +      where <sqlalchemy.dialects.postgresql.base.PGInspector object at 0x10f073cb0> = inspect(Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test))
+
+tests/mvp/test_s3.py:87: AssertionError
+____________________ test_trip_schema_constraints_and_index ____________________
+
+engine = Engine(postgresql+psycopg://postgres@127.0.0.1:55439/travelmate_test)
+
+    def test_trip_schema_constraints_and_index(engine):
+        schema = inspect(engine)
+>       assert {"trips", "memberships"} <= set(schema.get_table_names())
+E       AssertionError: assert {'memberships', 'trips'} <= {'alembic_ver...ons', 'users'}
+E
+E         Extra items in the left set:
+E         'memberships'
+E         'trips'
+
+tests/mvp/test_s3.py:113: AssertionError
+______________ test_application_denies_unauthenticated_trip_list _______________
+
+    def test_application_denies_unauthenticated_trip_list():
+        response = TestClient(create_app()).get("/api/v1/trips")
+>       assert response.status_code == 401
+E       assert 404 == 401
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/test_infrastructure.py:9: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_s3.py::test_create_membership_and_one_day - assert 404 ...
+FAILED tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes0-end_date]
+FAILED tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes1-start_date]
+FAILED tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes2-start_date]
+FAILED tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes3-title]
+FAILED tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes4-title]
+FAILED tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes5-destination]
+FAILED tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes6-title]
+FAILED tests/mvp/test_s3.py::test_invalid_trip_is_not_written[changes7-organizer_id]
+FAILED tests/mvp/test_s3.py::test_missing_payload_no_creation[payload0] - Ass...
+FAILED tests/mvp/test_s3.py::test_missing_payload_no_creation[None] - Asserti...
+FAILED tests/mvp/test_s3.py::test_missing_payload_no_creation[payload2] - Ass...
+FAILED tests/mvp/test_s3.py::test_missing_payload_no_creation[payload3] - Ass...
+FAILED tests/mvp/test_s3.py::test_guest_origin_and_revoked_cookie_a22 - Asser...
+FAILED tests/mvp/test_s3.py::test_membership_failure_rolls_back_trip - Assert...
+FAILED tests/mvp/test_s3.py::test_trip_schema_constraints_and_index - Asserti...
+FAILED tests/test_infrastructure.py::test_application_denies_unauthenticated_trip_list
+=================== 17 failed, 3 passed, 2 warnings in 1.23s ===================
+
+exit_code=1
+elapsed_seconds=2.006871

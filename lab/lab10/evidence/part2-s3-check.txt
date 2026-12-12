@@ -1,0 +1,141 @@
+command: ['make', 'check']
+cwd: <REPOSITORY>
+cd backend && .venv/bin/python -m pytest
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 104 items
+
+tests/auth/test_password_limiter.py .                                    [  0%]
+tests/auth/test_validation.py .......................                    [ 23%]
+tests/contract/test_auth_api.py .................................        [ 54%]
+tests/events/test_route.py ..........                                    [ 64%]
+tests/integration/test_auth_repository.py .......                        [ 71%]
+tests/integration/test_migrations.py .                                   [ 72%]
+tests/mvp/test_s3.py ................                                    [ 87%]
+tests/test_infrastructure.py ....                                        [ 91%]
+tests/test_runtime_safety.py ....                                        [ 95%]
+tests/test_smoke.py .                                                    [ 96%]
+tests/trips/test_date_validation.py ....                                 [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 104 passed, 2 warnings in 4.51s ========================
+backend/.venv/bin/ruff check backend/app backend/migrations scripts
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/access.py:3:1
+  |
+1 |   """Shared transactional authorization; UI visibility never grants access."""
+2 |
+3 | / from uuid import UUID
+4 | | from sqlalchemy import text
+5 | | from app.auth.errors import AuthError
+6 | | from app.auth.service import token_hash
+7 | | from app.trips.errors import TripError
+  | |______________________________________^
+help: Organize imports
+  |
+3 | from uuid import UUID
+4 +
+5 | from sqlalchemy import text
+6 +
+7 | from app.auth.errors import AuthError
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/trips/repository.py:3:1
+  |
+1 |   """Trip storage uses the Connection owned by the application service."""
+2 |
+3 | / from uuid import uuid4
+4 | | from sqlalchemy import text
+  | |___________________________^
+help: Organize imports
+  |
+3 | from uuid import uuid4
+4 +
+5 | from sqlalchemy import text
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/trips/routes.py:3:1
+   |
+ 1 |   """HTTP adapter for B2–B4: Origin, strict JSON and sanitized errors."""
+ 2 |
+ 3 | / import json
+ 4 | | from fastapi import Request
+ 5 | | from fastapi.responses import JSONResponse, Response
+ 6 | | from starlette.concurrency import run_in_threadpool
+ 7 | | from app.auth.errors import AuthError
+ 8 | | from .errors import TripError
+ 9 | | from .service import TripService
+   | |________________________________^
+10 |
+11 |   STATUS = {
+   |
+help: Organize imports
+   |
+3  | import json
+4  +
+5  | from fastapi import Request
+6  | from fastapi.responses import JSONResponse, Response
+7  | from starlette.concurrency import run_in_threadpool
+8  +
+9  | from app.auth.errors import AuthError
+10 +
+11 | from .errors import TripError
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/trips/service.py:3:1
+  |
+1 |   """Application transactions for the agreed MVP operations."""
+2 |
+3 | / from app.access import require_user
+4 | | from .repository import TripRepository, trip_json
+5 | | from .validation import trip_payload
+  | |____________________________________^
+help: Organize imports
+  |
+3 | from app.access import require_user
+4 +
+5 | from .repository import TripRepository, trip_json
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> backend/app/trips/validation.py:3:1
+  |
+1 |   """Validate strict JSON shapes before database writes (ADR-004)."""
+2 |
+3 | / import re
+4 | | from datetime import date
+5 | | from .date_validation import InvalidTripDateRange, validate_trip_dates
+6 | | from .errors import TripError
+  | |_____________________________^
+7 |
+8 |   TRIP_FIELDS = {"title", "start_date", "end_date", "destination"}
+  |
+help: Organize imports
+  |
+4 | from datetime import date
+5 +
+6 | from .date_validation import InvalidTripDateRange, validate_trip_dates
+  |
+
+Found 5 errors.
+[*] 5 fixable with `--fix`.
+make: *** [check] Error 1
+
+exit_code=2
+elapsed_seconds=4.914314

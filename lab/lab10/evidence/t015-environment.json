@@ -1,0 +1,90 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "measurements": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "output": "0869e16516b6d33c7691cbb8326d66e52e14cc78",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "sysctl",
+        "-n",
+        "hw.memsize",
+        "hw.logicalcpu"
+      ],
+      "output": "17179869184\n8",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "docker",
+        "info",
+        "--format",
+        "{{json .NCPU}} {{json .MemTotal}}"
+      ],
+      "output": "8 8218316800",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "docker",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{.Name}} CPU={{.CPUPerc}} MEM={{.MemUsage}}"
+      ],
+      "output": "travelmate-lab9-db-1 CPU=1.39% MEM=96.67MiB / 7.654GiB",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "db",
+        "postgres",
+        "--version"
+      ],
+      "output": "postgres (PostgreSQL) 17.12",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "backend/.venv/bin/python",
+        "--version"
+      ],
+      "output": "Python 3.12.3",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "output": "v24.13.1",
+      "exit_code": 0
+    }
+  ],
+  "pool": {
+    "size": 10,
+    "max_overflow": 10,
+    "pre_ping": true
+  },
+  "argon2": {
+    "memory_kib": 65536,
+    "time_cost": 3,
+    "parallelism": 4,
+    "concurrency": 4
+  },
+  "unavailable": [
+    "per-process CPU/RAM during load until sampled",
+    "monetary/token budget"
+  ],
+  "estimate": "Smoke wall 5.447827s for 2s window; full 360s windows + up to two 30s grace + two startup allowances: <=430s; investigate >860s. No tests run concurrently. Dev remains idle on separate DB/ports."
+}

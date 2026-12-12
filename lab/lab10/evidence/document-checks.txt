@@ -1,0 +1,12 @@
+command: ['python3.12', '/tmp/travelmate-doc-check.py']
+cwd: <REPOSITORY>
+Markdown files checked: 10
+FR matrix: 14/14 exactly one row each
+Task map: T-009..T-015 linked; sequential dependencies 009→010→011→012→013→014→015, no cycle in proposed chain
+Existing product code/tests/contracts/ADR unchanged
+Existing roadmap prefix unchanged: True
+git diff --check: exit0
+Errors: []
+
+exit_code=0
+elapsed_seconds=0.084195

@@ -1,0 +1,41 @@
+command: ['backend/.venv/bin/python', 'scripts/e2e.py', 'route.spec.ts', '--project=chromium']
+cwd: <REPOSITORY>
+
+Running 1 test using 1 worker
+
+(node:57349) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (15.0s)
+
+
+  1) [chromium] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Добавить мероприятие' })
+
+
+      24 |   const trip = (await r.json()).trip;
+      25 |   await page.goto(`/trips/${trip.id}`);
+    > 26 |   await page.getByRole("button", { name: "Добавить мероприятие" }).click();
+         |                                                                    ^
+      27 |   await page.getByRole("button", { name: "Добавить", exact: true }).click();
+      28 |   await expect(page.getByText("Укажите название мероприятия")).toBeVisible();
+      29 |   await page
+        at <REPOSITORY>/frontend/tests/e2e/route.spec.ts:26:68
+
+    Error Context: test-results/route-FR-004-010-011-creat-de69f-ered-route-and-participants-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/e2e.py", line 15, in <module>
+    subprocess.run(
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['npx', 'playwright', 'test', 'route.spec.ts', '--project=chromium']' returned non-zero exit status 1.
+
+exit_code=1
+elapsed_seconds=17.136916

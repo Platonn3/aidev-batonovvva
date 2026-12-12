@@ -1,0 +1,6 @@
+command: ['git', 'ls-remote', 'origin', 'refs/heads/main']
+cwd: <REPOSITORY>
+b983d71350472a3c0fb654ae65916ec8998574ac	refs/heads/main
+
+exit_code=0
+elapsed_seconds=1.131500

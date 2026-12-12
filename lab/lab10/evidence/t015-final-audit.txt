@@ -1,0 +1,10 @@
+command: ['python3', 'lab/lab10/evidence/t015-final-audit.py']
+cwd: <REPOSITORY>
+Application source identity: 3682360 PASS
+Application source identity: db96337 PASS
+Six original manifests + output manifest unchanged; rejected capacity test explicitly withdrawn with full diff
+Both approved workloads unchanged
+Final links, unchanged normative requirements/prior ADR, clean-copy evidence and open FAIL status: PASS
+
+exit_code=0
+elapsed_seconds=0.216602

@@ -1,0 +1,10 @@
+command: ['make', 'test-db-up']
+cwd: <REPOSITORY>
+docker compose up -d --wait db
+ Container travelmate-lab9-db-1  Starting
+ Container travelmate-lab9-db-1  Started
+ Container travelmate-lab9-db-1  Waiting
+ Container travelmate-lab9-db-1  Healthy
+
+exit_code=0
+elapsed_seconds=1.859883

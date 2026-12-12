@@ -1,0 +1,4 @@
+{
+  "backend/tests/mvp/test_review.py": "d310a50d4a3cd12f053cd92f129c8440a1607e9dd04c0ed91e8e839d39217c3b",
+  "frontend/tests/e2e/review.spec.ts": "2d4fd8c0219f5097e0faa705c1affb08eab79df154b848b46f2a7c96f4d5af03"
+}

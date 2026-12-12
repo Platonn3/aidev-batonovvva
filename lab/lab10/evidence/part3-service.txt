@@ -1,0 +1,7 @@
+command: ['python3', '-c', 'import urllib.request,urllib.error; assert urllib.request.urlopen("http://127.0.0.1:5173/").status == 200; print("UI:200"); exec("try:\\n urllib.request.urlopen(\\"http://127.0.0.1:5173/api/v1/auth/me\\")\\nexcept urllib.error.HTTPError as e:\\n assert e.code == 401\\n print(\\"API without session:401\\")")']
+cwd: <REPOSITORY>
+UI:200
+API without session:401
+
+exit_code=0
+elapsed_seconds=0.086804

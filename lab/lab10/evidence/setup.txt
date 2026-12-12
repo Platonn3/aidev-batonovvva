@@ -1,0 +1,51 @@
+command: ['make', 'dev-setup']
+cwd: <REPOSITORY>
+python3.12 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements-dev.lock
+Requirement already satisfied: alembic==1.20.1 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 2)) (1.20.1)
+Requirement already satisfied: annotated-doc==0.0.7 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 3)) (0.0.7)
+Requirement already satisfied: annotated-types==0.8.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 4)) (0.8.0)
+Requirement already satisfied: anyio==4.16.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 5)) (4.16.0)
+Requirement already satisfied: argon2-cffi==25.1.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 6)) (25.1.0)
+Requirement already satisfied: argon2-cffi-bindings==26.2.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 7)) (26.2.0)
+Requirement already satisfied: certifi==2026.11.20 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 8)) (2026.11.20)
+Requirement already satisfied: cffi==2.1.1 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 9)) (2.1.1)
+Requirement already satisfied: click==8.5.1 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 10)) (8.5.1)
+Requirement already satisfied: fastapi==0.165.1 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 11)) (0.165.1)
+Requirement already satisfied: h11==0.16.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 12)) (0.16.0)
+Requirement already satisfied: httpcore==1.0.9 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 13)) (1.0.9)
+Requirement already satisfied: httpx==0.29.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 14)) (0.29.0)
+Requirement already satisfied: idna==3.21 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 15)) (3.21)
+Requirement already satisfied: iniconfig==2.3.1 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 16)) (2.3.1)
+Requirement already satisfied: Mako==1.4.3 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 17)) (1.4.3)
+Requirement already satisfied: MarkupSafe==3.0.4 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 18)) (3.0.4)
+Requirement already satisfied: opentelemetry-api==1.46.1 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 19)) (1.46.1)
+Requirement already satisfied: packaging==26.4 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 20)) (26.4)
+Requirement already satisfied: pluggy==1.7.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 21)) (1.7.0)
+Requirement already satisfied: psycopg==3.3.9 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 22)) (3.3.9)
+Requirement already satisfied: psycopg-binary==3.3.9 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 23)) (3.3.9)
+Requirement already satisfied: pycparser==3.12 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 24)) (3.12)
+Requirement already satisfied: pydantic==2.14.4 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 25)) (2.14.4)
+Requirement already satisfied: pydantic_core==2.50.5 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 26)) (2.50.5)
+Requirement already satisfied: pytest==8.3.5 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 27)) (8.3.5)
+Requirement already satisfied: ruff==0.17.6 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 28)) (0.17.6)
+Requirement already satisfied: SQLAlchemy==2.1.10 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 29)) (2.1.10)
+Requirement already satisfied: starlette==1.10.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 30)) (1.10.0)
+Requirement already satisfied: typing-inspection==0.4.5 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 31)) (0.4.5)
+Requirement already satisfied: typing_extensions==4.16.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 32)) (4.16.0)
+Requirement already satisfied: uvicorn==0.55.0 in ./backend/.venv/lib/python3.12/site-packages (from -r backend/requirements-dev.lock (line 33)) (0.55.0)
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: <REPOSITORY>/backend/.venv/bin/python -m pip install --upgrade pip
+cd frontend && npm ci
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+
+added 175 packages, and audited 176 packages in 2s
+
+47 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+exit_code=0
+elapsed_seconds=4.572974

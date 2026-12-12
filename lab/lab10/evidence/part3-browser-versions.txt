@@ -1,0 +1,8 @@
+command: ['python3', 'lab/lab10/evidence/part3-browser-versions.py']
+cwd: <REPOSITORY>
+{"name":"chromium","version":"159.0.8154.6"}
+{"name":"firefox","version":"159.0"}
+{"name":"webkit","version":"27.2"}
+
+exit_code=0
+elapsed_seconds=1.811962

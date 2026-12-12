@@ -1,0 +1,359 @@
+{
+  "note": "Sample slots are nominal at 15 seconds, not exact measured timestamps. API ps pcpu is lifetime average, RSS is KiB. Docker CPU is sampled utilization; monitoring began after load startup, not a continuous trace.",
+  "samples": [
+    {
+      "sample": 0,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=79.02% MEM=120.1MiB / 7.654GiB\nrecursing_lederberg CPU=5.73% MEM=46.38MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "51.8",
+          "359968"
+        ]
+      ],
+      "nominal_elapsed_seconds": 0
+    },
+    {
+      "sample": 1,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=78.96% MEM=122.9MiB / 7.654GiB\nrecursing_lederberg CPU=8.87% MEM=46.79MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "61.5",
+          "347760"
+        ]
+      ],
+      "nominal_elapsed_seconds": 15
+    },
+    {
+      "sample": 2,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=67.78% MEM=137.3MiB / 7.654GiB\nrecursing_lederberg CPU=13.65% MEM=46.65MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "92.6",
+          "347744"
+        ]
+      ],
+      "nominal_elapsed_seconds": 30
+    },
+    {
+      "sample": 3,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=54.11% MEM=135.4MiB / 7.654GiB\ngracious_swartz CPU=6.74% MEM=39.35MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "84.5",
+          "344112"
+        ]
+      ],
+      "nominal_elapsed_seconds": 45
+    },
+    {
+      "sample": 4,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=20.46% MEM=122.7MiB / 7.654GiB\ngracious_swartz CPU=11.74% MEM=46.07MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "36.8",
+          "344384"
+        ]
+      ],
+      "nominal_elapsed_seconds": 60
+    },
+    {
+      "sample": 5,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=41.57% MEM=123.6MiB / 7.654GiB\ngracious_swartz CPU=10.57% MEM=46.26MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "56.1",
+          "342768"
+        ]
+      ],
+      "nominal_elapsed_seconds": 75
+    },
+    {
+      "sample": 6,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=35.76% MEM=125.5MiB / 7.654GiB\ngracious_swartz CPU=9.51% MEM=48.4MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "38.8",
+          "336224"
+        ]
+      ],
+      "nominal_elapsed_seconds": 90
+    },
+    {
+      "sample": 7,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=49.67% MEM=128.6MiB / 7.654GiB\ngracious_swartz CPU=12.99% MEM=49.39MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "52.3",
+          "342976"
+        ]
+      ],
+      "nominal_elapsed_seconds": 105
+    },
+    {
+      "sample": 8,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=53.80% MEM=137.3MiB / 7.654GiB\ngracious_swartz CPU=7.17% MEM=49.75MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "76.4",
+          "343136"
+        ]
+      ],
+      "nominal_elapsed_seconds": 120
+    },
+    {
+      "sample": 9,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=48.12% MEM=123.9MiB / 7.654GiB\ngracious_swartz CPU=8.51% MEM=50.69MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "60.7",
+          "343088"
+        ]
+      ],
+      "nominal_elapsed_seconds": 135
+    },
+    {
+      "sample": 10,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=36.06% MEM=127.2MiB / 7.654GiB\ngracious_swartz CPU=17.60% MEM=50.7MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "50.2",
+          "343312"
+        ]
+      ],
+      "nominal_elapsed_seconds": 150
+    },
+    {
+      "sample": 11,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=77.37% MEM=124.6MiB / 7.654GiB\ngracious_swartz CPU=16.16% MEM=53.57MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "46.3",
+          "343248"
+        ]
+      ],
+      "nominal_elapsed_seconds": 165
+    },
+    {
+      "sample": 12,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=58.04% MEM=144MiB / 7.654GiB\ngracious_swartz CPU=13.25% MEM=53.39MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "78.0",
+          "343168"
+        ]
+      ],
+      "nominal_elapsed_seconds": 180
+    },
+    {
+      "sample": 13,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=71.81% MEM=134MiB / 7.654GiB\ngracious_swartz CPU=14.19% MEM=55.51MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "91.5",
+          "342016"
+        ]
+      ],
+      "nominal_elapsed_seconds": 195
+    },
+    {
+      "sample": 14,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=73.06% MEM=144.1MiB / 7.654GiB\ngracious_swartz CPU=10.57% MEM=55.77MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "100.5",
+          "343392"
+        ]
+      ],
+      "nominal_elapsed_seconds": 210
+    },
+    {
+      "sample": 15,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=55.64% MEM=128.8MiB / 7.654GiB\ngracious_swartz CPU=12.72% MEM=55.78MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "54.1",
+          "343200"
+        ]
+      ],
+      "nominal_elapsed_seconds": 225
+    },
+    {
+      "sample": 16,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=48.50% MEM=129.6MiB / 7.654GiB\ngracious_swartz CPU=10.67% MEM=57.54MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "65.8",
+          "343088"
+        ]
+      ],
+      "nominal_elapsed_seconds": 240
+    },
+    {
+      "sample": 17,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=42.52% MEM=132.9MiB / 7.654GiB\ngracious_swartz CPU=10.98% MEM=57.54MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "70.6",
+          "343104"
+        ]
+      ],
+      "nominal_elapsed_seconds": 255
+    },
+    {
+      "sample": 18,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=46.20% MEM=131.8MiB / 7.654GiB\ngracious_swartz CPU=15.70% MEM=57.55MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "64.9",
+          "342848"
+        ]
+      ],
+      "nominal_elapsed_seconds": 270
+    },
+    {
+      "sample": 19,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=46.64% MEM=133.3MiB / 7.654GiB\ngracious_swartz CPU=17.49% MEM=59.57MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "66.8",
+          "342976"
+        ]
+      ],
+      "nominal_elapsed_seconds": 285
+    },
+    {
+      "sample": 20,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=68.49% MEM=147.7MiB / 7.654GiB\ngracious_swartz CPU=15.41% MEM=59.58MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "67.9",
+          "342912"
+        ]
+      ],
+      "nominal_elapsed_seconds": 300
+    },
+    {
+      "sample": 21,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=54.94% MEM=130MiB / 7.654GiB\ngracious_swartz CPU=11.50% MEM=59.72MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "58.5",
+          "342976"
+        ]
+      ],
+      "nominal_elapsed_seconds": 315
+    },
+    {
+      "sample": 22,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=80.33% MEM=126.5MiB / 7.654GiB\ngracious_swartz CPU=8.34% MEM=59.59MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [
+        [
+          "67163",
+          "61.2",
+          "343104"
+        ]
+      ],
+      "nominal_elapsed_seconds": 330
+    },
+    {
+      "sample": 23,
+      "docker": {
+        "output": "travelmate-lab9-db-1 CPU=1.61% MEM=107.1MiB / 7.654GiB",
+        "exit_code": 0
+      },
+      "tls_api": [],
+      "nominal_elapsed_seconds": 345
+    }
+  ]
+}

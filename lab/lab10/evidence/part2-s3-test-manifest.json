@@ -1,0 +1,8 @@
+{
+  "backend/tests/mvp/conftest.py": "01a2fdf6320c7060f5b096df93d3172d96dc3f6324fdd014be418b8f4266bab2",
+  "backend/tests/mvp/test_s3.py": "83635761c2eb3c484244805bca836746b8fa1bc173e37b157f4c22fe3826776d",
+  "frontend/tests/e2e/trips.spec.ts": "1dd70f350134411bece79873bf951f875815f44fb07e5b35dc9d628d81dc1e5f",
+  "frontend/tests/auth/App.test.tsx": "23d833c4f8372f645835307b4e6e24f18b3be7994246b8e2bc35b492b715caaa",
+  "backend/tests/integration/test_migrations.py": "b0d54ca308e52e737b6c133d26e2c9ea8707c9822e93a7c917d7f55741b56d20",
+  "backend/tests/test_infrastructure.py": "730c683d6e21a9fbfa1300fd75e00515f44ca3a6ed1b7b8410db0f1227d78ebd"
+}

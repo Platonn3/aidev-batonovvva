@@ -1,0 +1,71 @@
+[
+  {
+    "slice": "s3",
+    "red": "1d35f5a",
+    "green": "0eb630a",
+    "files": [
+      "backend/tests/mvp/conftest.py",
+      "backend/tests/mvp/test_s3.py",
+      "frontend/tests/e2e/trips.spec.ts",
+      "frontend/tests/auth/App.test.tsx",
+      "backend/tests/integration/test_migrations.py",
+      "backend/tests/test_infrastructure.py"
+    ],
+    "current_manifest_matches": true,
+    "test_diff_red_green": ""
+  },
+  {
+    "slice": "s4",
+    "red": "0111d1e",
+    "green": "11ae641",
+    "files": [
+      "backend/tests/mvp/test_s4.py",
+      "frontend/tests/e2e/route.spec.ts"
+    ],
+    "current_manifest_matches": true,
+    "test_diff_red_green": ""
+  },
+  {
+    "slice": "s5",
+    "red": "d0bf29e",
+    "green": "0f1b53f",
+    "files": [
+      "backend/tests/mvp/test_s5.py",
+      "frontend/tests/e2e/invite.spec.ts"
+    ],
+    "current_manifest_matches": true,
+    "test_diff_red_green": ""
+  },
+  {
+    "slice": "s6",
+    "red": "8358f8e",
+    "green": "77a545b",
+    "files": [
+      "backend/tests/mvp/test_s6.py",
+      "frontend/tests/e2e/manage.spec.ts"
+    ],
+    "current_manifest_matches": true,
+    "test_diff_red_green": ""
+  },
+  {
+    "slice": "review",
+    "red": "455b3d0",
+    "green": "72d79ee",
+    "files": [
+      "backend/tests/mvp/test_review.py",
+      "frontend/tests/e2e/review.spec.ts"
+    ],
+    "current_manifest_matches": true,
+    "test_diff_red_green": ""
+  },
+  {
+    "slice": "r6",
+    "red": "53ad929",
+    "green": "db96337",
+    "files": [
+      "backend/tests/mvp/test_error_encoding.py"
+    ],
+    "current_manifest_matches": true,
+    "test_diff_red_green": ""
+  }
+]

@@ -1,0 +1,177 @@
+{
+  "source": "figma-console MCP",
+  "fileKey": "J2jkZo0siKrEA4ei5OviDC",
+  "before_capture_ms": 159,
+  "estimated_three_captures_ms": 477,
+  "actual_after_capture_ms": [
+    184,
+    182,
+    160
+  ],
+  "total_after_capture_ms": 526,
+  "visual_review": "All three screenshots viewed: no overlaps or clipped text, no trip metadata; existing documented texts preserved. Only three target frames on Экраны modified; archive untouched.",
+  "_mcp": "figma-console-mcp",
+  "success": true,
+  "result": [
+    {
+      "id": "20:968",
+      "name": "Э-8 Присоединение — действительная",
+      "page": "Экраны",
+      "width": 1280,
+      "height": 800,
+      "panel": {
+        "x": 380,
+        "y": 350,
+        "width": 520,
+        "height": 164
+      },
+      "rows": [
+        {
+          "id": "20:970",
+          "type": "TEXT",
+          "x": 33,
+          "y": 33,
+          "width": 336,
+          "height": 34,
+          "text": "Приглашение в поездку"
+        },
+        {
+          "id": "20:974",
+          "type": "FRAME",
+          "x": 33,
+          "y": 83,
+          "width": 166,
+          "height": 48,
+          "text": null
+        }
+      ],
+      "text": [
+        "TravelMate",
+        "Приглашение в поездку",
+        "Присоединиться"
+      ],
+      "childrenWithinPanel": true,
+      "verticalGaps": [
+        16
+      ]
+    },
+    {
+      "id": "20:985",
+      "name": "Э-8 Присоединение — гость",
+      "page": "Экраны",
+      "width": 1280,
+      "height": 800,
+      "panel": {
+        "x": 380,
+        "y": 332.5,
+        "width": 520,
+        "height": 199
+      },
+      "rows": [
+        {
+          "id": "20:988",
+          "type": "TEXT",
+          "x": 33,
+          "y": 33,
+          "width": 336,
+          "height": 34,
+          "text": "Приглашение в поездку"
+        },
+        {
+          "id": "20:1002",
+          "type": "TEXT",
+          "x": 33,
+          "y": 83,
+          "width": 454,
+          "height": 19,
+          "text": "Войдите или зарегистрируйтесь, чтобы присоединиться"
+        },
+        {
+          "id": "20:992",
+          "type": "FRAME",
+          "x": 33,
+          "y": 118,
+          "width": 80,
+          "height": 48,
+          "text": null
+        }
+      ],
+      "text": [
+        "TravelMate",
+        "Приглашение в поездку",
+        "Войдите или зарегистрируйтесь, чтобы присоединиться",
+        "Войти"
+      ],
+      "childrenWithinPanel": true,
+      "verticalGaps": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "20:1003",
+      "name": "Э-8 Присоединение — уже участник",
+      "page": "Экраны",
+      "width": 1280,
+      "height": 800,
+      "panel": {
+        "x": 380,
+        "y": 332.5,
+        "width": 520,
+        "height": 199
+      },
+      "rows": [
+        {
+          "id": "20:1006",
+          "type": "TEXT",
+          "x": 33,
+          "y": 33,
+          "width": 336,
+          "height": 34,
+          "text": "Приглашение в поездку"
+        },
+        {
+          "id": "20:1010",
+          "type": "TEXT",
+          "x": 33,
+          "y": 83,
+          "width": 454,
+          "height": 19,
+          "text": "Вы уже участник этой поездки"
+        },
+        {
+          "id": "20:1011",
+          "type": "FRAME",
+          "x": 33,
+          "y": 118,
+          "width": 182,
+          "height": 48,
+          "text": null
+        }
+      ],
+      "text": [
+        "TravelMate",
+        "Приглашение в поездку",
+        "Вы уже участник этой поездки",
+        "Перейти к поездке"
+      ],
+      "childrenWithinPanel": true,
+      "verticalGaps": [
+        16,
+        16
+      ]
+    }
+  ],
+  "resultAnalysis": {
+    "type": "object",
+    "isNull": false,
+    "isUndefined": false,
+    "isEmpty": false,
+    "warning": null
+  },
+  "fileContext": {
+    "fileName": "Экраны",
+    "fileKey": "J2jkZo0siKrEA4ei5OviDC"
+  },
+  "timestamp": 1797098614928
+}

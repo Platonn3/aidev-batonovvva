@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, ApiError, type User } from "../shared/api";
 import "./styles.css";
+import { Workspace } from "../trips/Workspace";
+import { JoinPage } from "../invitations/JoinPage";
 
 function Brand() {
   return (
@@ -73,7 +75,12 @@ export function App() {
       });
       if (data) {
         setUser(data.user);
-        history.replaceState(null, "", "/");
+        const invitation = new URLSearchParams(location.search).get("join");
+        history.replaceState(
+          null,
+          "",
+          invitation ? `/join/${encodeURIComponent(invitation)}` : "/",
+        );
       }
     } catch (reason) {
       failed(reason);
@@ -110,6 +117,16 @@ export function App() {
         <p role="status">Загрузка</p>
       </main>
     );
+  const invitation = location.pathname.match(/^\/join\/([^/]+)$/)?.[1];
+  if (invitation)
+    return (
+      <main className="auth">
+        <Brand />
+        <JoinPage token={invitation} user={user} />
+      </main>
+    );
+  const joinQuery = new URLSearchParams(location.search).get("join");
+  const suffix = joinQuery ? `?join=${encodeURIComponent(joinQuery)}` : "";
   if (user)
     return (
       <main className="shell">
@@ -127,6 +144,7 @@ export function App() {
             {error.message}
           </p>
         )}
+        <Workspace user={user} />
       </main>
     );
   const emailError =
@@ -187,7 +205,7 @@ export function App() {
         </form>
         <a
           className="switch"
-          href={mode === "register" ? "/login" : "/register"}
+          href={(mode === "register" ? "/login" : "/register") + suffix}
         >
           {mode === "register"
             ? "Уже есть аккаунт? Войти"

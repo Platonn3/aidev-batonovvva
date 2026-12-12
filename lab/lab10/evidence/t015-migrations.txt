@@ -1,0 +1,7 @@
+command: ['backend/.venv/bin/python', 'lab/lab10/evidence/t015-migrations.py']
+cwd: <REPOSITORY>
+PASS: 001 -> head retains users/sessions byte-for-byte; repeated upgrade is idempotent
+PASS: full 004 -> base -> 004 round-trip on dedicated travelmate_t015_test
+
+exit_code=0
+elapsed_seconds=0.615022

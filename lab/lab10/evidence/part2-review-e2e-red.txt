@@ -1,0 +1,110 @@
+command: ['backend/.venv/bin/python', 'scripts/e2e.py', 'review.spec.ts', '--project=chromium']
+cwd: <REPOSITORY>
+
+Running 4 tests using 1 worker
+
+(node:60372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (5.2s)
+(node:60406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [chromium] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (5.4s)
+(node:60412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [chromium] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (5.4s)
+(node:60418) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [chromium] › tests/e2e/review.spec.ts:79:1 › review: UI orders date, time and numeric ID for multiple route entries (445ms)
+
+
+  1) [chromium] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Приглашение в поездку' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Приглашение в поездку' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Приглашение в поездку' })
+
+
+      36 |   await expect(
+      37 |     page.getByRole("heading", { name: "Приглашение в поездку" }),
+    > 38 |   ).toBeVisible();
+         |     ^
+      39 |   await expect(page.getByRole("alert")).toBeVisible();
+      40 |   expect(errors).toEqual([]);
+      41 | });
+        at <REPOSITORY>/frontend/tests/e2e/review.spec.ts:38:5
+
+    Error Context: test-results/review-review-malformed-in-67a2a--state-never-a-render-crash-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator:  getByRole('dialog')
+    Expected: "Пригласить в поездку"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAccessibleName" getByRole('dialog') with timeout 5000ms
+      - waiting for getByRole('dialog')
+        14 × locator resolved to <dialog open="">…</dialog>
+           - unexpected value ""
+
+
+      47 |   await page.getByRole("button", { name: "Пригласить", exact: true }).click();
+      48 |   const dialog = page.getByRole("dialog");
+    > 49 |   await expect(dialog).toHaveAccessibleName("Пригласить в поездку");
+         |                        ^
+      50 |   await expect(dialog.getByRole("alert")).toBeVisible();
+      51 |   await expect(dialog.getByText("Загрузка", { exact: true })).toHaveCount(0);
+      52 |   await page.unroute("**/api/v1/trips/*/invitations");
+        at <REPOSITORY>/frontend/tests/e2e/review.spec.ts:49:24
+
+    Error Context: test-results/review-review-invitation-d-afe16--ends-loading-and-can-retry-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'Новое мероприятие' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'Новое мероприятие' }) with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Новое мероприятие' })
+
+
+      60 |   await page.getByRole("button", { name: "Добавить мероприятие" }).click();
+      61 |   const dialog = page.getByRole("dialog", { name: "Новое мероприятие" });
+    > 62 |   await expect(dialog).toBeVisible();
+         |                        ^
+      63 |   await expect(
+      64 |     page.getByRole("heading", { name: "Казань", exact: true }),
+      65 |   ).toBeAttached();
+        at <REPOSITORY>/frontend/tests/e2e/review.spec.ts:62:24
+
+    Error Context: test-results/review-review-event-form-i-5f897-twork-error-preserves-input-chromium/error-context.md
+
+  3 failed
+    [chromium] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash
+    [chromium] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry
+    [chromium] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input
+  1 passed (18.3s)
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/e2e.py", line 15, in <module>
+    subprocess.run(
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['npx', 'playwright', 'test', 'review.spec.ts', '--project=chromium']' returned non-zero exit status 1.
+
+exit_code=1
+elapsed_seconds=19.782345

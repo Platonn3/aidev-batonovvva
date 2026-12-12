@@ -1,0 +1,4 @@
+{
+  "backend/tests/mvp/test_part3_acceptance.py": "52c93d467bd51e3a193da19c4b7bdd9c64e5423dcd36e9dafc5e19bfc0482077",
+  "frontend/tests/e2e/acceptance.spec.ts": "8d183499372b3209f06cff8e8b7ea5816e59f9db850ff536bc99274ee6b18f60"
+}

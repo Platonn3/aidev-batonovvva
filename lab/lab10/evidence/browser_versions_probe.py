@@ -1,0 +1,3 @@
+import subprocess, tempfile, os
+with tempfile.TemporaryDirectory(prefix='travelmate-browser-home-', ignore_cleanup_errors=True) as profile:
+    subprocess.run(['node', '-e', "const {chromium,firefox,webkit}=require('./frontend/node_modules/playwright'); (async()=>{const result={}; for(const [name,type] of Object.entries({chromium,firefox,webkit})){const b=await type.launch(); result[name]=b.version(); await b.close();} require('fs').writeFileSync('lab/lab10/evidence/browser-versions.json',JSON.stringify(result,null,2)+'\\n'); console.log(result)})().catch(e=>{console.error(e.message);process.exitCode=1});"], env={**os.environ, 'CFFIXED_USER_HOME': profile}, check=True)

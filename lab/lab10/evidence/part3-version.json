@@ -1,0 +1,30 @@
+{
+  "source_sha": "01dc7a65553749c9ca9d02e437bd32144d5c059d",
+  "source_date": "2026-12-12",
+  "timezone": "Asia/Yekaterinburg",
+  "phase_started_utc": "2026-12-12 18:23:13 UTC",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.12.3",
+  "environment": "local test, PostgreSQL17.12 on127.0.0.1:55439, travelmate_test; restart probe same test DB; migration probe travelmate_t015_test; dev DB excluded",
+  "browser_versions_evidence": "part3-browser-versions.txt",
+  "previous_single_clean_run_seconds": 77.160899,
+  "forecast_clean_run_seconds": 81,
+  "investigation_threshold_seconds": 162,
+  "token_credit_budget": "not exposed by tools",
+  "tree_hashes": {
+    "backend/app": "b504e66fd29473dccd1e6155cb4b23e57cfdc5dc",
+    "backend/migrations": "9fdce8d149dd182e5e27f0705aa312fd3e9488d2",
+    "backend/tests": "fdacde8d335414f36a8ceca96f843ba2e2b88663",
+    "frontend/src": "c1bb1e9e7c3d043905d37e1c5f1d6b65efc8a30c",
+    "frontend/tests": "f087780c439def1e927e126ac5e3a6d69db181e4"
+  },
+  "locked_inputs_sha256": {
+    "backend/requirements-dev.lock": "302e4748c6a6926a7a18d646e443151b5a569308f6492d37f06765a8ba9f020d",
+    "frontend/package-lock.json": "12049670be1e2b7683254e6a7f8046e5330cba0300608086504762bedb05fced",
+    "compose.yaml": "6c32ea74276c8887463dce810759ca70d89ee31d9295e3177cb1de2008bebdbf",
+    "frontend/playwright.config.ts": "1469c95e1bc9a4ffb050535967cbf7bafd0024dde2b249ca6b3577101c2c8583",
+    "Makefile": "1a21f600d88a3a2bce28bc6b85aba40d4c1dffb961afb0bc451f4246718dbd7e"
+  },
+  "initial_source_sha": "bedf5048164b4ee5af68b87a003871ba778094f7",
+  "revision_reason": "Independent review added coverage only (R1/R2/R3). Application and old tests unchanged; full clean acceptance repeated on this final source."
+}

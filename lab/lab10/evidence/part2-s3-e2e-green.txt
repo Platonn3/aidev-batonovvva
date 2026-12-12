@@ -1,0 +1,45 @@
+command: ['make', 'test-e2e']
+cwd: <REPOSITORY>
+cd frontend && npm run build
+
+> travelmate-frontend@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-CxIf64wr.css    2.51 kB │ gzip:  0.89 kB
+dist/assets/index-Bii9X10B.js   227.12 kB │ gzip: 71.17 kB
+
+✓ built in 68ms
+backend/.venv/bin/python scripts/e2e.py
+
+Running 12 tests using 1 worker
+
+(node:57110) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (895ms)
+  ✓   2 [chromium] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (195ms)
+  ✓   3 [chromium] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (496ms)
+  ✓   4 [chromium] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (409ms)
+(node:57157) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [firefox] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (1.6s)
+  ✓   6 [firefox] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (404ms)
+  ✓   7 [firefox] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (652ms)
+  ✓   8 [firefox] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (607ms)
+(node:57169) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [webkit] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (1.2s)
+  ✓  10 [webkit] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (439ms)
+  ✓  11 [webkit] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (598ms)
+  ✓  12 [webkit] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (840ms)
+
+  12 passed (11.0s)
+WARNING: macOS restricted cleanup of temporary browser app-data; directory remains in system temp, no permission changes attempted
+
+exit_code=0
+elapsed_seconds=12.756409

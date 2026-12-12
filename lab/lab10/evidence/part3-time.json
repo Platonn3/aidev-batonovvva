@@ -1,0 +1,65 @@
+{
+  "window_start_utc": "2026-12-12T18:23:13+00:00",
+  "window_end_utc": "2026-12-12T18:36:14+00:00",
+  "measured_window_seconds": 781.0,
+  "scope": "Observed evidence collection window; excludes initial task reading and final documentation audit/commit. Not total time of all homework or all chat turns.",
+  "commands": [
+    {
+      "log": "part3-browser-versions.txt",
+      "elapsed_seconds": 1.811962,
+      "exit_code": 0
+    },
+    {
+      "log": "part3-clean-acceptance.txt",
+      "elapsed_seconds": 75.304586,
+      "exit_code": 0
+    },
+    {
+      "log": "part3-final-clean-acceptance.txt",
+      "elapsed_seconds": 81.78224,
+      "exit_code": 0
+    },
+    {
+      "log": "part3-migrations.txt",
+      "elapsed_seconds": 0.631681,
+      "exit_code": 0
+    },
+    {
+      "log": "part3-mutations.txt",
+      "elapsed_seconds": 17.458131,
+      "exit_code": 0
+    },
+    {
+      "log": "part3-restart.txt",
+      "elapsed_seconds": 1.480977,
+      "exit_code": 0
+    },
+    {
+      "log": "part3-review-gap-check.txt",
+      "elapsed_seconds": 2.45474,
+      "exit_code": 0
+    },
+    {
+      "log": "part3-review-ui-check.txt",
+      "elapsed_seconds": 36.229443,
+      "exit_code": 0
+    },
+    {
+      "log": "part3-runtime-versions.txt",
+      "elapsed_seconds": 0.839441,
+      "exit_code": 1
+    },
+    {
+      "log": "part3-service.txt",
+      "elapsed_seconds": 0.086804,
+      "exit_code": 0
+    }
+  ],
+  "sum_logged_command_seconds": 218.080005,
+  "sum_warning": "Commands and review/doc work may overlap; sum is not workflow wall time.",
+  "tokens": null,
+  "neural_credits": null,
+  "monetary_cost": null,
+  "usage_limit_reason": "Tools do not expose metered token/credit/cost totals or available monetary budget.",
+  "preflight": "Prior full clean run77.160899s -> forecast81s, stop/investigate162s; observed initial75.304586s and final81.782240s. Mutation baseline2.907022s*8 ->23.256173s, threshold46.512347s; entire probe17.458131s."
+}

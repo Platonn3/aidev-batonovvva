@@ -1,0 +1,41 @@
+command: ['backend/.venv/bin/python', 'scripts/e2e.py', 'trips.spec.ts', '--project=chromium']
+cwd: <REPOSITORY>
+
+Running 1 test using 1 worker
+
+(node:56469) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (15.0s)
+
+
+  1) [chromium] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Создать поездку' })
+
+
+      10 |   await page.getByLabel("Пароль").fill("Example9!");
+      11 |   await page.getByRole("button", { name: "Зарегистрироваться" }).click();
+    > 12 |   await page.getByRole("button", { name: "Создать поездку" }).click();
+         |                                                               ^
+      13 |   await page.getByLabel("Название", { exact: true }).fill("Казань");
+      14 |   await page.getByLabel("Дата начала").fill("2027-06-01");
+      15 |   await page.getByLabel("Дата окончания").fill("2027-05-01");
+        at <REPOSITORY>/frontend/tests/e2e/trips.spec.ts:12:63
+
+    Error Context: test-results/trips-FR-003-create-a-trip-5dac7-values-and-show-field-error-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/e2e.py", line 15, in <module>
+    subprocess.run(
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['npx', 'playwright', 'test', 'trips.spec.ts', '--project=chromium']' returned non-zero exit status 1.
+
+exit_code=1
+elapsed_seconds=16.994695

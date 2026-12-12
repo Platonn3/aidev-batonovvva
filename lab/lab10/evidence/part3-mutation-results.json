@@ -1,0 +1,78 @@
+{
+  "source_sha": "01dc7a65553749c9ca9d02e437bd32144d5c059d",
+  "baseline_exit_code": 0,
+  "cases": [
+    {
+      "name": "owner-check",
+      "file": "app/access.py",
+      "before": "    if row[\"owner_id\"] != user_id:\n",
+      "after": "    if False:  # deliberately disabled owner check\n",
+      "test": "tests/mvp/test_s6.py::test_event_owner_not_organizer_and_route_resort",
+      "exit_code": 1,
+      "elapsed_seconds": 0.7437348330277018
+    },
+    {
+      "name": "numeric-sort",
+      "file": "app/events/route.py",
+      "before": "            int(event[\"id\"]),",
+      "after": "            event[\"id\"],",
+      "test": "tests/mvp/test_s4.py::test_two_route_responses_numeric_order_and_owner",
+      "exit_code": 1,
+      "elapsed_seconds": 0.7345017499756068
+    },
+    {
+      "name": "session-revocation",
+      "file": "app/auth/repository.py",
+      "before": "AND revoked_at IS NULL AND expires_at>:now",
+      "after": "AND expires_at>:now",
+      "test": "tests/mvp/test_s3.py::test_guest_origin_and_revoked_cookie_a22",
+      "exit_code": 1,
+      "elapsed_seconds": 0.6764405000139959
+    },
+    {
+      "name": "atomic-membership",
+      "file": "app/trips/repository.py",
+      "before": "        conn.execute(\n            text(\"INSERT INTO memberships",
+      "after": "        conn.commit()  # deliberately commit trip before membership\n        conn.execute(\n            text(\"INSERT INTO memberships",
+      "test": "tests/mvp/test_s3.py::test_membership_failure_rolls_back_trip",
+      "exit_code": 1,
+      "elapsed_seconds": 0.6691497910069302
+    },
+    {
+      "name": "ignored-trip-fields",
+      "file": "app/trips/repository.py",
+      "before": "UPDATE trips SET title=:title,start_date=:start_date,end_date=:end_date,destination=:destination",
+      "after": "UPDATE trips SET title=title,start_date=:start_date,end_date=:end_date,destination=destination",
+      "test": "tests/mvp/test_part3_acceptance.py::test_trip_patch_every_field_persists_for_both_members",
+      "exit_code": 1,
+      "elapsed_seconds": 1.4790317920269445
+    },
+    {
+      "name": "ignored-event-fields",
+      "file": "app/events/repository.py",
+      "before": "UPDATE events SET title=:title,event_date=:event_date,event_time=:event_time,description=:description,location=:location",
+      "after": "UPDATE events SET title=title,event_date=:event_date,event_time=:event_time,description=description,location=location",
+      "test": "tests/mvp/test_part3_acceptance.py::test_event_patch_every_field_and_clear_optional_values",
+      "exit_code": 1,
+      "elapsed_seconds": 1.5144188330159523
+    },
+    {
+      "name": "post-only-origin",
+      "file": "app/trips/routes.py",
+      "before": "if method != \"GET\" and request.headers.get(\"origin\") != public_origin:",
+      "after": "if method == \"POST\" and request.headers.get(\"origin\") != public_origin:",
+      "test": "tests/mvp/test_part3_acceptance.py::test_s6_wrong_or_missing_origin_has_no_writes",
+      "exit_code": 1,
+      "elapsed_seconds": 7.7119410000159405
+    },
+    {
+      "name": "missing-row-lock",
+      "file": "app/access.py",
+      "before": "+ (\" FOR UPDATE\" if lock else \"\")",
+      "after": "+ \"\"",
+      "test": "tests/mvp/test_part3_acceptance.py::test_add_event_holds_trip_row_lock_during_counter_allocation",
+      "exit_code": 1,
+      "elapsed_seconds": 0.6696366670075804
+    }
+  ]
+}

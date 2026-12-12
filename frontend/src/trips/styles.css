@@ -1,0 +1,94 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.toolbar h1 {
+  margin: 0;
+}
+.trip-card {
+  background: #fff;
+  border: 1px solid #e4e1d8;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.trip-card form {
+  gap: 12px;
+  max-width: 600px;
+}
+.trip-card label {
+  display: block;
+}
+.trip-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  color: #1c2523;
+  text-align: left;
+  font-weight: 400;
+}
+.trip-link:hover {
+  background: #e1f0ec;
+}
+.route-event {
+  border-left: 4px solid #0e7c66;
+}
+.date-badge {
+  display: inline-block;
+  background: #e1f0ec;
+  color: #0e7c66;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+.role {
+  display: inline-block;
+  background: #fbe9dc;
+  color: #a94721;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+dialog {
+  border: 1px solid #e4e1d8;
+  border-radius: 14px;
+  max-width: min(600px, calc(100vw - 32px));
+  width: 100%;
+  padding: 24px;
+  color: #1c2523;
+  background: #fff;
+  box-shadow: 0 8px 24px #1c252329;
+}
+dialog::backdrop {
+  background: #1c252366;
+}
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.modal-content h2,
+.modal-content p {
+  margin: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.danger {
+  background: #b92a2a;
+  color: #fff;
+}
+.danger:hover {
+  background: #b92a2a;
+  filter: brightness(0.9);
+}
+.modal-content form {
+  gap: 12px;
+}

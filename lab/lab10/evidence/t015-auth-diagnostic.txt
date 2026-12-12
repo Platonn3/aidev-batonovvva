@@ -1,0 +1,131 @@
+command: ['backend/.venv/bin/python', 'lab/lab10/evidence/t015-auth-diagnostic.py']
+cwd: <REPOSITORY>
+Starting auth/diagnostic: 50 users, 20s
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: /scripts/auth.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 50s max duration (incl. graceful stop):
+              * auth: 50 looping VUs for 20s (gracefulStop: 30s)
+
+
+running (01.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+auth   [   5% ] 50 VUs  01.0s/20s
+
+running (02.0s), 50/50 VUs, 0 complete and 0 interrupted iterations
+auth   [  10% ] 50 VUs  02.0s/20s
+
+running (03.0s), 50/50 VUs, 15 complete and 0 interrupted iterations
+auth   [  15% ] 50 VUs  03.0s/20s
+
+running (04.0s), 50/50 VUs, 49 complete and 0 interrupted iterations
+auth   [  20% ] 50 VUs  04.0s/20s
+
+running (05.0s), 50/50 VUs, 61 complete and 0 interrupted iterations
+auth   [  25% ] 50 VUs  05.0s/20s
+
+running (06.0s), 50/50 VUs, 74 complete and 0 interrupted iterations
+auth   [  30% ] 50 VUs  06.0s/20s
+
+running (07.0s), 50/50 VUs, 99 complete and 0 interrupted iterations
+auth   [  35% ] 50 VUs  07.0s/20s
+
+running (08.0s), 50/50 VUs, 115 complete and 0 interrupted iterations
+auth   [  40% ] 50 VUs  08.0s/20s
+
+running (09.0s), 50/50 VUs, 131 complete and 0 interrupted iterations
+auth   [  45% ] 50 VUs  09.0s/20s
+
+running (10.0s), 50/50 VUs, 153 complete and 0 interrupted iterations
+auth   [  50% ] 50 VUs  10.0s/20s
+
+running (11.0s), 50/50 VUs, 167 complete and 0 interrupted iterations
+auth   [  55% ] 50 VUs  11.0s/20s
+
+running (12.0s), 50/50 VUs, 189 complete and 0 interrupted iterations
+auth   [  60% ] 50 VUs  12.0s/20s
+
+running (13.0s), 50/50 VUs, 211 complete and 0 interrupted iterations
+auth   [  65% ] 50 VUs  13.0s/20s
+
+running (14.0s), 50/50 VUs, 228 complete and 0 interrupted iterations
+auth   [  70% ] 50 VUs  14.0s/20s
+
+running (15.0s), 50/50 VUs, 245 complete and 0 interrupted iterations
+auth   [  75% ] 50 VUs  15.0s/20s
+
+running (16.0s), 50/50 VUs, 267 complete and 0 interrupted iterations
+auth   [  80% ] 50 VUs  16.0s/20s
+
+running (17.0s), 50/50 VUs, 289 complete and 0 interrupted iterations
+auth   [  85% ] 50 VUs  17.0s/20s
+
+running (18.0s), 50/50 VUs, 305 complete and 0 interrupted iterations
+auth   [  90% ] 50 VUs  18.0s/20s
+
+running (19.0s), 50/50 VUs, 322 complete and 0 interrupted iterations
+auth   [  95% ] 50 VUs  19.0s/20s
+
+running (20.0s), 50/50 VUs, 340 complete and 0 interrupted iterations
+auth   [ 100% ] 50 VUs  20.0s/20s
+
+
+  █ THRESHOLDS
+
+    auth_errors
+    ✓ 'count==0' count=0
+
+    http_req_duration
+    ✗ 'p(95)<=500' p(95)=820.89ms
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 2245    107.493091/s
+    checks_succeeded...: 100.00% 2245 out of 2245
+    checks_failed......: 0.00%   0 out of 2245
+
+    ✓ expected status and user
+
+    CUSTOM
+    auth_errors....................: 0      0/s
+    login_latency..................: avg=732.36ms min=336.53ms med=686.88ms max=1.27s    p(90)=1.08s    p(95)=1.14s
+    logout_latency.................: avg=86.02ms  min=18.8ms   med=87.21ms  max=217.09ms p(90)=133.95ms p(95)=153.52ms
+    me_latency.....................: avg=75.28ms  min=6.98ms   med=77.72ms  max=218.51ms p(90)=115.26ms p(95)=128.86ms
+    register_latency...............: avg=666ms    min=179.06ms med=658.84ms max=1.43s    p(90)=829ms    p(95)=955.81ms
+
+    HTTP
+    http_req_duration..............: avg=291.19ms min=6.98ms   med=103.87ms max=1.43s    p(90)=733.95ms p(95)=820.89ms
+      { expected_response:true }...: avg=291.19ms min=6.98ms   med=103.87ms max=1.43s    p(90)=733.95ms p(95)=820.89ms
+    http_req_failed................: 0.00%  0 out of 2245
+    http_reqs......................: 2245   107.493091/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.6s     min=557.33ms med=2.66s    max=3.99s    p(90)=2.97s    p(95)=3.38s
+    iterations.....................: 390    18.673633/s
+    vus............................: 50     min=50        max=50
+    vus_max........................: 50     min=50        max=50
+
+    NETWORK
+    data_received..................: 848 kB 41 kB/s
+    data_sent......................: 681 kB 33 kB/s
+
+
+
+
+running (20.9s), 00/50 VUs, 390 complete and 0 interrupted iterations
+auth ✓ [ 100% ] 50 VUs  20s
+time="2026-12-12T18:05:48Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+AGGREGATE INTERNAL TIMINGS (instrumented diagnostic, not acceptance):
+No timing result; server hook failed
+
+exit_code=99
+elapsed_seconds=23.368208

@@ -1,0 +1,6 @@
+command: ['make', 'test-db-upgrade']
+cwd: <REPOSITORY>
+cd backend && .venv/bin/python -m app.db head
+
+exit_code=0
+elapsed_seconds=0.616618

@@ -1,0 +1,7 @@
+command: ['make', 'test-tls']
+cwd: <REPOSITORY>
+backend/.venv/bin/python scripts/tls_check.py
+PASS: TLS 1.2 accepted; TLS 1.0/1.1 rejected during handshake (server minimum TLS 1.2)
+
+exit_code=0
+elapsed_seconds=0.911592

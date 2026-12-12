@@ -1,0 +1,48 @@
+command: ['backend/.venv/bin/python', 'scripts/e2e.py', 'review.spec.ts', '--project=chromium', '--grep', 'leaves loading']
+cwd: <REPOSITORY>
+
+Running 1 test using 1 worker
+
+(node:60505) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (5.7s)
+
+
+  1) [chromium] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('dialog').getByText('Загрузка', { exact: true })
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('dialog').getByText('Загрузка', { exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByText('Загрузка', { exact: true })
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      118 |   const dialog = page.getByRole("dialog");
+      119 |   await expect(dialog.getByRole("alert")).toBeVisible();
+    > 120 |   await expect(dialog.getByText("Загрузка", { exact: true })).toHaveCount(0);
+          |                                                               ^
+      121 |   await page.unroute("**/api/v1/trips/*/invitations");
+      122 |   await dialog.getByRole("button", { name: "Попробовать снова" }).click();
+      123 |   await expect(dialog.getByLabel("Ссылка-приглашение")).toBeVisible();
+        at <REPOSITORY>/frontend/tests/e2e/review.spec.ts:120:63
+
+    Error Context: test-results/review-review-failed-invit-66df5--leaves-loading-and-retries-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/e2e.py", line 15, in <module>
+    subprocess.run(
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['npx', 'playwright', 'test', 'review.spec.ts', '--project=chromium', '--grep', 'leaves loading']' returned non-zero exit status 1.
+
+exit_code=1
+elapsed_seconds=7.684417

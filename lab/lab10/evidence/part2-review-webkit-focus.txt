@@ -1,0 +1,13 @@
+command: ['backend/.venv/bin/python', 'scripts/e2e.py', 'review.spec.ts', '--project=webkit', '--grep', 'event form is']
+cwd: <REPOSITORY>
+
+Running 1 test using 1 worker
+
+(node:61366) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [webkit] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (1.1s)
+
+  1 passed (1.7s)
+
+exit_code=0
+elapsed_seconds=3.108667
