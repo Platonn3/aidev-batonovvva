@@ -1,0 +1,38 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.toolbar h1 {
+  margin: 0;
+}
+.trip-card {
+  background: #fff;
+  border: 1px solid #e4e1d8;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.trip-card form {
+  gap: 12px;
+  max-width: 600px;
+}
+.trip-card label {
+  display: block;
+}
+.trip-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  color: #1c2523;
+  text-align: left;
+  font-weight: 400;
+}
+.trip-link:hover {
+  background: #e1f0ec;
+}

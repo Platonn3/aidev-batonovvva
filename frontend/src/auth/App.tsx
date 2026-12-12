@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, ApiError, type User } from "../shared/api";
 import "./styles.css";
+import { Workspace } from "../trips/Workspace";
 
 function Brand() {
   return (
@@ -127,6 +128,7 @@ export function App() {
             {error.message}
           </p>
         )}
+        <Workspace user={user} />
       </main>
     );
   const emailError =

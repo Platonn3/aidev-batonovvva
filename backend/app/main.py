@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from app.auth.routes import install_auth
 from app.auth.service import AuthService
 from app.db import DEV_URL, make_engine
+from app.trips.routes import install_trips
 
 
 def create_auth_app(engine=None, public_origin="http://localhost:8000", clock=None):
@@ -24,6 +25,7 @@ def create_auth_app(engine=None, public_origin="http://localhost:8000", clock=No
     )
     app.state.auth = service
     install_auth(app, service, public_origin, secure_cookie=origin.scheme == "https")
+    install_trips(app, service, public_origin)
     dist = Path(__file__).resolve().parents[2] / "frontend/dist"
     if dist.is_dir():
         app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
@@ -31,7 +33,7 @@ def create_auth_app(engine=None, public_origin="http://localhost:8000", clock=No
         def index():
             return FileResponse(dist / "index.html", headers={"Cache-Control": "no-store"})
 
-        for path in ["/", "/login", "/register"]:
+        for path in ["/", "/login", "/register", "/trips/{trip_id}"]:
             app.add_api_route(path, index, methods=["GET"], include_in_schema=False)
     return app
 
