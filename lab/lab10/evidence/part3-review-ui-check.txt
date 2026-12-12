@@ -1,0 +1,75 @@
+command: ['make', 'test-e2e']
+cwd: <REPOSITORY>
+cd frontend && npm run build
+
+> travelmate-frontend@0.1.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 26 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.27 kB
+dist/assets/index-RKQg8_SO.css    3.25 kB │ gzip:  1.09 kB
+dist/assets/index-DYZbf_WH.js   236.63 kB │ gzip: 73.46 kB
+
+✓ built in 91ms
+backend/.venv/bin/python scripts/e2e.py
+
+Running 42 tests using 1 worker
+
+(node:71772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/acceptance.spec.ts:3:1 › FR-005/012: all edited fields survive reload for organizer and participant (907ms)
+  ✓   2 [chromium] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (558ms)
+  ✓   3 [chromium] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (188ms)
+  ✓   4 [chromium] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (489ms)
+  ✓   5 [chromium] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (801ms)
+  ✓   6 [chromium] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives login; repeat does not duplicate membership (972ms)
+  ✓   7 [chromium] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (922ms)
+  ✓   8 [chromium] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (85ms)
+  ✓   9 [chromium] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (410ms)
+  ✓  10 [chromium] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (403ms)
+  ✓  11 [chromium] › tests/e2e/review.spec.ts:83:1 › review: UI orders date, time and numeric ID for multiple route entries (403ms)
+  ✓  12 [chromium] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (414ms)
+  ✓  13 [chromium] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (528ms)
+  ✓  14 [chromium] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (382ms)
+(node:71831) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [firefox] › tests/e2e/acceptance.spec.ts:3:1 › FR-005/012: all edited fields survive reload for organizer and participant (1.8s)
+  ✓  16 [firefox] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (786ms)
+  ✓  17 [firefox] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (389ms)
+  ✓  18 [firefox] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (660ms)
+  ✓  19 [firefox] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (1.5s)
+  ✓  20 [firefox] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives login; repeat does not duplicate membership (1.8s)
+  ✓  21 [firefox] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (2.0s)
+  ✓  22 [firefox] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (361ms)
+  ✓  23 [firefox] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (637ms)
+  ✓  24 [firefox] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (593ms)
+  ✓  25 [firefox] › tests/e2e/review.spec.ts:83:1 › review: UI orders date, time and numeric ID for multiple route entries (588ms)
+  ✓  26 [firefox] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (572ms)
+  ✓  27 [firefox] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (779ms)
+  ✓  28 [firefox] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (620ms)
+(node:71863) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  29 [webkit] › tests/e2e/acceptance.spec.ts:3:1 › FR-005/012: all edited fields survive reload for organizer and participant (1.4s)
+  ✓  30 [webkit] › tests/e2e/auth.spec.ts:3:1 › real built UI: register, reload, logout, denied old token and login (735ms)
+  ✓  31 [webkit] › tests/e2e/auth.spec.ts:36:1 › form layout and accessible controls at 360px (375ms)
+  ✓  32 [webkit] › tests/e2e/auth.spec.ts:71:1 › network logout failure preserves user; pending login blocks duplicate submission (574ms)
+  ✓  33 [webkit] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (1.3s)
+  ✓  34 [webkit] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives login; repeat does not duplicate membership (1.5s)
+  ✓  35 [webkit] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (1.3s)
+  ✓  36 [webkit] › tests/e2e/review.spec.ts:30:1 › review: malformed invitation is an error state, never a render crash (255ms)
+  ✓  37 [webkit] › tests/e2e/review.spec.ts:42:1 › review: invitation dialog has an accessible name; failed request ends loading and can retry (531ms)
+  ✓  38 [webkit] › tests/e2e/review.spec.ts:56:1 › review: event form is a named modal over the trip; network error preserves input (524ms)
+  ✓  39 [webkit] › tests/e2e/review.spec.ts:83:1 › review: UI orders date, time and numeric ID for multiple route entries (561ms)
+  ✓  40 [webkit] › tests/e2e/review.spec.ts:112:1 › review: failed invitation request leaves loading and retries (531ms)
+  ✓  41 [webkit] › tests/e2e/route.spec.ts:3:1 › FR-004/010/011: create event in UI; reload preserves ordered route and participants (674ms)
+  ✓  42 [webkit] › tests/e2e/trips.spec.ts:3:1 › FR-003: create a trip; invalid dates keep form values and show field error (525ms)
+
+  42 passed (34.2s)
+WARNING: macOS restricted cleanup of temporary browser app-data; directory remains in system temp, no permission changes attempted
+
+exit_code=0
+elapsed_seconds=36.229443
