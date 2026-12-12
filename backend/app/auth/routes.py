@@ -9,6 +9,8 @@ from fastapi import Request
 from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
+from app.http_errors import ErrorJSONResponse
+
 from .errors import AuthError
 from .validation import credentials
 
@@ -31,7 +33,7 @@ MESSAGES = {
 
 
 def error_response(error: AuthError) -> JSONResponse:
-    return JSONResponse(
+    return ErrorJSONResponse(
         {
             "error": {
                 "code": error.code,

@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
 from app.auth.errors import AuthError
+from app.http_errors import ErrorJSONResponse
 from app.invitations.service import InvitationService
 
 from .errors import TripError
@@ -36,7 +37,7 @@ def error_response(error):
         if isinstance(error.fields, dict)
         else {field: "Проверьте поля" for field in error.fields}
     )
-    return JSONResponse(
+    return ErrorJSONResponse(
         {
             "error": {
                 "code": error.code,
