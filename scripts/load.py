@@ -34,6 +34,7 @@ with local_server(
     secure=True,
     before_start=lambda: migrate(url, "head"),
 ):
+    profile = "mvp" if "--mvp" in sys.argv else "auth"
     smoke = "--smoke" in sys.argv
     steps = (
         [("smoke", 2, 1)]
@@ -56,12 +57,12 @@ with local_server(
             "-e",
             f"VUS={vus}",
             "-e",
-            f"RUN_PREFIX=lab9-{label}-{time.time_ns()}",
+            f"RUN_PREFIX={profile}-{label}-{time.time_ns()}",
             "-e",
             f"PHASE={label}",
             "grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e",
             "run",
-            "/scripts/auth.js",
+            f"/scripts/{profile}.js",
         ]
-        print(f"Starting {label}: {vus} users, {seconds}s", flush=True)
+        print(f"Starting {profile}/{label}: {vus} users, {seconds}s", flush=True)
         subprocess.run(command, check=True)
