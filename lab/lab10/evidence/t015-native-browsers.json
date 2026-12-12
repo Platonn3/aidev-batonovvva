@@ -1,0 +1,15 @@
+{
+  "Google Chrome": {
+    "installed": true,
+    "version": "156.0.8078.81",
+    "build": "8078.81"
+  },
+  "Firefox": {
+    "installed": false
+  },
+  "Safari": {
+    "installed": true,
+    "version": "27.0.1",
+    "build": "22625.1.29.11.28"
+  }
+}

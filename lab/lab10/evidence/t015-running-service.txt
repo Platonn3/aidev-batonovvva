@@ -1,0 +1,7 @@
+command: ['python3', '-c', 'import urllib.request,urllib.error; print("UI",urllib.request.urlopen("http://127.0.0.1:5173/").status); exec("try:\\n urllib.request.urlopen(\\"http://127.0.0.1:5173/api/v1/auth/me\\")\\nexcept urllib.error.HTTPError as e:\\n print(\\"Unauthenticated API\\", e.code)\\n assert e.code == 401")']
+cwd: <REPOSITORY>
+UI 200
+Unauthenticated API 401
+
+exit_code=0
+elapsed_seconds=0.088097
