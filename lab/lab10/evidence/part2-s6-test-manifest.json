@@ -1,0 +1,4 @@
+{
+  "backend/tests/mvp/test_s6.py": "61e069aafbeda96ec74ddea4d45b00147903ac3b07b67e95ca4042686d939c21",
+  "frontend/tests/e2e/manage.spec.ts": "4b8cbc9f305924c11f97172335c7072484b929b913455e7710e6a9069065a158"
+}

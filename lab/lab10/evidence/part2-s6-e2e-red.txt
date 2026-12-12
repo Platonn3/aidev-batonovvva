@@ -1,0 +1,39 @@
+command: ['backend/.venv/bin/python', 'scripts/e2e.py', 'manage.spec.ts', '--project=chromium']
+cwd: <REPOSITORY>
+
+Running 1 test using 1 worker
+
+(node:59187) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access (773ms)
+
+
+  1) [chromium] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 404
+
+      76 |         })
+      77 |       ).status(),
+    > 78 |     ).toBe(403);
+         |       ^
+      79 |     await page.goto(`/trips/${trip.id}`);
+      80 |     await page
+      81 |       .getByRole("button", { name: "Редактировать", exact: true })
+        at <REPOSITORY>/frontend/tests/e2e/manage.spec.ts:78:7
+
+    Error Context: test-results/manage-FR-005-006-012-013--3b3af-ns-participant-loses-access-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/manage.spec.ts:2:1 › FR-005/006/012/013: edit own trip/event, confirm deletions, participant loses access
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/e2e.py", line 15, in <module>
+    subprocess.run(
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['npx', 'playwright', 'test', 'manage.spec.ts', '--project=chromium']' returned non-zero exit status 1.
+
+exit_code=1
+elapsed_seconds=2.591197

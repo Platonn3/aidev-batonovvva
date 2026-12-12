@@ -1,0 +1,128 @@
+command: ['.venv/bin/python', '-m', 'pytest', 'tests/mvp/test_s6.py', '--tb=short']
+cwd: <REPOSITORY>/backend
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 32 items
+
+tests/mvp/test_s6.py FF............FFFFFF...FFFFFFF.F                    [100%]
+
+=================================== FAILURES ===================================
+_____________ test_trip_patch_merged_dates_and_participant_refusal _____________
+tests/mvp/test_s6.py:53: in test_trip_patch_merged_dates_and_participant_refusal
+    assert member.request(method, base, **kwargs).status_code == 403
+E   AssertionError: assert 405 == 403
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+E    +    where <Response [405 Method Not Allowed]> = request('PATCH', '/api/v1/trips/42cf35ba-d161-41b3-ac9c-963dc18cbbb3', **{'json': {'title': 'Казань'}})
+E    +      where request = <starlette.testclient.TestClient object at 0x109398140>.request
+_______________ test_event_owner_not_organizer_and_route_resort ________________
+tests/mvp/test_s6.py:74: in test_event_owner_not_organizer_and_route_resort
+    assert member.patch(path, json={"event_time": "14:00"}).status_code == 403
+E   AssertionError: assert 404 == 403
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E    +    where <Response [404 Not Found]> = patch('/api/v1/trips/ebd5cc9e-3c62-4076-89df-1605f41c33ce/events/1', json={'event_time': '14:00'})
+E    +      where patch = <starlette.testclient.TestClient object at 0x10934ba10>.patch
+__ test_all_protected_operations_reject_without_writes[PATCH--payload4-guest] __
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 405 == 401
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+_ test_all_protected_operations_reject_without_writes[PATCH--payload4-outsider] _
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 405 == 403
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+_ test_all_protected_operations_reject_without_writes[PATCH--payload4-revoked] _
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 405 == 401
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+___ test_all_protected_operations_reject_without_writes[DELETE--None-guest] ____
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 405 == 401
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+__ test_all_protected_operations_reject_without_writes[DELETE--None-outsider] __
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 405 == 403
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+__ test_all_protected_operations_reject_without_writes[DELETE--None-revoked] ___
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 405 == 401
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+_ test_all_protected_operations_reject_without_writes[PATCH-/events/1-payload7-guest] _
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 404 == 401
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_all_protected_operations_reject_without_writes[PATCH-/events/1-payload7-outsider] _
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 404 == 403
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_all_protected_operations_reject_without_writes[PATCH-/events/1-payload7-revoked] _
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 404 == 401
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_all_protected_operations_reject_without_writes[DELETE-/events/1-None-guest] _
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 404 == 401
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_all_protected_operations_reject_without_writes[DELETE-/events/1-None-outsider] _
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 404 == 403
+E    +  where 404 = <Response [404 Not Found]>.status_code
+_ test_all_protected_operations_reject_without_writes[DELETE-/events/1-None-revoked] _
+tests/mvp/test_s6.py:137: in test_all_protected_operations_reject_without_writes
+    assert r.status_code == (403 if role == "outsider" else 401)
+E   assert 404 == 401
+E    +  where 404 = <Response [404 Not Found]>.status_code
+__________ test_deleted_trip_all_operations_and_invitations_disappear __________
+tests/mvp/test_s6.py:145: in test_deleted_trip_all_operations_and_invitations_disappear
+    assert client.delete(base).status_code == 204
+E   AssertionError: assert 405 == 204
+E    +  where 405 = <Response [405 Method Not Allowed]>.status_code
+E    +    where <Response [405 Method Not Allowed]> = delete('/api/v1/trips/ea598d94-a980-4545-b366-2e2e99f53451')
+E    +      where delete = <starlette.testclient.TestClient object at 0x1098cb920>.delete
+_____________ test_delete_races_with_add_without_resurrecting_trip _____________
+tests/mvp/test_s6.py:205: in test_delete_races_with_add_without_resurrecting_trip
+    assert delete == 204 and add in [201, 404]
+E   assert (405 == 204)
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <REPOSITORY>/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/mvp/test_s6.py::test_trip_patch_merged_dates_and_participant_refusal
+FAILED tests/mvp/test_s6.py::test_event_owner_not_organizer_and_route_resort
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH--payload4-guest]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH--payload4-outsider]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH--payload4-revoked]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE--None-guest]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE--None-outsider]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE--None-revoked]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH-/events/1-payload7-guest]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH-/events/1-payload7-outsider]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[PATCH-/events/1-payload7-revoked]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE-/events/1-None-guest]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE-/events/1-None-outsider]
+FAILED tests/mvp/test_s6.py::test_all_protected_operations_reject_without_writes[DELETE-/events/1-None-revoked]
+FAILED tests/mvp/test_s6.py::test_deleted_trip_all_operations_and_invitations_disappear
+FAILED tests/mvp/test_s6.py::test_delete_races_with_add_without_resurrecting_trip
+================== 16 failed, 16 passed, 2 warnings in 5.15s ===================
+
+exit_code=1
+elapsed_seconds=5.866172
