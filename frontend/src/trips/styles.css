@@ -36,3 +36,20 @@
 .trip-link:hover {
   background: #e1f0ec;
 }
+.route-event {
+  border-left: 4px solid #0e7c66;
+}
+.date-badge {
+  display: inline-block;
+  background: #e1f0ec;
+  color: #0e7c66;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+.role {
+  display: inline-block;
+  background: #fbe9dc;
+  color: #a94721;
+  padding: 4px 8px;
+  border-radius: 10px;
+}

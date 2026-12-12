@@ -2,6 +2,7 @@ import { useEffect, useState, useRef, type FormEvent } from "react";
 import { request, RequestError } from "../shared/request";
 import type { User } from "../shared/api";
 import "./styles.css";
+import { TripDetail } from "./TripDetail";
 export type Trip = {
   id: string;
   title: string;
@@ -14,6 +15,9 @@ const blank = { title: "", start_date: "", end_date: "", destination: "" };
 export function Workspace({ user }: { user: User }) {
   const [items, setItems] = useState<Trip[]>([]);
   const [selected, setSelected] = useState<Trip | null>(null);
+  const [directId, setDirectId] = useState(
+    location.pathname.match(/^\/trips\/([^/]+)$/)?.[1] || null,
+  );
   const [editing, setEditing] = useState(false);
   const [values, setValues] = useState(blank);
   const [loading, setLoading] = useState(true);
@@ -120,25 +124,16 @@ export function Workspace({ user }: { user: User }) {
         </form>
       </section>
     );
-  if (selected)
+  if (selected || directId)
     return (
-      <section className="trip-card">
-        <h1>{selected.title}</h1>
-        <p>
-          {selected.start_date} — {selected.end_date}
-        </p>
-        <p>{selected.destination}</p>
-        <p>Организатор</p>
-        <button
-          className="secondary"
-          onClick={() => {
-            setSelected(null);
-            history.pushState(null, "", "/");
-          }}
-        >
-          К списку поездок
-        </button>
-      </section>
+      <TripDetail
+        tripId={selected?.id || directId!}
+        onBack={() => {
+          setSelected(null);
+          setDirectId(null);
+          history.pushState(null, "", "/");
+        }}
+      />
     );
   return (
     <section>

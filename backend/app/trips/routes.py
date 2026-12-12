@@ -86,3 +86,8 @@ def install_trips(app, auth, public_origin):
 
     register("/trips", "GET", service.list)
     register("/trips", "POST", service.create, 201)
+
+    register("/trips/{trip_id}", "GET", service.detail)
+    register("/trips/{trip_id}/members", "GET", service.members)
+    register("/trips/{trip_id}/events", "GET", service.route)
+    register("/trips/{trip_id}/events", "POST", service.add_event, 201)

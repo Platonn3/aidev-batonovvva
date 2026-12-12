@@ -42,3 +42,26 @@ class TripRepository:
             .mappings()
             .all()
         )
+
+    def members(self, conn, trip):
+        rows = (
+            conn.execute(
+                text(
+                    "SELECT users.id,users.email,users.display_name FROM memberships JOIN users ON users.id=memberships.user_id WHERE memberships.trip_id=:trip ORDER BY memberships.joined_at,users.id"
+                ),
+                {"trip": trip["id"]},
+            )
+            .mappings()
+            .all()
+        )
+        return [
+            {
+                "user": {
+                    "id": str(row["id"]),
+                    "email": row["email"],
+                    "display_name": row["display_name"],
+                },
+                "role": "organizer" if row["id"] == trip["organizer_id"] else "participant",
+            }
+            for row in rows
+        ]

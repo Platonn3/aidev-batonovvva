@@ -44,3 +44,37 @@ def trip_payload(payload, current=None):
     if errors:
         raise TripError("validation_failed", errors)
     return {key: values[key] for key in TRIP_FIELDS}
+
+
+EVENT_FIELDS = {"title", "event_date", "event_time", "description", "location"}
+
+
+def event_payload(payload, current=None):
+    if not isinstance(payload, dict):
+        raise TripError("validation_failed")
+    if payload.keys() - EVENT_FIELDS or (current is not None and not payload):
+        raise TripError(
+            "validation_failed", {k: "Проверьте поля" for k in payload.keys() - EVENT_FIELDS}
+        )
+    values = {**(current or {}), **payload}
+    errors = {}
+    if not isinstance(values.get("title"), str) or not values["title"].strip():
+        errors["title"] = "Укажите название мероприятия"
+    try:
+        value = values.get("event_date")
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+            raise ValueError
+        date.fromisoformat(value)
+    except ValueError:
+        errors["event_date"] = "Укажите дату мероприятия"
+    if not isinstance(values.get("event_time"), str) or not re.fullmatch(
+        r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", values["event_time"]
+    ):
+        errors["event_time"] = "Проверьте поля"
+    if not isinstance(values.get("description"), str):
+        errors["description"] = "Проверьте поля"
+    if values.get("location") is not None and not isinstance(values["location"], str):
+        errors["location"] = "Проверьте поля"
+    if errors:
+        raise TripError("validation_failed", errors)
+    return {key: values.get(key) for key in EVENT_FIELDS}
