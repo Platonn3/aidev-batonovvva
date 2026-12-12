@@ -1,0 +1,41 @@
+command: ['backend/.venv/bin/python', 'scripts/e2e.py', 'invite.spec.ts', '--project=chromium', '--grep', 'register']
+cwd: <REPOSITORY>
+
+Running 1 test using 1 worker
+
+(node:58362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership (15.0s)
+
+
+  1) [chromium] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: 'Пригласить', exact: true })
+
+
+      36 |       await first
+      37 |         .getByRole("button", { name: "Пригласить", exact: true })
+    > 38 |         .click();
+         |          ^
+      39 |       const url = await first.getByLabel("Ссылка-приглашение").inputValue();
+      40 |       expect(url).toContain("/join/");
+      41 |       if (mode === "login") {
+        at <REPOSITORY>/frontend/tests/e2e/invite.spec.ts:38:10
+
+    Error Context: test-results/invite-FR-007-008-invitati-73df8-es-not-duplicate-membership-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/invite.spec.ts:3:3 › FR-007/008: invitation survives register; repeat does not duplicate membership
+Traceback (most recent call last):
+  File "<REPOSITORY>/scripts/e2e.py", line 15, in <module>
+    subprocess.run(
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['npx', 'playwright', 'test', 'invite.spec.ts', '--project=chromium', '--grep', 'register']' returned non-zero exit status 1.
+
+exit_code=1
+elapsed_seconds=16.980895
