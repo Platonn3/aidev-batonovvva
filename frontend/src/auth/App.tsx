@@ -122,7 +122,7 @@ export function App() {
     return (
       <main className="auth">
         <Brand />
-        <JoinPage token={decodeURIComponent(invitation)} user={user} />
+        <JoinPage token={invitation} user={user} />
       </main>
     );
   const joinQuery = new URLSearchParams(location.search).get("join");

@@ -115,22 +115,6 @@ export function TripDetail({
         }}
       />
     );
-  if (adding || editEvent)
-    return (
-      <EventForm
-        tripId={tripId}
-        initial={editEvent || undefined}
-        onCancel={() => {
-          setAdding(false);
-          setEditEvent(null);
-        }}
-        onSaved={() => {
-          setAdding(false);
-          setEditEvent(null);
-          setVersion((v) => v + 1);
-        }}
-      />
-    );
   return (
     <section>
       <div className="trip-card">
@@ -144,10 +128,23 @@ export function TripDetail({
             <button className="secondary" onClick={() => setEditing(true)}>
               Редактировать
             </button>
-            <button className="danger" onClick={() => setDeleting("trip")}>
+            <button
+              className="danger"
+              onClick={(event) => {
+                event.currentTarget.focus();
+                setDeleting("trip");
+              }}
+            >
               Удалить
             </button>
-            <button onClick={() => setInviting(true)}>Пригласить</button>
+            <button
+              onClick={(event) => {
+                event.currentTarget.focus();
+                setInviting(true);
+              }}
+            >
+              Пригласить
+            </button>
           </div>
         )}
       </div>
@@ -164,7 +161,14 @@ export function TripDetail({
       </div>
       <div className="toolbar">
         <h2>Маршрут</h2>
-        <button onClick={() => setAdding(true)}>Добавить мероприятие</button>
+        <button
+          onClick={(event) => {
+            event.currentTarget.focus();
+            setAdding(true);
+          }}
+        >
+          Добавить мероприятие
+        </button>
       </div>
       {data.events.length ? (
         data.events.map((e) => (
@@ -177,10 +181,22 @@ export function TripDetail({
             {e.location && <p>{e.location}</p>}
             {e.owner_id === user.id && (
               <div className="actions">
-                <button className="secondary" onClick={() => setEditEvent(e)}>
+                <button
+                  className="secondary"
+                  onClick={(event) => {
+                    event.currentTarget.focus();
+                    setEditEvent(e);
+                  }}
+                >
                   Изменить
                 </button>
-                <button className="danger" onClick={() => setDeleting(e)}>
+                <button
+                  className="danger"
+                  onClick={(event) => {
+                    event.currentTarget.focus();
+                    setDeleting(e);
+                  }}
+                >
                   Удалить
                 </button>
               </div>
@@ -193,14 +209,32 @@ export function TripDetail({
       <button className="secondary" onClick={onBack}>
         К списку поездок
       </button>
+      {(adding || editEvent) && (
+        <EventForm
+          tripId={tripId}
+          initial={editEvent || undefined}
+          onCancel={() => {
+            setAdding(false);
+            setEditEvent(null);
+          }}
+          onSaved={() => {
+            setAdding(false);
+            setEditEvent(null);
+            setVersion((v) => v + 1);
+          }}
+        />
+      )}
       {inviting && (
         <InviteDialog tripId={tripId} onClose={() => setInviting(false)} />
       )}{" "}
       {deleting && (
-        <Modal onClose={() => setDeleting(null)} busy={busy}>
-          <h2>
-            {deleting === "trip" ? "Удалить поездку?" : "Удалить мероприятие?"}
-          </h2>
+        <Modal
+          title={
+            deleting === "trip" ? "Удалить поездку?" : "Удалить мероприятие?"
+          }
+          onClose={() => setDeleting(null)}
+          busy={busy}
+        >
           <p>
             {deleting === "trip"
               ? `Поездка «${data.trip.title}» и её маршрут станут недоступны всем участникам. Действие нельзя отменить.`

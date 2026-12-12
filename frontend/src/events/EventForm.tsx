@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { request, RequestError } from "../shared/request";
+import { Modal } from "../shared/Modal";
 export type RouteEvent = {
   id: string;
   trip_id: string;
@@ -73,8 +74,12 @@ export function EventForm({
     location: "Локация (необязательно)",
   };
   return (
-    <section className="trip-card">
-      <h1>{initial ? "Редактировать мероприятие" : "Новое мероприятие"}</h1>
+    <Modal
+      title={initial ? "Редактировать мероприятие" : "Новое мероприятие"}
+      onClose={onCancel}
+      busy={busy}
+      showCancel={false}
+    >
       <form onSubmit={submit} noValidate>
         {Object.entries(labels).map(([key, label]) => (
           <div key={key}>
@@ -118,6 +123,6 @@ export function EventForm({
           Отмена
         </button>
       </form>
-    </section>
+    </Modal>
   );
 }

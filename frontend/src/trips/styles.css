@@ -89,3 +89,6 @@ dialog::backdrop {
   background: #b92a2a;
   filter: brightness(0.9);
 }
+.modal-content form {
+  gap: 12px;
+}

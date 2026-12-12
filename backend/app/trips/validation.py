@@ -9,6 +9,17 @@ from .errors import TripError
 TRIP_FIELDS = {"title", "start_date", "end_date", "destination"}
 
 
+def stored_text(value):
+    """PostgreSQL UTF-8 text cannot represent NUL or unpaired surrogates."""
+    if not isinstance(value, str) or "\0" in value:
+        return False
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def object_fields(payload, allowed, partial=False):
     if not isinstance(payload, dict):
         raise TripError("validation_failed")
@@ -25,7 +36,7 @@ def trip_payload(payload, current=None):
     values = {**(current or {}), **payload}
     errors = {}
     for field in ["title", "destination"]:
-        if not isinstance(values[field], str) or not values[field].strip():
+        if not stored_text(values[field]) or not values[field].strip():
             errors[field] = "Проверьте поля"
     dates = {}
     for field in ["start_date", "end_date"]:
@@ -58,7 +69,7 @@ def event_payload(payload, current=None):
         )
     values = {**(current or {}), **payload}
     errors = {}
-    if not isinstance(values.get("title"), str) or not values["title"].strip():
+    if not stored_text(values.get("title")) or not values["title"].strip():
         errors["title"] = "Укажите название мероприятия"
     try:
         value = values.get("event_date")
@@ -71,9 +82,9 @@ def event_payload(payload, current=None):
         r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", values["event_time"]
     ):
         errors["event_time"] = "Проверьте поля"
-    if not isinstance(values.get("description"), str):
+    if not stored_text(values.get("description")):
         errors["description"] = "Проверьте поля"
-    if values.get("location") is not None and not isinstance(values["location"], str):
+    if values.get("location") is not None and not stored_text(values["location"]):
         errors["location"] = "Проверьте поля"
     if errors:
         raise TripError("validation_failed", errors)
