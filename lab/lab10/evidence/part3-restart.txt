@@ -1,0 +1,7 @@
+command: ['backend/.venv/bin/python', 'lab/lab10/evidence/part3-restart.py']
+cwd: <REPOSITORY>
+PASS: first server created account, trip, organizer membership and event; stopped
+PASS: second server preserved all data/session; logout revoked old token; no cookie/token output
+
+exit_code=0
+elapsed_seconds=1.480977

@@ -1,0 +1,28 @@
+command: ['node', '-e', 'const {chromium,firefox,webkit}=require("./frontend/node_modules/playwright"); (async()=>{for(const [name,type] of Object.entries({chromium,firefox,webkit})){const b=await type.launch(); console.log(JSON.stringify({name,version:await b.version()})); await b.close();}})().catch(e=>{console.error(e.message);process.exitCode=1;});']
+cwd: <REPOSITORY>
+{"name":"chromium","version":"159.0.8154.6"}
+browserType.launch: Failed to launch the browser process.
+Browser logs:
+
+<launching> <USER_HOME>/Library/Caches/ms-playwright/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/playwright_firefoxdev_profile-wx4jTD -juggler-pipe -silent
+<launched> pid=72748
+[pid=72748][err] *** You are running in headless mode.
+[pid=72748][err] Could not find profile folder.
+[pid=72748] <process did exit: exitCode=1, signal=null>
+[pid=72748] starting temporary directories cleanup
+Call log:
+[2m  - <launching> <USER_HOME>/Library/Caches/ms-playwright/firefox-1572/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/r7/tzzrbk056jn9z8tc6kc1brdr0000gp/T/playwright_firefoxdev_profile-wx4jTD -juggler-pipe -silent[22m
+[2m  - <launched> pid=72748[22m
+[2m  - [pid=72748][err] *** You are running in headless mode.[22m
+[2m  - [pid=72748][err] Could not find profile folder.[22m
+[2m  - [pid=72748] <process did exit: exitCode=1, signal=null>[22m
+[2m  - [pid=72748] starting temporary directories cleanup[22m
+[2m  - [pid=72748] <gracefully close start>[22m
+[2m  - [pid=72748] <kill>[22m
+[2m  - [pid=72748] <skipped force kill spawnedProcess.killed=false processClosed=true>[22m
+[2m  - [pid=72748] finished temporary directories cleanup[22m
+[2m  - [pid=72748] <gracefully close end>[22m
+
+
+exit_code=1
+elapsed_seconds=0.839441

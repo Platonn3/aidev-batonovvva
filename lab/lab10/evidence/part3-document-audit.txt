@@ -1,0 +1,9 @@
+command: ['python3', 'lab/lab10/evidence/part3-audit.py']
+cwd: <REPOSITORY>
+Frozen application/tests/toolchain identical to acceptance source: 01dc7a65553749c9ca9d02e437bd32144d5c059d
+All original protected manifests and additional acceptance tests unchanged
+Final full acceptance, source SHA and eight mutation failures linked
+14-row initial/final matrix, evidence links, normative contracts and user status preserved
+
+exit_code=0
+elapsed_seconds=0.266393
