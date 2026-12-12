@@ -47,9 +47,7 @@ def error_response(error: AuthError) -> JSONResponse:
 
 
 def install_auth(app, service, public_origin, secure_cookie):
-    # DB waits must not occupy all four Argon2 admission slots.
-    # Passwords still bounds expensive hash/verify work to four operations.
-    auth_limiter = CapacityLimiter(16)
+    auth_limiter = CapacityLimiter(4)
 
     @app.middleware("http")
     async def guard(request, call_next):
