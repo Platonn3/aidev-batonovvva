@@ -1,0 +1,137 @@
+command: ['.venv/bin/python', '-m', 'pytest', 'tests/test_load_output.py']
+cwd: <REPOSITORY>/backend
+============================= test session starts ==============================
+platform darwin -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: <REPOSITORY>/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 6 items
+
+tests/test_load_output.py FFFFFF                                         [100%]
+
+=================================== FAILURES ===================================
+_ test_network_diagnostic_redacts_invitation_without_hiding_error[/invitations/{token}] _
+
+route = '/invitations/{token}'
+
+    @pytest.mark.parametrize("route", ["/invitations/{token}", "/invitations/{token}/join", "/join/{token}"])
+    def test_network_diagnostic_redacts_invitation_without_hiding_error(route):
+        token = "A" * 43
+        text = 'WARN Request Failed: Post "https://localhost:8443/api/v1' + route.format(token=token) + '": EOF\n'
+>       safe = module.redact_load_output(text)
+
+tests/test_load_output.py:15:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = 'WARN Request Failed: Post "https://localhost:8443/api/v1/invitations/<TOKEN_REDACTED>": EOF\n'
+
+    def redact_load_output(output: str) -> str:
+>       raise NotImplementedError("Load diagnostics must redact opaque tokens")
+E       NotImplementedError: Load diagnostics must redact opaque tokens
+
+../scripts/load_output.py:5: NotImplementedError
+_ test_network_diagnostic_redacts_invitation_without_hiding_error[/invitations/{token}/join] _
+
+route = '/invitations/{token}/join'
+
+    @pytest.mark.parametrize("route", ["/invitations/{token}", "/invitations/{token}/join", "/join/{token}"])
+    def test_network_diagnostic_redacts_invitation_without_hiding_error(route):
+        token = "A" * 43
+        text = 'WARN Request Failed: Post "https://localhost:8443/api/v1' + route.format(token=token) + '": EOF\n'
+>       safe = module.redact_load_output(text)
+
+tests/test_load_output.py:15:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = 'WARN Request Failed: Post "https://localhost:8443/api/v1/invitations/<TOKEN_REDACTED>/join": EOF\n'
+
+    def redact_load_output(output: str) -> str:
+>       raise NotImplementedError("Load diagnostics must redact opaque tokens")
+E       NotImplementedError: Load diagnostics must redact opaque tokens
+
+../scripts/load_output.py:5: NotImplementedError
+_ test_network_diagnostic_redacts_invitation_without_hiding_error[/join/{token}] _
+
+route = '/join/{token}'
+
+    @pytest.mark.parametrize("route", ["/invitations/{token}", "/invitations/{token}/join", "/join/{token}"])
+    def test_network_diagnostic_redacts_invitation_without_hiding_error(route):
+        token = "A" * 43
+        text = 'WARN Request Failed: Post "https://localhost:8443/api/v1' + route.format(token=token) + '": EOF\n'
+>       safe = module.redact_load_output(text)
+
+tests/test_load_output.py:15:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = 'WARN Request Failed: Post "https://localhost:8443/api/v1/join/<TOKEN_REDACTED>": EOF\n'
+
+    def redact_load_output(output: str) -> str:
+>       raise NotImplementedError("Load diagnostics must redact opaque tokens")
+E       NotImplementedError: Load diagnostics must redact opaque tokens
+
+../scripts/load_output.py:5: NotImplementedError
+_______ test_session_cookie_is_redacted_and_latency_diagnostic_preserved _______
+
+    def test_session_cookie_is_redacted_and_latency_diagnostic_preserved():
+        token = "b" * 42 + "_"
+        text = f"session={token}; Secure\np(95)=1.02s\nexit_code=99\n"
+>       assert module.redact_load_output(text) == "session=<TOKEN_REDACTED>; Secure\np(95)=1.02s\nexit_code=99\n"
+
+tests/test_load_output.py:24:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = 'session=<REDACTED>; Secure\np(95)=1.02s\nexit_code=99\n'
+
+    def redact_load_output(output: str) -> str:
+>       raise NotImplementedError("Load diagnostics must redact opaque tokens")
+E       NotImplementedError: Load diagnostics must redact opaque tokens
+
+../scripts/load_output.py:5: NotImplementedError
+_____________ test_nonsecret_output_including_digest_is_unchanged ______________
+
+    def test_nonsecret_output_including_digest_is_unchanged():
+        text = "http_reqs=340 p(95)=43.91ms errors=0\nsha256:" + "c" * 64 + "\n"
+>       assert module.redact_load_output(text) == text
+
+tests/test_load_output.py:29:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+output = 'http_reqs=340 p(95)=43.91ms errors=0\nsha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n'
+
+    def redact_load_output(output: str) -> str:
+>       raise NotImplementedError("Load diagnostics must redact opaque tokens")
+E       NotImplementedError: Load diagnostics must redact opaque tokens
+
+../scripts/load_output.py:5: NotImplementedError
+____ test_failed_tool_stream_redacts_both_channels_and_preserves_exit_code _____
+
+capsys = <_pytest.capture.CaptureFixture object at 0x1025f66f0>
+
+    def test_failed_tool_stream_redacts_both_channels_and_preserves_exit_code(capsys):
+        import sys
+
+        token = "D" * 43
+        command = [sys.executable, "-c", "import sys; print('stdout token='+'D'*43); print('Request Failed /invitations/'+'D'*43+'/join: EOF',file=sys.stderr); sys.exit(7)"]
+>       code = module.run_load_command(command)
+
+tests/test_load_output.py:37:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+command = ['<REPOSITORY>/backend/.venv/bin/python', '-c', "import sys; print('stdout token='+'D'*43); print('Request Failed /invitations/'+'D'*43+'/join: EOF',file=sys.stderr); sys.exit(7)"]
+
+    def run_load_command(command: list[str]) -> int:
+>       raise NotImplementedError("Load output must be redacted while preserving failure status")
+E       NotImplementedError: Load output must be redacted while preserving failure status
+
+../scripts/load_output.py:9: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/test_load_output.py::test_network_diagnostic_redacts_invitation_without_hiding_error[/invitations/{token}]
+FAILED tests/test_load_output.py::test_network_diagnostic_redacts_invitation_without_hiding_error[/invitations/{token}/join]
+FAILED tests/test_load_output.py::test_network_diagnostic_redacts_invitation_without_hiding_error[/join/{token}]
+FAILED tests/test_load_output.py::test_session_cookie_is_redacted_and_latency_diagnostic_preserved
+FAILED tests/test_load_output.py::test_nonsecret_output_including_digest_is_unchanged
+FAILED tests/test_load_output.py::test_failed_tool_stream_redacts_both_channels_and_preserves_exit_code
+============================== 6 failed in 0.03s ===============================
+
+exit_code=1
+elapsed_seconds=0.247671
