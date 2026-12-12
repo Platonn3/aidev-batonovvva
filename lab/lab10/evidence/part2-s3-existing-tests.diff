@@ -1,0 +1,95 @@
+diff --git a/backend/tests/integration/test_migrations.py b/backend/tests/integration/test_migrations.py
+index b36b195..e83d6d9 100644
+--- a/backend/tests/integration/test_migrations.py
++++ b/backend/tests/integration/test_migrations.py
+@@ -12,7 +12,7 @@ DEV = os.environ.get("DATABASE_URL", "postgresql+psycopg://postgres@127.0.0.1:55
+ def test_upgrade_constraints_downgrade_and_reupgrade():
+     validate_test_database(URL, DEV)
+     migrate(URL, "base")
+-    migrate(URL, "head")
++    migrate(URL, "001_accounts")
+     engine = create_engine(URL)
+     try:
+         inspector = inspect(engine)
+@@ -42,7 +42,7 @@ def test_upgrade_constraints_downgrade_and_reupgrade():
+                 )
+         migrate(URL, "base")
+         assert set(inspect(engine).get_table_names()) == {"alembic_version"}
+-        migrate(URL, "head")
++        migrate(URL, "001_accounts")
+         assert {"users", "sessions"} <= set(inspect(engine).get_table_names())
+     finally:
+         engine.dispose()
+diff --git a/backend/tests/test_infrastructure.py b/backend/tests/test_infrastructure.py
+index e3f18af..d0f5ed7 100644
+--- a/backend/tests/test_infrastructure.py
++++ b/backend/tests/test_infrastructure.py
+@@ -4,9 +4,9 @@ from app.main import create_app
+ from app.db import validate_test_database
+
+
+-def test_application_starts_without_product_routes():
++def test_application_denies_unauthenticated_trip_list():
+     response = TestClient(create_app()).get("/api/v1/trips")
+-    assert response.status_code == 404
++    assert response.status_code == 401
+
+
+ @pytest.mark.parametrize(
+diff --git a/frontend/tests/auth/App.test.tsx b/frontend/tests/auth/App.test.tsx
+index 7089ce5..04cb611 100644
+--- a/frontend/tests/auth/App.test.tsx
++++ b/frontend/tests/auth/App.test.tsx
+@@ -13,6 +13,14 @@ let container: HTMLDivElement;
+ const reply = (status: number, body: unknown) =>
+   new Response(status === 204 ? null : JSON.stringify(body), { status });
+
++function stubAuth(fetcher: typeof fetch) {
++  vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
++    String(input).startsWith("/api/v1/auth/")
++      ? fetcher(input, init)
++      : Promise.resolve(reply(200, { items: [] })),
++  );
++}
++
+ beforeEach(() => {
+   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+   container = document.createElement("div");
+@@ -48,7 +56,7 @@ test("registration shows user, reload restores and logout opens login", async ()
+     .mockResolvedValueOnce(reply(401, {}))
+     .mockResolvedValueOnce(reply(201, { user }))
+     .mockResolvedValueOnce(reply(204, null));
+-  vi.stubGlobal("fetch", fetcher);
++  stubAuth(fetcher);
+   await mount();
+   expect(container.textContent).toContain("Зарегистрироваться");
+   await submit();
+@@ -61,8 +69,7 @@ test("registration shows user, reload restores and logout opens login", async ()
+ });
+
+ test("failed logout keeps the authenticated user and shows an error", async () => {
+-  vi.stubGlobal(
+-    "fetch",
++  stubAuth(
+     vi
+       .fn()
+       .mockResolvedValueOnce(reply(200, { user }))
+@@ -85,7 +92,7 @@ test("pending submit disables controls and a second submit does not issue a requ
+     .fn()
+     .mockResolvedValueOnce(reply(401, {}))
+     .mockReturnValueOnce(pending);
+-  vi.stubGlobal("fetch", fetcher);
++  stubAuth(fetcher);
+   await mount();
+   await submit();
+   expect(container.querySelector("button")!.disabled).toBe(true);
+@@ -108,8 +115,7 @@ test("pending submit disables controls and a second submit does not issue a requ
+
+ test("duplicate email error is associated with its field and secrets are not persisted", async () => {
+   history.replaceState(null, "", "/register");
+-  vi.stubGlobal(
+-    "fetch",
++  stubAuth(
+     vi
+       .fn()
+       .mockResolvedValueOnce(reply(401, {}))

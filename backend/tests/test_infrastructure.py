@@ -4,9 +4,9 @@ from app.main import create_app
 from app.db import validate_test_database
 
 
-def test_application_starts_without_product_routes():
+def test_application_denies_unauthenticated_trip_list():
     response = TestClient(create_app()).get("/api/v1/trips")
-    assert response.status_code == 404
+    assert response.status_code == 401
 
 
 @pytest.mark.parametrize(

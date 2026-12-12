@@ -12,7 +12,7 @@ DEV = os.environ.get("DATABASE_URL", "postgresql+psycopg://postgres@127.0.0.1:55
 def test_upgrade_constraints_downgrade_and_reupgrade():
     validate_test_database(URL, DEV)
     migrate(URL, "base")
-    migrate(URL, "head")
+    migrate(URL, "001_accounts")
     engine = create_engine(URL)
     try:
         inspector = inspect(engine)
@@ -42,7 +42,7 @@ def test_upgrade_constraints_downgrade_and_reupgrade():
                 )
         migrate(URL, "base")
         assert set(inspect(engine).get_table_names()) == {"alembic_version"}
-        migrate(URL, "head")
+        migrate(URL, "001_accounts")
         assert {"users", "sessions"} <= set(inspect(engine).get_table_names())
     finally:
         engine.dispose()

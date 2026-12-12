@@ -13,6 +13,14 @@ let container: HTMLDivElement;
 const reply = (status: number, body: unknown) =>
   new Response(status === 204 ? null : JSON.stringify(body), { status });
 
+function stubAuth(fetcher: typeof fetch) {
+  vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
+    String(input).startsWith("/api/v1/auth/")
+      ? fetcher(input, init)
+      : Promise.resolve(reply(200, { items: [] })),
+  );
+}
+
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   container = document.createElement("div");
@@ -48,7 +56,7 @@ test("registration shows user, reload restores and logout opens login", async ()
     .mockResolvedValueOnce(reply(401, {}))
     .mockResolvedValueOnce(reply(201, { user }))
     .mockResolvedValueOnce(reply(204, null));
-  vi.stubGlobal("fetch", fetcher);
+  stubAuth(fetcher);
   await mount();
   expect(container.textContent).toContain("Зарегистрироваться");
   await submit();
@@ -61,8 +69,7 @@ test("registration shows user, reload restores and logout opens login", async ()
 });
 
 test("failed logout keeps the authenticated user and shows an error", async () => {
-  vi.stubGlobal(
-    "fetch",
+  stubAuth(
     vi
       .fn()
       .mockResolvedValueOnce(reply(200, { user }))
@@ -85,7 +92,7 @@ test("pending submit disables controls and a second submit does not issue a requ
     .fn()
     .mockResolvedValueOnce(reply(401, {}))
     .mockReturnValueOnce(pending);
-  vi.stubGlobal("fetch", fetcher);
+  stubAuth(fetcher);
   await mount();
   await submit();
   expect(container.querySelector("button")!.disabled).toBe(true);
@@ -108,8 +115,7 @@ test("pending submit disables controls and a second submit does not issue a requ
 
 test("duplicate email error is associated with its field and secrets are not persisted", async () => {
   history.replaceState(null, "", "/register");
-  vi.stubGlobal(
-    "fetch",
+  stubAuth(
     vi
       .fn()
       .mockResolvedValueOnce(reply(401, {}))
