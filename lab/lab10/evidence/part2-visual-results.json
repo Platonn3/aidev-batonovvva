@@ -1,0 +1,102 @@
+[
+  {
+    "screen": "03-list",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "03-list",
+    "width": 360,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "04-trip-form",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "04-trip-form",
+    "width": 360,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "05-empty-trip",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "05-empty-trip",
+    "width": 360,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "09-event-form",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "09-event-form",
+    "width": 360,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "05-route",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "05-route",
+    "width": 360,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "07-invitation",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "07-invitation",
+    "width": 360,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "06-delete-event",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "06-delete-event",
+    "width": 360,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "06-delete-trip",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "06-delete-trip",
+    "width": 360,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "08-join-guest",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "08-join-guest",
+    "width": 360,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "05-access-denied",
+    "width": 1280,
+    "horizontalOverflow": false
+  },
+  {
+    "screen": "05-access-denied",
+    "width": 360,
+    "horizontalOverflow": false
+  }
+]

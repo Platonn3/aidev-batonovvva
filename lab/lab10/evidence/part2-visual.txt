@@ -1,0 +1,6 @@
+command: ['backend/.venv/bin/python', 'lab/lab10/evidence/part2_visual_probe.py']
+cwd: <REPOSITORY>
+{"screens":20,"horizontalOverflow":false,"liveInvitationMasked":true}
+
+exit_code=0
+elapsed_seconds=3.452064

@@ -1,0 +1,12 @@
+command: ['python3.12', 'lab/lab10/evidence/part2_document_check.py']
+cwd: <REPOSITORY>
+Delivery Markdown links checked: 12
+FR coverage: baseline14 + functional result14 rows
+All six post-red test manifests match
+S3-S6 tasks: на проверке; NFR-001/004 remain open
+Protected requirements/prior ADR unchanged
+git diff --check: exit0
+Errors: []
+
+exit_code=0
+elapsed_seconds=0.155052

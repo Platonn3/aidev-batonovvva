@@ -104,3 +104,51 @@ NFR выполнены, чистый запуск и миграции воспр
 
 Матрица после этой части совпадает с исходной: меняются документы планирования,
 нового поведения нет. Итоговая матрица продукта появится в T-015.
+
+## Функциональный итог части 2 — код db96337
+
+Исходная матрица выше сохранена. Новое поведение проверено на реальных
+UI/API/PostgreSQL; пользовательские статусы задач остаются «на проверке».
+**«Готово» ниже означает функциональное доказательство ФТ, а не полную
+приёмку MVP/НФТ.** Обязательные NFR-001/004 и целевая среда ещё открыты.
+
+Общий текущий результат: [183backend/5frontend, типы/сборка/линтеры](../lab/lab10/evidence/part2-final-check.txt),
+[39 E2E на Chromium/Firefox/WebKit](../lab/lab10/evidence/part2-final-e2e.txt).
+Эти результаты относятся к db96337; дальнейший diff — документы и доказательства.
+
+| ФТ | Задачи / код | Точное доказательство сценария | Статус после части 2 |
+|---|---|---|---|
+| FR-001 | T-005–007; auth service/routes/App, ErrorJSONResponse | прежние A01–A08/A19, auth.spec; test_error_encoding auth; общий green | готово (функционально) |
+| FR-002 | T-011/012/014; access.require_user и auth.logout | test_s3 guest_origin_and_revoked_cookie_a22, test_s4 a22_reads_after_logout, test_s6 revoked × операции | готово (функционально) |
+| FR-003 | T-011; trips.service/repository/validation, migration002, TripForm | test_s3: создание/один день, неверные поля, rollback членства; trips.spec | готово (функционально) |
+| FR-004 | T-012; TripService.detail/list, TripDetail/Workspace | test_s4 empty_detail_members_and_member_only_list; route.spec | готово (функционально) |
+| FR-005 | T-014; TripService.update, TripForm | test_s6 trip_patch_merged_dates_and_participant_refusal; manage.spec | готово (функционально) |
+| FR-006 | T-014; TripService.delete и deleted_at | test_s6 deleted_trip_all_operations_and_invitations_disappear, гонка; manage.spec | готово (функционально) |
+| FR-007 | T-013; invitations.service/repository, InviteDialog | test_s5 create_invitation_only_organizer/hash_only; invite.spec; review.spec loading/retry | готово (функционально) |
+| FR-008 | T-013; InvitationService.join/preview, JoinPage | test_s5 join_repeat/concurrent; test_review join_failure_rolls_back; invite.spec register/login/repeat | готово (функционально) |
+| FR-009 | T-012/013; TripRepository.members, TripDetail | test_s4 отдельный/детальный members; test_s5 оба участника и одна роль organizer; invite.spec | готово (функционально) |
+| FR-010 | T-012; EventRepository.create, event_payload, EventForm | test_s4 поля/границы/счётчик/rollback/конкуренция; route.spec, review API | готово (функционально) |
+| FR-011 | T-002/T-012; order_route в двух ответах, TripDetail | test_s4 numeric_order/parallel; review.spec UI12мероприятий: дата→время→ID2/10 | готово (функционально) |
+| FR-012 | T-014; require_event_owner/TripService.update_event, EventForm | test_s6 event_owner_not_organizer_and_route_resort; manage.spec | готово (функционально) |
+| FR-013 | T-014; TripService.delete_event/EventRepository.delete | test_s6 исчезновение у обоих/ID не переиспользован; manage.spec с подтверждением | готово (функционально) |
+| FR-014 | T-011–014; access.py и транзакции всех операций | test_s6 роли ×9операций; test_review expired session; неверный trip/event ID, удалённые данные; E2E отказ чужому | готово (функционально) |
+
+Файлы проверок: [MVP API/БД](../backend/tests/mvp/),
+[браузерные сценарии](../frontend/tests/e2e/).
+Независимое read-only ревью и решения — [протокол](../lab/lab10/evidence/part2-independent-review.md).
+Старые срезы и новые тесты не ослаблялись после красных коммитов; манифесты
+и полный перечень red/green — в отчёте.
+
+### Открыто после функциональной реализации
+
+- NFR-001: исходный полный auth-профиль в этой части FAIL, p95=1.02с;
+  исправления производительности нет. Полный профиль всех операций ещё
+  предстоит определить и выполнить в T-015, порог500мс сохраняется.
+- NFR-004:39 E2E на bundled движках не заменяют две последние основные
+  версии настоящих Chrome/Firefox/Safari. Полная матрица не выполнена.
+- NFR-003: [TLS](../lab/lab10/evidence/part2-final-tls.txt)/
+  [HTTPS-cookie](../lab/lab10/evidence/part2-final-cookie.txt) проходят локально;
+  будущий стенд этим не доказан. NFR-002/005/006 пройдены в локальном наборе.
+- Пользовательское испытание М-1, итоговая приёмка одной версии/среды,
+  окончательный показ и пользовательское «готов» остаются T-015.
+- Текст Э-8 уточнён по ADR-004; Figma-фреймы не обновлялись/не перепроверялись.
