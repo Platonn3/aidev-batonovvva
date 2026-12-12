@@ -33,7 +33,7 @@ def create_auth_app(engine=None, public_origin="http://localhost:8000", clock=No
         def index():
             return FileResponse(dist / "index.html", headers={"Cache-Control": "no-store"})
 
-        for path in ["/", "/login", "/register", "/trips/{trip_id}"]:
+        for path in ["/", "/login", "/register", "/trips/{trip_id}", "/join/{invitation_token}"]:
             app.add_api_route(path, index, methods=["GET"], include_in_schema=False)
     return app
 

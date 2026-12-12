@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
 from app.auth.errors import AuthError
+from app.invitations.service import InvitationService
 
 from .errors import TripError
 from .service import TripService
@@ -91,3 +92,8 @@ def install_trips(app, auth, public_origin):
     register("/trips/{trip_id}/members", "GET", service.members)
     register("/trips/{trip_id}/events", "GET", service.route)
     register("/trips/{trip_id}/events", "POST", service.add_event, 201)
+
+    invitations = InvitationService(auth, public_origin)
+    register("/trips/{trip_id}/invitations", "POST", invitations.create, 201, body=False)
+    register("/invitations/{invitation_token}", "GET", invitations.preview)
+    register("/invitations/{invitation_token}/join", "POST", invitations.join, body=False)

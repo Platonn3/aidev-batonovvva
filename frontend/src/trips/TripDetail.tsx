@@ -3,6 +3,7 @@ import type { User } from "../shared/api";
 import { request, RequestError } from "../shared/request";
 import { EventForm, type RouteEvent } from "../events/EventForm";
 import type { Trip } from "./Workspace";
+import { InviteDialog } from "../invitations/InviteDialog";
 type Detail = {
   trip: Trip;
   members: { user: User; role: "organizer" | "participant" }[];
@@ -11,13 +12,16 @@ type Detail = {
 export function TripDetail({
   tripId,
   onBack,
+  user,
 }: {
   tripId: string;
   onBack: () => void;
+  user: User;
 }) {
   const [data, setData] = useState<Detail | null>(null);
   const [error, setError] = useState<RequestError | null>(null);
   const [adding, setAdding] = useState(false);
+  const [inviting, setInviting] = useState(false);
   const [version, setVersion] = useState(0);
   useEffect(() => {
     let active = true;
@@ -80,7 +84,13 @@ export function TripDetail({
           {data.trip.start_date} — {data.trip.end_date}
         </p>
         <p>{data.trip.destination}</p>
+        {data.trip.organizer_id === user.id && (
+          <button onClick={() => setInviting(true)}>Пригласить</button>
+        )}
       </div>
+      {inviting && (
+        <InviteDialog tripId={tripId} onClose={() => setInviting(false)} />
+      )}
       <div className="trip-card">
         <h2>Участники</h2>
         {data.members.map((m) => (

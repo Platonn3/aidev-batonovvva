@@ -127,6 +127,7 @@ export function Workspace({ user }: { user: User }) {
   if (selected || directId)
     return (
       <TripDetail
+        user={user}
         tripId={selected?.id || directId!}
         onBack={() => {
           setSelected(null);

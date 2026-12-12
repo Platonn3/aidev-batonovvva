@@ -1,0 +1,1 @@
+"""MVP invitation module."""

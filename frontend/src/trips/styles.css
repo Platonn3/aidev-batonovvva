@@ -53,3 +53,26 @@
   padding: 4px 8px;
   border-radius: 10px;
 }
+dialog {
+  border: 1px solid #e4e1d8;
+  border-radius: 14px;
+  max-width: min(600px, calc(100vw - 32px));
+  width: 100%;
+  padding: 24px;
+  color: #1c2523;
+  background: #fff;
+  box-shadow: 0 8px 24px #1c252329;
+}
+dialog::backdrop {
+  background: #1c252366;
+}
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.modal-content h2,
+.modal-content p {
+  margin: 0;
+}
