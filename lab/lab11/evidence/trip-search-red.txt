@@ -1,0 +1,65 @@
+Команда: node --test frontend/tests/trips/trip-search.test.mjs
+Node v26.13.1. Абсолютный путь в stack trace заменён на ./; прочий вывод сохранён.
+
+✖ filters by title or destination regardless of case (0.380875ms)
+✖ clearing the query restores every trip in the original order (0.072042ms)
+✖ nonmatching and special-character queries return an empty result (0.043083ms)
+✖ empty lists are handled for both empty and nonempty queries (0.038958ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.302875
+
+✖ failing tests:
+
+test at frontend/tests/trips/trip-search.test.mjs:22:1
+✖ filters by title or destination regardless of case (0.380875ms)
+  Error: Trip search is not implemented
+      at filterTrips (./frontend/src/trips/filterTrips.ts:9:9)
+      at TestContext.<anonymous> (./frontend/tests/trips/trip-search.test.mjs:23:20)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at frontend/tests/trips/trip-search.test.mjs:28:1
+✖ clearing the query restores every trip in the original order (0.072042ms)
+  Error: Trip search is not implemented
+      at filterTrips (./frontend/src/trips/filterTrips.ts:9:9)
+      at TestContext.<anonymous> (./frontend/tests/trips/trip-search.test.mjs:29:20)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at frontend/tests/trips/trip-search.test.mjs:34:1
+✖ nonmatching and special-character queries return an empty result (0.043083ms)
+  Error: Trip search is not implemented
+      at filterTrips (./frontend/src/trips/filterTrips.ts:9:9)
+      at TestContext.<anonymous> (./frontend/tests/trips/trip-search.test.mjs:35:20)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at frontend/tests/trips/trip-search.test.mjs:39:1
+✖ empty lists are handled for both empty and nonempty queries (0.038958ms)
+  Error: Trip search is not implemented
+      at filterTrips (./frontend/src/trips/filterTrips.ts:9:9)
+      at TestContext.<anonymous> (./frontend/tests/trips/trip-search.test.mjs:40:20)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+exit_code=1
