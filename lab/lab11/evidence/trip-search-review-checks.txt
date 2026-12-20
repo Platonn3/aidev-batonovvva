@@ -1,0 +1,25 @@
+$ node --test frontend/tests/trips/trip-search.test.mjs
+✔ filters by title or destination regardless of case (0.634708ms)
+✔ clearing the query restores every trip in the original order (0.077875ms)
+✔ nonmatching and special-character queries return an empty result (0.05925ms)
+✔ empty lists are handled for both empty and nonempty queries (0.061625ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.110375
+exit_code=0
+$ cd frontend && npm test
+
+> travelmate-frontend@0.1.0 test
+> vitest run && node --test tests/trips/trip-search.test.mjs
+
+sh: vitest: command not found
+exit_code=127
+$ git diff --exit-code 016eaa8 -- frontend/tests
+exit_code=0
+$ git diff --check
+exit_code=0
