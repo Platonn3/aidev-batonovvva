@@ -3,6 +3,7 @@ import { request, RequestError } from "../shared/request";
 import type { User } from "../shared/api";
 import { TripDetail } from "./TripDetail";
 import { TripForm } from "./TripForm";
+import { filterTrips } from "./filterTrips";
 import "./styles.css";
 export type Trip = {
   id: string;
@@ -17,6 +18,7 @@ function currentTrip() {
 }
 export function Workspace({ user }: { user: User }) {
   const [items, setItems] = useState<Trip[]>([]);
+  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(currentTrip);
   const [creating, setCreating] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -81,6 +83,7 @@ export function Workspace({ user }: { user: User }) {
     return (
       <TripDetail key={selected} user={user} tripId={selected} onBack={back} />
     );
+  const visibleItems = filterTrips(items, query);
   return (
     <section>
       <div className="toolbar">
@@ -89,6 +92,17 @@ export function Workspace({ user }: { user: User }) {
           Создать поездку
         </button>
       </div>
+      {!loading && !error && items.length > 0 && (
+        <div>
+          <label htmlFor="trip-search">Поиск поездок</label>
+          <input
+            id="trip-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </div>
+      )}
       {loading ? (
         <p role="status">Загрузка</p>
       ) : error ? (
@@ -105,8 +119,10 @@ export function Workspace({ user }: { user: User }) {
             Попробовать снова
           </button>
         </>
-      ) : items.length ? (
-        items.map((t) => (
+      ) : !items.length ? (
+        <p>Поездок пока нет — создайте первую</p>
+      ) : visibleItems.length ? (
+        visibleItems.map((t) => (
           <button
             className="trip-card trip-link"
             key={t.id}
@@ -123,7 +139,7 @@ export function Workspace({ user }: { user: User }) {
           </button>
         ))
       ) : (
-        <p>Поездок пока нет — создайте первую</p>
+        <p role="status">Поездки не найдены</p>
       )}
     </section>
   );

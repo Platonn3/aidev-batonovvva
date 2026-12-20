@@ -4,7 +4,10 @@ export function filterTrips<T extends SearchableTrip>(
   items: readonly T[],
   query: string,
 ): readonly T[] {
-  void items;
-  void query;
-  throw new Error("Trip search is not implemented");
+  const search = query.toLowerCase();
+  return items.filter(
+    (trip) =>
+      trip.title.toLowerCase().includes(search) ||
+      trip.destination.toLowerCase().includes(search),
+  );
 }

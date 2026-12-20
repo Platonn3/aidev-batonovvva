@@ -1,0 +1,14 @@
+✔ filters by title or destination regardless of case (0.730166ms)
+✔ clearing the query restores every trip in the original order (0.08125ms)
+✔ nonmatching and special-character queries return an empty result (0.059833ms)
+✔ empty lists are handled for both empty and nonempty queries (0.064709ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.457792
+
+exit_code=0

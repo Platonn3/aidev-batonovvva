@@ -1,0 +1,18 @@
+$ make check
+cd backend && .venv/bin/python -m pytest
+./backend/.venv/bin/python: No module named pytest
+make: *** [check] Error 1
+exit_code=2
+$ make test-e2e
+cd frontend && npm run build
+
+> travelmate-frontend@0.1.0 build
+> vite build
+
+sh: vite: command not found
+make: *** [test-e2e] Error 127
+exit_code=2
+$ git diff --exit-code 016eaa8 -- frontend/tests
+exit_code=0
+$ git diff --check
+exit_code=0
